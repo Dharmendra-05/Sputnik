@@ -1,0 +1,46 @@
+# ============================================================
+#  Sputnik — AI Companion for ABV-IIITM Gwalior
+#  requirements.txt
+#  Install with: pip install -r requirements.txt
+# ============================================================
+
+# --- Phase 1: Data Collection ---
+scrapy==2.11.2
+beautifulsoup4==4.12.3
+requests==2.32.3
+pdfplumber==0.11.4
+tqdm==4.66.5
+lxml==5.3.0
+html5lib==1.1
+
+# --- Phase 2: Data Preprocessing & EDA ---
+pandas==2.2.3
+numpy==1.26.4
+nltk==3.9.1
+spacy==3.7.6
+scikit-learn==1.5.2
+matplotlib==3.9.2
+seaborn==0.13.2
+wordcloud==1.9.3
+regex==2024.9.11
+
+# --- Phase 3: RAG Pipeline ---
+chromadb==0.5.15
+sentence-transformers==3.1.1
+langchain==0.3.3
+langchain-community==0.3.3
+ollama==0.3.3
+
+# --- Phase 4: Demo App ---
+streamlit==1.39.0
+streamlit-chat==0.1.1
+
+# --- Jupyter Notebooks (documentation) ---
+jupyter==1.1.1
+notebook==7.2.2
+ipykernel==6.29.5
+nbformat==5.10.4
+
+# --- Utilities ---
+python-dotenv==1.0.1
+loguru==0.7.2
