@@ -34,10 +34,11 @@ def normalize_url(url: str, base_url: str = "") -> str:
 
     # Clean path
     path = parsed.path.rstrip("/") or "/"
-    path = path.lower()
 
-    # Rebuild without query and fragment
-    normalized = urlunparse((scheme, host, path, "", "", ""))
+    # Rebuild without query and fragment, applying quote for proper URL encoding (e.g. spaces -> %20)
+    from urllib.parse import quote
+    quoted_path = quote(path)
+    normalized = urlunparse((scheme, host, quoted_path, "", "", ""))
     return normalized
 
 

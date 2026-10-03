@@ -32,5 +32,5 @@ PDF_OUTPUT_DIR = DATA_RAW_DIR / "scraped_pdfs"
 SCRAPE_LOG_PATH = DATA_RAW_DIR / "scrape_log.json"
 
 # === Scraping Limits ===
-MAX_PAGES = 500  # Safety cap to avoid infinite crawling
+MAX_PAGES = 2500  # Cap expanded to cover all sub-pages and departmental notices
 MAX_PDF_SIZE_MB = 50  # Skip PDFs larger than this

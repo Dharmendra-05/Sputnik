@@ -27,6 +27,7 @@ from src.sputnik.scraper.config import (
     REQUEST_TIMEOUT_SECONDS,
     MAX_RETRIES,
     HEADERS,
+    DATA_RAW_DIR,
     HTML_OUTPUT_DIR,
     TEXT_OUTPUT_DIR,
     PDF_OUTPUT_DIR,
@@ -207,8 +208,9 @@ def download_pdf(url: str, session: requests.Session) -> Path | None:
             logger.warning(f"Skipping large PDF ({content_length} bytes): {url}")
             return None
 
-        # Extract filename from URL
-        filename = url.split("/")[-1]
+        # Extract filename from URL (unquoting any %20 spaces)
+        from urllib.parse import unquote
+        filename = unquote(url.split("/")[-1])
         if not filename.lower().endswith(".pdf"):
             filename += ".pdf"
 
@@ -250,6 +252,27 @@ def crawl() -> None:
     if start_url not in visited:
         queue.append(start_url)
         visited.add(start_url)
+    else:
+        # If resuming, populate queue by extracting unvisited links from saved HTML files
+        logger.info("Resuming crawl — scanning existing HTML files to rebuild link queue...")
+        for entry in scrape_log:
+            rel_path = entry.get("html_file")
+            if rel_path:
+                # Path stored relative to data/ or data/raw/
+                html_file = DATA_RAW_DIR.parent / rel_path if rel_path.startswith("raw") else DATA_RAW_DIR / rel_path
+                if html_file.exists():
+                    try:
+                        html_content = html_file.read_text(encoding="utf-8")
+                        discovered = extract_links(html_content, entry.get("url", ROOT_URL))
+                        for link in discovered:
+                            if is_pdf_url(link):
+                                pdf_urls.add(link)
+                            elif link not in visited and is_allowed_domain(link, ALLOWED_DOMAINS):
+                                queue.append(link)
+                                visited.add(link)
+                    except Exception as e:
+                        logger.warning(f"Could not re-parse {html_file}: {e}")
+        logger.info(f"Rebuilt queue with {len(queue)} pending pages and {len(pdf_urls)} pending PDFs.")
 
     # Session for connection reuse
     session = requests.Session()
