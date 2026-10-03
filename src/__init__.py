@@ -1,0 +1,1 @@
+"""Sputnik source package root."""

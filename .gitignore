@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Environment variables / secrets
+.env
+*.env
+
+# Data - never commit raw or processed data to git
+data/raw/
+data/interim/
+data/processed/
+data/archive/
+
+# Models - these are too large for GitHub
+models/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.suo
+*.user
+
+# Results (optional - commit only final ones)
+results/experiments/
+results/evaluation/
+
+# Logs
+*.log
+logs/
+
+# Agents
+.agents/
