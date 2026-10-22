@@ -23,6 +23,16 @@ where:
     \item $\mathcal{W}: \mathcal{E} \to \mathbb{R}^+$ assigns an edge weight $w(u, v)$ equal to the measured walkway distance in meters.
 \end{itemize}
 
+\section{Topological Graph Visualization}
+Figure~\ref{fig:campus_topology} illustrates the topological landmark graph of ABV-IIITM Gwalior, displaying the 14 landmark vertices, the 20 pedestrian walkway edges with their measured distance weights, and the computed shortest-path traversal from the Institute Main Gate to the Sports Complex highlighted in green.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{assets/campus_navigation_topology.png}
+    \caption{ABV-IIITM Gwalior Campus Topological Graph with Dijkstra Shortest-Path Solution.}
+    \label{fig:campus_topology}
+\end{figure}
+
 \section{Dijkstra's Shortest Path Algorithm}
 To compute the optimal walking path between any origin landmark $s \in \mathcal{V}$ and destination $t \in \mathcal{V}$, we employ \textbf{Dijkstra's algorithm} using a min-priority queue:
 \begin{equation}

@@ -11,7 +11,7 @@
 | **Type** | AI Chatbot + Campus Navigation System |
 | **Institution** | ABV-IIITM Gwalior |
 | **Course** | ES514 – Machine Learning Techniques |
-| **Mentor** | Dr. Yashwant Singh Patel |
+| **Mentor** | Dr. Yashwant Singh Patel (Department of Engineering Sciences) |
 | **Team** | Dharmendra Pradhan · Ajay Choudhary · Srinjan Sanyal |
 | **Documentation** | Overleaf (LaTeX) — every phase documented |
 | **Version Control** | GitHub (public repo, all code + results) |

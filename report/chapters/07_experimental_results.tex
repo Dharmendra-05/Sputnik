@@ -24,10 +24,10 @@ Figure~\ref{fig:model_comparison} displays the comparative performance across Ac
 
 \section{Key Findings \& Model Performance Analysis}
 \begin{enumerate}
-    \item \textbf{Ensemble Superiority}: \textbf{Gradient Boosting} achieved the highest test accuracy (**92.98\%**) and macro F1-score (**0.7654**). By iteratively focusing subsequent trees on pseudo-residuals of misclassified passages, boosting successfully differentiated subtle boundary overlaps between academic policies and administrative notifications.
-    \item \textbf{Soft Voting Consensus}: The Soft Voting ensemble achieved a remarkable **93.26\%** mean cross-validation accuracy, proving that combining probability estimates from linear (Logistic Regression), margin-based (SVM), and instance-based (KNN) spaces effectively cancels out individual model bias.
-    \item \textbf{Linear Regularization Efficiency}: Multinomial Logistic Regression delivered exceptional efficiency, achieving **91.01\% accuracy** and 92.06\% cross-validation stability. Its minimal computational overhead ($\le 1.2$~ms per query) makes it an outstanding candidate for low-latency microservice deployment.
-    \item \textbf{Support Vector Machines}: Both Linear and RBF Support Vector Classifiers delivered solid performance exceeding **90.4\%**, demonstrating strong margin generalization across the high-dimensional TF-IDF vector space.
+    \item \textbf{Ensemble Superiority}: \textbf{Gradient Boosting} achieved the highest test accuracy (\textbf{92.98\%}) and macro F1-score (\textbf{0.7654}). By iteratively focusing subsequent trees on pseudo-residuals of misclassified passages, boosting successfully differentiated subtle boundary overlaps between academic policies and administrative notifications.
+    \item \textbf{Soft Voting Consensus}: The Soft Voting ensemble achieved a remarkable \textbf{93.26\%} mean cross-validation accuracy, proving that combining probability estimates from linear (Logistic Regression), margin-based (SVM), and instance-based (KNN) spaces effectively cancels out individual model bias.
+    \item \textbf{Linear Regularization Efficiency}: Multinomial Logistic Regression delivered exceptional efficiency, achieving \textbf{91.01\% accuracy} and 92.06\% cross-validation stability. Its minimal computational overhead ($\le 1.2$~ms per query) makes it an outstanding candidate for low-latency microservice deployment.
+    \item \textbf{Support Vector Machines}: Both Linear and RBF Support Vector Classifiers delivered solid performance exceeding \textbf{90.4\%}, demonstrating strong margin generalization across the high-dimensional TF-IDF vector space.
 \end{enumerate}
 
 \section{Confusion Matrix Diagnostics}
@@ -70,10 +70,10 @@ Figure~\ref{fig:feat_imp} presents the Gini importance ranking for the top 15 fe
     \label{fig:feat_imp}
 \end{figure}
 
-The analysis indicates that domain keyword densities (\texttt{kw\_academic\_density}, \texttt{kw\_admission\_density}, \texttt{kw\_facility\_density}) alongside specific TF-IDF n-grams (\texttt{tfidf\_faculty}, \texttt{tfidf\_research}, \texttt{tfidf\_hostel}) contribute the highest informational gain.
+The analysis indicates that domain keyword density indicators (specifically academic, admission, and facility keyword ratios) alongside key TF-IDF terms (\texttt{tfidf\_faculty}, \texttt{tfidf\_research}, \texttt{tfidf\_hostel}) contribute the highest informational gain.
 
 \section{Hyperparameter Sweep on $K$-Nearest Neighbors}
-Figure~\ref{fig:knn_sweep} details the sensitivity of KNN accuracy across neighbor choices $K \in \{1, 3, 5, 7, 9, 11, 15\}$. Optimal performance peaks at $K=5$ (91.29\%), validating that five nearest neighbors provide sufficient smoothing against local noise while maintaining sharp decision margins.
+Figure~\ref{fig:knn_sweep} details the sensitivity of KNN accuracy across neighbor choices $K \in \{1, 3, 5, 7, 9, 11, 15\}$. The optimal performance peaks at $K=5$ (91.29\%), confirming that five nearest neighbors provide effective smoothing against localized noise while preserving sharp decision margins.
 
 \begin{figure}[H]
     \centering

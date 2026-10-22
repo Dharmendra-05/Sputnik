@@ -3,6 +3,15 @@
 \section{System Overview}
 The practical culmination of this research is the \textbf{Sputnik Campus Chatbot Engine}, implemented in \texttt{src/sputnik/chatbot/}. Rather than relying on ungrounded black-box neural generation, Sputnik pairs statistical query classification with classical vector space passage retrieval to provide deterministic, verifiable answers cited directly from official ABV-IIITM documentation.
 
+Figure~\ref{fig:system_architecture} illustrates the end-to-end file-by-file data pipeline and architecture of Sputnik, tracing data transformation across raw collection, preprocessing, feature extraction, supervised and unsupervised model training, passage indexing, statistical query routing, and conversational response generation.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{assets/system_architecture_flowchart.png}
+    \caption{End-to-End System Architecture and File-by-File Data Pipeline Workflow.}
+    \label{fig:system_architecture}
+\end{figure}
+
 \section{Core Component Pipeline}
 The system pipeline operates in four coordinated stages:
 \begin{enumerate}

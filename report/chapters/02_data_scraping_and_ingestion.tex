@@ -12,6 +12,15 @@ To adhere to web ethics and prevent Denial of Service (DoS) conditions on the ac
 \end{equation}
 Each discovered hyperlink was normalized by resolving relative paths against the host URI, stripping URL query fragments (\texttt{\#section}), enforcing lowercase schemes, and restricting traversal strictly to authorized subdomains (\texttt{iiitm.ac.in}). Discovered PDF references were filtered by content-length limits ($\le 25$~MB) and streamed directly to disk in \texttt{data/raw/scraped\_pdfs/}.
 
+Figure~\ref{fig:crawler_flowchart} illustrates the complete architectural workflow of the crawler, detailing the interaction between the FIFO frontier queue, rate limiting scheduler, HTTP fetching engine, and error triage taxonomy.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{assets/crawler_bfs_flowchart.png}
+    \caption{Breadth-First Search (BFS) Web Crawler Architecture, Frontier Queue Lifecycle, and Failure Diagnostics Pipeline.}
+    \label{fig:crawler_flowchart}
+\end{figure}
+
 \section{Crawl Execution Summary}
 The crawler logged every HTTP interaction into \texttt{data/raw/scrape\_log.json}. A total of \textbf{2,324 unique URLs} were scheduled on the crawl frontier. Out of these:
 \begin{itemize}

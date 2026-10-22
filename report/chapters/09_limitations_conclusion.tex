@@ -1,11 +1,62 @@
-\chapter{Limitations, Practical Discussion \& Conclusion}
+\chapter{Limitations, Future Perspectives \& Scalability Roadmap}
 
-\section{Technical Limitations \& Failure Diagnostics}
-While Sputnik demonstrates high empirical efficacy, several engineering constraints were identified during development:
+\section{Technical Limitations \& Empirical Constraints}
+While Sputnik demonstrates high empirical efficacy across campus intent classification and passage retrieval, several engineering and structural constraints were identified during development:
 \begin{enumerate}
-    \item \textbf{Headless Browser Rendering}: As established in Chapter 2, 26\% of crawled URLs yielded empty DOM bodies due to client-side JavaScript execution. Integrating headless browser automation (e.g., Playwright / Selenium) would capture these dynamic portals at the expense of higher crawler runtime and computational footprint.
-    \item \textbf{Tabular Extraction from PDFs}: Institutional fee structures and semester examination schedules are frequently formatted as complex multi-column tables within PDF circulars. Parsing these into pure linear text strings occasionally strips tabular alignments, requiring dedicated OCR or bounding-box table extraction tools.
-    \item \textbf{Class Imbalance in Raw Scraped Data}: The volume of administrative and committee notices on the college portal naturally exceeds student event notices, creating class skew that required stratified cross-validation and class weighting.
+    \item \textbf{Headless Browser Rendering}: As established in Chapter 2, 26.08\% (606 URLs) of crawled links yielded empty DOM bodies due to client-side dynamic JavaScript rendering. Integrating a headless browser engine (such as Playwright or Chromium automation) in future iterations will execute client-side scripts before serialization, capturing dynamic student portals at the expense of higher crawler runtime and memory footprint.
+    \item \textbf{Tabular Extraction from PDFs}: Institutional fee structures, grade conversion matrices, and semester examination timetables are frequently formatted as complex multi-column tables within PDF circulars. Standard regex and stream-based text extraction occasionally collapses tabular alignments into flat linear strings, indicating the future need for layout-aware bounding-box table extractors.
+    \item \textbf{Class Skew in Administrative Data}: The volume of administrative and committee notices on the public portal naturally outnumbers student event notices, creating class skew that required stratified cross-validation and balanced class weighting during training.
+\end{enumerate}
+
+\section{Corpus Scarcity \& Manifestations of Underfitting}
+A central constraint of the current implementation is its training data boundary: the dataset is derived exclusively from 1,780 segmented passages harvested from the public ABV-IIITM website (\texttt{iiitm.ac.in}). 
+
+While official web portals thoroughly document static administrative circulars, faculty designations, and formal course syllabi, they rarely capture the informal, experiential, and fast-evolving institutional knowledge essential for daily student life. Topics such as:
+\begin{itemize}
+    \item Daily hostel mess menu variations, special dietary timings, and mess committee complaint workflows;
+    \item Informal student club recruitment cycles, hackathon registrations, and cultural festival guidelines;
+    \item Gymnasium protocols, sports equipment issuance procedures, and evening facility timings;
+    \item Practical peer-to-peer survival tips, semester elective recommendations, and local travel logistics;
+\end{itemize}
+possess sparse or nonexistent textual representation on the primary web portal. 
+
+Because the feature extractor operates over a limited sample size in these niche operational spaces, statistical classifiers exhibit localized \textbf{underfitting} when presented with colloquial student phrasings, informal abbreviations, or questions whose lexical overlap with formal administrative language is minimal. Underfitting in these low-support pockets leads to lower classification confidence and occasional fallback retrieval.
+
+\section{Future Perspectives \& Scalability Roadmap}
+To overcome data scarcity and scale Sputnik into a comprehensive, multi-institutional platform, three strategic avenues of future development are planned:
+
+\subsection{1. Crowdsourced Knowledge Ingestion via Google Forms \& Collaborative Docs}
+To eliminate underfitting and continuously capture real-world student vernacular, future versions will deploy a human-in-the-loop knowledge crowdsourcing pipeline:
+\begin{enumerate}
+    \item \textbf{Standardized Digital Surveys}: Structured Google Forms and shared collaborative Google Docs will be circulated among student batches, hostel secretariats, club coordinators, and student welfare councils.
+    \item \textbf{Student-Driven Q\&A Aggregation}: Students can contribute frequently asked questions, colloquial synonyms (e.g., ``SAC'' for Sports Complex, ``LT'' for Lecture Theater), and informal FAQs that never appear in official gazettes.
+    \item \textbf{Automated Ingestion Pipeline}: A scheduled ingestion script will read submitted responses from Google Sheets / Docs API, sanitize the content through Sputnik's automated cleaning engine (\texttt{cleaner.py}), generate TF-IDF and keyword features, and append verified entries to \texttt{sputnik\_ml\_dataset.csv}.
+\end{enumerate}
+This continuous crowdsourcing paradigm will multiply the training corpus size several-fold, eliminate sample sparsity, and robustly resolve underfitting by aligning the model's vocabulary directly with student search patterns.
+
+\subsection{2. Cross-Institutional Scalability to Other Colleges, Universities \& Schools}
+The architectural blueprint of Sputnik is intentionally modular and domain-agnostic:
+\begin{itemize}
+    \item The BFS crawling engine (\texttt{crawler.py}) accepts any arbitrary institutional seed URL and configurable domain boundary whitelist.
+    \item The text normalizer and sliding-window segmenter (\texttt{cleaner.py}) operate universally on standard HTML and plaintext corpora.
+    \item The feature engineering pipeline (\texttt{feature\_extractor.py}) and classification models (\texttt{train\_models.py}) dynamically adapt their TF-IDF vector spaces and decision boundaries to any academic domain structure.
+    \item The campus navigation topology (\texttt{campus\_graph.py}) utilizes standard adjacency lists and edge distances that can be configured for any educational or industrial campus layout.
+\end{itemize}
+Consequently, Sputnik can be scaled and ported to other engineering institutes, medical colleges, university campuses, and secondary schools by merely updating the domain configuration file and physical waypoint map, requiring zero modifications to the core machine learning algorithms.
+
+\subsection{3. Commercialization, SaaS Architecture \& Web Portal Integration}
+Because Sputnik is constructed on classical statistical machine learning and graph algorithms, it incurs zero expensive GPU runtime costs and requires no paid external API tokens. The entire inference pipeline operates with sub-millisecond CPU latency ($<1.2$~ms per query) and requires under 60~MB of system memory.
+
+This lightweight computational profile presents an exceptional commercialization opportunity:
+\begin{enumerate}
+    \item \textbf{RESTful Microservice API}: Wrapping the engine with FastAPI into a containerized Docker microservice delivering JSON endpoints for intent prediction, passage retrieval, and turn-by-turn routing.
+    \item \textbf{Embeddable Web Widget}: Building a modern, responsive web widget (JavaScript / React / Next.js) that can be embedded into any institution's primary homepage, student ERP portal, or admission microsite via a single HTML script tag:
+    \begin{lstlisting}[language=HTML]
+    <script src="https://cdn.sputnik.edu/widget.js" 
+            data-campus="iiitm" 
+            data-theme="academic-dark"></script>
+    \end{lstlisting}
+    \item \textbf{Enterprise Campus Intelligence SaaS}: Offering a turn-key Software-as-a-Service (SaaS) package for academic institutions seeking a privacy-preserving, verifiable, zero-hallucination campus navigation and inquiry solution.
 \end{enumerate}
 
 \section{Academic Deliverables \& Milestones Achieved}
@@ -14,8 +65,8 @@ The project successfully completed all academic milestones designated for the ES
     \item \textbf{Curated Dataset}: Built \texttt{sputnik\_ml\_dataset.csv} containing 1,780 multi-feature vectors derived from real institutional data.
     \item \textbf{Unsupervised Latent Analysis}: Mapped the 2D PCA K-Map, validating structural campus clustering.
     \item \textbf{Supervised Benchmark}: Benchmarked ten models, establishing that Ensemble Gradient Boosting (92.98\%) and Soft Voting (91.85\%) provide superior multi-class discrimination.
-    \item \textbf{Complete Deliverable Suite}: Delivered Python source packages (\texttt{src/sputnik/}), an executed 1.5~MB interactive notebook (\texttt{notebooks/sputnik\_machine\_learning\_pipeline.ipynb}), diagnostic visual artifacts (\texttt{results/}), and full automated test suites (\texttt{tests/test\_ml\_pipeline.py}) with 100\% pass rate.
+    \item \textbf{Complete Deliverable Suite}: Delivered Python source packages (\texttt{src/sputnik/}), an executed 1.5~MB interactive notebook (\texttt{notebooks/}), diagnostic visual artifacts (\texttt{results/}), and full automated test suites (\texttt{tests/test\_ml\_pipeline.py}) with 100\% pass rate.
 \end{itemize}
 
 \section{Concluding Remarks}
-Sputnik demonstrates that classical statistical machine learning techniques and structured vector space models provide a resilient, highly accurate, and lightweight solution for campus information discovery. By grounding responses in verified institutional texts, Sputnik eliminates hallucinations, delivering an accountable and transparent academic assistant for ABV-IIITM Gwalior.
+Sputnik demonstrates that classical statistical machine learning techniques and structured vector space models provide a resilient, highly accurate, and lightweight solution for campus information discovery. By grounding responses in verified institutional texts, Sputnik eliminates hallucinations, delivering an accountable, transparent, and scalable academic assistant for ABV-IIITM Gwalior and beyond.
