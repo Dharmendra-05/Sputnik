@@ -1,0 +1,43 @@
+\chapter{Data Acquisition \& Crawler Failure Diagnostics}
+
+\section{Crawler Architectural Design}
+Data collection was executed using a custom web crawling engine built on Python's \texttt{urllib}, \texttt{requests}, and \texttt{BeautifulSoup4}. The crawler operates using a Breadth-First Search (BFS) graph traversal algorithm initialized at the root domain:
+\begin{equation}
+    \mathcal{U}_0 = \text{\texttt{https://www.iiitm.ac.in/}}
+\end{equation}
+
+To adhere to web ethics and prevent Denial of Service (DoS) conditions on the academic web server, polite delays governed by a uniform stochastic distribution were enforced:
+\begin{equation}
+    \Delta t \sim \mathcal{U}(1.0, 3.0) \quad \text{seconds}
+\end{equation}
+Each discovered hyperlink was normalized by resolving relative paths against the host URI, stripping URL query fragments (\texttt{\#section}), enforcing lowercase schemes, and restricting traversal strictly to authorized subdomains (\texttt{iiitm.ac.in}). Discovered PDF references were filtered by content-length limits ($\le 25$~MB) and streamed directly to disk in \texttt{data/raw/scraped\_pdfs/}.
+
+\section{Crawl Execution Summary}
+The crawler logged every HTTP interaction into \texttt{data/raw/scrape\_log.json}. A total of \textbf{2,324 unique URLs} were scheduled on the crawl frontier. Out of these:
+\begin{itemize}
+    \item \textbf{1,393 URLs (59.94\%)} were successfully fetched with HTTP status code 200, yielding raw HTML and plain text files.
+    \item \textbf{931 URLs (40.06\%)} terminated in non-successful ingestion.
+    \item \textbf{675 substantive text documents} were isolated in \texttt{data/raw/scraped\_web\_pages/text/} with an average file size of 3,484 bytes.
+    \item \textbf{344 institutional PDF circulars} were downloaded into \texttt{data/raw/scraped\_pdfs/}.
+\end{itemize}
+
+\section{Diagnostic Breakdown of Unscraped Pages \& Failure Taxonomy}
+Understanding crawl failure is crucial for empirical reproducibility. Table~\ref{tab:scraping_failures} provides the diagnostic taxonomy of why 931 pages failed to ingest.
+
+\input{tables/failure_analysis.tex}
+
+The failure modes are categorized into three core physical causes:
+\begin{enumerate}
+    \item \textbf{Empty Dynamic HTML Bodies and JavaScript Containers (606 instances / 26.08\%)}:
+    The institutional portal utilizes dynamic content management components where certain sub-routes (such as \texttt{/course-learning.php}, \texttt{/aric}, and \texttt{/feedback.php}) return an HTTP 200 header, yet the response body is either completely 0 bytes or consists solely of an empty boilerplate HTML template:
+    \begin{lstlisting}[language=HTML]
+    <!DOCTYPE html><html><head><title>IIITM</title></head><body></body></html>
+    \end{lstlisting}
+    Because the crawler operates statelessly without a headless browser rendering engine (e.g., Chromium / Playwright), client-side asynchronous DOM injections were not populated, resulting in zero extractable text tokens. Consequently, these responses were flagged as ingestion failures after retry cycles.
+    
+    \item \textbf{Legacy Host Socket Timeouts (218 instances / 9.38\%)}:
+    Several historic links referenced decommissioned server subdomains, notably \texttt{old.iiitm.ac.in}. Connections to this host stalled at the TCP socket layer, consistently triggering socket read timeouts after 60 seconds across maximum retries.
+    
+    \item \textbf{Non-Text Assets and Filtered MIME Types (107 instances / 4.60\%)}:
+    Links pointing to static binaries (such as JPEG timelines, ZIP archives, or CAD drawings) were detected via MIME-type inspection and deliberately bypassed to prevent memory corruption in the text preprocessing queue.
+\end{enumerate}

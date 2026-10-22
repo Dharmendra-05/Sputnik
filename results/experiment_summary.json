@@ -57,6 +57,26 @@
       "CV-Std": 0.0063
     },
     {
+      "Model": "Support Vector Machine (Linear SVM)",
+      "Accuracy": 0.9045,
+      "F1-Macro": 0.6994,
+      "F1-Weighted": 0.8903,
+      "Precision-Macro": 0.8234,
+      "Recall-Macro": 0.6363,
+      "CV-Mean": 0.9129,
+      "CV-Std": 0.0121
+    },
+    {
+      "Model": "Support Vector Machine (RBF SVM)",
+      "Accuracy": 0.9073,
+      "F1-Macro": 0.6329,
+      "F1-Weighted": 0.8844,
+      "Precision-Macro": 0.7067,
+      "Recall-Macro": 0.5831,
+      "CV-Mean": 0.9101,
+      "CV-Std": 0.0123
+    },
+    {
       "Model": "Ensemble (Voting Soft)",
       "Accuracy": 0.9185,
       "F1-Macro": 0.7477,

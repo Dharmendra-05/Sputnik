@@ -1,0 +1,58 @@
+\chapter{Feature Engineering \& Vector Space Modeling}
+
+\section{Design of the 73-Dimensional Feature Space}
+Text classification in classical machine learning requires mapping variable-length textual sequences into a fixed-dimensional Euclidean vector space $\mathbb{R}^D$. To capture both macro-level document properties and micro-level lexical semantics, we engineer a 73-dimensional multi-modal feature representation:
+\begin{equation}
+    \vec{x}_i = [\vec{x}_{\text{ling}}, \vec{x}_{\text{kw}}, \vec{x}_{\text{tfidf}}]^\top \in \mathbb{R}^{73}
+\end{equation}
+
+\section{Continuous Structural \& Linguistic Features ($\vec{x}_{\text{ling}} \in \mathbb{R}^8$)}
+We compute 8 statistical and structural metrics that reflect stylistic and functional variations across institutional documents:
+\begin{enumerate}
+    \item \textbf{Character Count ($C$)}: $\sum_{c \in T_i} 1$
+    \item \textbf{Word Count ($W$)}: Total whitespace-delimited tokens.
+    \item \textbf{Average Word Length}: $\bar{L}_w = \frac{C}{\max(W, 1)}$
+    \item \textbf{Sentence Count ($S$)}: Number of terminal punctuation delimiters ($[.!?]$).
+    \item \textbf{Uppercase Ratio ($R_{\text{upper}}$)}:
+    \begin{equation}
+        R_{\text{upper}} = \frac{|\{c \in T_i \mid c \text{ is uppercase}\}|}{\max(C, 1)}
+    \end{equation}
+    This metric strongly correlates with administrative circulars, course codes (e.g., \texttt{CS-514}), and acronyms (e.g., \texttt{NIRF, CCMT, BoG}).
+    
+    \item \textbf{Digit Density ($D_{\text{num}}$)}:
+    \begin{equation}
+        D_{\text{num}} = \frac{|\{c \in T_i \mid c \in [0-9]\}|}{\max(C, 1)}
+    \end{equation}
+    Significantly elevated in event calendar dates, tender quotation numbers, fee amounts, and room numbers.
+    
+    \item \textbf{Punctuation Density ($D_{\text{punct}}$)}: Frequency of standard punctuation glyphs per character.
+    \item \textbf{Lexical Diversity / Type-Token Ratio (TTR)}:
+    \begin{equation}
+        \text{TTR} = \frac{|V_i|}{\max(W, 1)}
+    \end{equation}
+    where $|V_i|$ denotes the vocabulary of unique lowercased word stems. Higher TTR indicates rich academic discourse, whereas lower TTR characterizes repetitive tabular listings.
+\end{enumerate}
+
+\section{Domain Keyword Density Features ($\vec{x}_{\text{kw}} \in \mathbb{R}^5$)}
+We define five canonical campus thematic classes:
+\begin{equation}
+    \mathcal{C} = \{\text{Academics, Facilities, Admissions, Events, Administration}\}
+\end{equation}
+For each domain $k \in \{1, \dots, 5\}$, an curated ontology of $M_k$ domain terms $\mathcal{K}_k$ was established. The relative frequency density is defined as:
+\begin{equation}
+    \rho_k(T_i) = \frac{1}{\max(W, 1)} \sum_{w \in \mathcal{K}_k} \text{Count}(w, T_i) \times 100\%
+\end{equation}
+
+\section{Sublinear TF-IDF Feature Extraction ($\vec{x}_{\text{tfidf}} \in \mathbb{R}^{60}$)}
+To capture semantic unigram and bigram vocabularies, Term Frequency-Inverse Document Frequency (TF-IDF) vectors are computed over the top 60 most informative features with English stop-word removal:
+\begin{equation}
+    \text{TF-IDF}(t, d, \mathcal{D}) = (1 + \log \text{TF}(t, d)) \times \log \left(\frac{1 + |\mathcal{D}|}{1 + \text{DF}(t, \mathcal{D})}\right) + 1
+\end{equation}
+Sublinear term-frequency scaling is applied to attenuate the distorting influence of highly repetitive keywords within long passages.
+
+\section{Dataset Persistence \& Standardization}
+The engineered vectors were compiled into \texttt{data/processed/sputnik\_ml\_dataset.csv} (1,780 rows $\times$ 76 columns, including document IDs and target labels). Prior to distance-based classification (Logistic Regression, KNN, SVM, K-Means), continuous features were normalized via $z$-score standardization:
+\begin{equation}
+    z_{ij} = \frac{x_{ij} - \mu_j}{\sigma_j}
+\end{equation}
+ensuring zero mean ($\mu_j = 0$) and unit variance ($\sigma_j = 1$).

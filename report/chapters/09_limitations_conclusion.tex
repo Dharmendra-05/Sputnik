@@ -1,0 +1,21 @@
+\chapter{Limitations, Practical Discussion \& Conclusion}
+
+\section{Technical Limitations \& Failure Diagnostics}
+While Sputnik demonstrates high empirical efficacy, several engineering constraints were identified during development:
+\begin{enumerate}
+    \item \textbf{Headless Browser Rendering}: As established in Chapter 2, 26\% of crawled URLs yielded empty DOM bodies due to client-side JavaScript execution. Integrating headless browser automation (e.g., Playwright / Selenium) would capture these dynamic portals at the expense of higher crawler runtime and computational footprint.
+    \item \textbf{Tabular Extraction from PDFs}: Institutional fee structures and semester examination schedules are frequently formatted as complex multi-column tables within PDF circulars. Parsing these into pure linear text strings occasionally strips tabular alignments, requiring dedicated OCR or bounding-box table extraction tools.
+    \item \textbf{Class Imbalance in Raw Scraped Data}: The volume of administrative and committee notices on the college portal naturally exceeds student event notices, creating class skew that required stratified cross-validation and class weighting.
+\end{enumerate}
+
+\section{Academic Deliverables \& Milestones Achieved}
+The project successfully completed all academic milestones designated for the ES514 Machine Learning Techniques curriculum:
+\begin{itemize}
+    \item \textbf{Curated Dataset}: Built \texttt{sputnik\_ml\_dataset.csv} containing 1,780 multi-feature vectors derived from real institutional data.
+    \item \textbf{Unsupervised Latent Analysis}: Mapped the 2D PCA K-Map, validating structural campus clustering.
+    \item \textbf{Supervised Benchmark}: Benchmarked ten models, establishing that Ensemble Gradient Boosting (92.98\%) and Soft Voting (91.85\%) provide superior multi-class discrimination.
+    \item \textbf{Complete Deliverable Suite}: Delivered Python source packages (\texttt{src/sputnik/}), an executed 1.5~MB interactive notebook (\texttt{notebooks/sputnik\_machine\_learning\_pipeline.ipynb}), diagnostic visual artifacts (\texttt{results/}), and full automated test suites (\texttt{tests/test\_ml\_pipeline.py}) with 100\% pass rate.
+\end{itemize}
+
+\section{Concluding Remarks}
+Sputnik demonstrates that classical statistical machine learning techniques and structured vector space models provide a resilient, highly accurate, and lightweight solution for campus information discovery. By grounding responses in verified institutional texts, Sputnik eliminates hallucinations, delivering an accountable and transparent academic assistant for ABV-IIITM Gwalior.

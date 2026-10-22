@@ -1,0 +1,20 @@
+\chapter{Introduction \& Project Charter}
+
+\section{Institutional Context and Problem Formulation}
+Institutional knowledge within university campuses is fundamentally dispersed across heterogenous digital and physical channels. At the Atal Bihari Vajpayee Indian Institute of Information Technology and Management (ABV-IIITM), Gwalior, academic curricula, hostel guidelines, administrative circulars, financial fee structures, and event schedules are distributed across hundreds of static and dynamic web pages, PDF notifications, and bulletin boards. 
+
+Students, newly admitted freshers, and visiting researchers frequently struggle with campus information asymmetry. Common queries regarding mess dining schedules, academic registration deadlines, prerequisite courses, and administrative clearances require searching through disconnected portals or relying on informal, potentially inaccurate peer advice. While general large language models (such as commercial chat interfaces) possess broad world knowledge, they exhibit severe hallucinations when prompted on campus-specific parameters, confidently inventing non-existent building coordinates, false fee deadlines, and incorrect hostel regulations.
+
+\section{Research Objectives and Scope}
+This academic project, developed within the curriculum of \textbf{ES514: Machine Learning Techniques}, addresses this challenge through the design, implementation, and empirical evaluation of \textbf{Sputnik}---a grounded machine learning classification and knowledge retrieval pipeline. The primary research objectives are:
+\begin{enumerate}
+    \item \textbf{Empirical Data Acquisition}: Construct a resilient web crawling pipeline capable of traversing the institutional website (\texttt{www.iiitm.ac.in}), cataloging link topology, downloading full-text HTML and PDF documents, and diagnosing network failure modes.
+    \item \textbf{Data Preprocessing \& Normalization}: Formulate algorithmic noise-reduction techniques to eliminate navigational menus, repeated footers, and institutional boilerplate, while executing hash-based deduplication to isolate substantive content.
+    \item \textbf{Vector Space Feature Engineering}: Design a high-dimensional feature representation combining continuous linguistic metrics, statistical text distributions, five-class domain term densities, and Term Frequency-Inverse Document Frequency (TF-IDF) $n$-grams.
+    \item \textbf{Unsupervised Geometric Clustering \& K-Map}: Perform $K$-Means clustering across hyperparameter ranges $K \in [2, 8]$, validate clustering compactness via Elbow and Silhouette metrics, and construct a two-dimensional \textbf{K-Map} via Principal Component Analysis (PCA) to expose the latent semantic manifold of the campus corpus.
+    \item \textbf{Comparative Supervised Benchmark}: Implement, optimize, and systematically compare ten supervised learning architectures under 5-Fold Stratified Cross-Validation: Multinomial Logistic Regression, Decision Trees, Random Forests, $K$-Nearest Neighbors, Support Vector Machines (Linear and RBF kernels), and Ensemble learners (Voting, Bagging, Gradient Boosting).
+    \item \textbf{Interactive Retrieval Integration}: Deploy the optimal classification models into an interactive campus dialog engine that executes real-time domain routing and TF-IDF cosine-similarity passage retrieval, grounding every response in verified institutional documentation.
+\end{enumerate}
+
+\section{Document Organization}
+The remainder of this monograph is structured as follows: Chapter 2 details the web scraping methodology and crawl failure analysis. Chapter 3 presents text cleaning and segmentation protocols. Chapter 4 delineates the feature engineering framework. Chapter 5 explores unsupervised clustering and PCA K-Map visualization. Chapter 6 formalizes the supervised classification algorithms. Chapter 7 analyzes experimental benchmarks, confusion matrices, and feature importances. Chapter 8 describes the campus chatbot architecture. Finally, Chapter 9 outlines technical limitations and concluding remarks.

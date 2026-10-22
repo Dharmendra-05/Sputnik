@@ -11,9 +11,15 @@ Tests:
 """
 
 import json
+import sys
 from pathlib import Path
 import pandas as pd
 import pytest
+
+# Ensure project root is in sys.path
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
 
 def test_cleaned_corpus_integrity():
@@ -84,6 +90,23 @@ def test_jupyter_notebook_completeness():
         assert term in all_content, f"Required term '{term}' not found in notebook content"
 
 
+def test_chatbot_engine():
+    from src.sputnik.chatbot.engine import SputnikChatbot
+    bot = SputnikChatbot()
+    response = bot.ask("What are the hostel rules and mess timings?")
+    assert "answer" in response, "Response must contain 'answer'"
+    assert "category" in response, "Response must contain 'category'"
+    assert "sources" in response, "Response must contain sources list"
+    assert len(response["sources"]) > 0, "Response must cite at least one source document"
+    assert response["confidence"] >= 0.0, "Confidence must be non-negative"
+
+
+def test_latex_report_pdf():
+    pdf_path = Path("report/report.pdf")
+    assert pdf_path.exists(), "Compiled LaTeX report PDF must exist at report/report.pdf"
+    assert pdf_path.stat().st_size > 1_000_000, f"Report PDF too small ({pdf_path.stat().st_size} bytes)"
+
+
 if __name__ == "__main__":
     test_cleaned_corpus_integrity()
     print("✅ test_cleaned_corpus_integrity passed")
@@ -95,4 +118,8 @@ if __name__ == "__main__":
     print("✅ test_visual_artifacts_and_kmap passed")
     test_jupyter_notebook_completeness()
     print("✅ test_jupyter_notebook_completeness passed")
+    test_chatbot_engine()
+    print("✅ test_chatbot_engine passed")
+    test_latex_report_pdf()
+    print("✅ test_latex_report_pdf passed")
     print("\n🎉 ALL TESTS PASSED SUCCESSFULLY!")

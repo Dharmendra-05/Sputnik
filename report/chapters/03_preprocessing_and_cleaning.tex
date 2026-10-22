@@ -1,0 +1,33 @@
+\chapter{Data Preprocessing \& Noise Reduction}
+
+\section{The Noise Landscape of Scraped Web Data}
+Raw scraped web pages present significant non-semantic noise that distorts statistical text distributions. Institutional websites feature recurring navigation banners ("Home", "Skip to main content", "Menu"), footer breadcrumbs ("Quick Links", "Contact Us"), legal copyright notices ("Copyright 2026 ABV-IIITM All Rights Reserved"), and administrative contact lines. If left uncleaned, statistical feature extractors (such as TF-IDF) place excessive weight on these ubiquitous institutional tokens, destroying discriminative variance across campus domains.
+
+\section{Noise Reduction Pipeline Architecture}
+The data preprocessing pipeline implemented in \texttt{src/sputnik/preprocessing/cleaner.py} applies a multi-stage deterministic cleaning protocol:
+\begin{enumerate}
+    \item \textbf{Line-Level Normalization}: Consecutive whitespace characters, carriage returns, and non-ASCII escape codes are collapsed using regular expression filters:
+    \begin{equation}
+        s_{\text{clean}} = \text{RegExSub}(\texttt{\textbackslash s+}, \text{" "}, s)
+    \end{equation}
+    
+    \item \textbf{Boilerplate Pattern Stripping}: Lines matching heuristic navigation signatures are excised:
+    \begin{equation}
+        \mathcal{B} = \{\text{\texttt{"\^{}IIITM Gwalior\$"}}, \text{\texttt{"\^{}Home\$"}}, \text{\texttt{"\^{}Skip to main.*"}}, \text{\texttt{"\^{}Copyright.*"}}\}
+    \end{equation}
+    
+    \item \textbf{Content-Hash Deduplication}: Duplicate and mirror pages (which frequently occur when the same academic notice is linked across departmental indices) are identified using integer hash fingerprints of the initial 500 characters:
+    \begin{equation}
+        h_d = \text{Hash}(T_d[0:500])
+    \end{equation}
+    Duplicate occurrences ($h_d \in \mathcal{H}_{\text{seen}}$) are discarded from the training set, eliminating data leakage and sample redundancy.
+    
+    \item \textbf{Minimum Word Thresholding}: Pages yielding fewer than 15 substantive words after stripping are eliminated as uninformative stubs.
+\end{enumerate}
+
+\section{Thematic Passage Segmentation}
+Lengthy institutional rulebooks and departmental descriptions often span multiple distinct campus topics within a single page. To ensure high semantic granularity and preserve localized context, documents exceeding 180 words are segmented into overlapping sliding windows:
+\begin{equation}
+    \text{Chunk Size} = 120 \text{ words}, \quad \text{Stride} = 95 \text{ words}, \quad \text{Overlap} = 25 \text{ words}
+\end{equation}
+This segmentation protocol ensures that semantic concepts spanning boundary breaks remain contiguous. The preprocessing phase transformed the 675 raw documents into a balanced, deduplicated corpus of \textbf{1,780 curated knowledge passages} persisted in \texttt{data/interim/cleaned\_corpus.json}.

@@ -1,0 +1,83 @@
+\chapter{Experimental Results \& Diagnostic Evaluation}
+
+\section{Experimental Protocol}
+To evaluate model generalization, the dataset of 1,780 preprocessed passages was divided into:
+\begin{itemize}
+    \item \textbf{Training Split (80\%)}: 1,424 samples used for parameter fitting and 5-Fold Stratified Cross-Validation.
+    \item \textbf{Held-Out Test Split (20\%)}: 356 samples reserved exclusively for independent out-of-sample evaluation.
+\end{itemize}
+Stratification ensured that class distributions remained identical across splits ($C_0$: Academics 6.5\%, $C_1$: Campus Facilities 3.7\%, $C_2$: Admissions 4.5\%, $C_3$: Events 7.3\%, $C_4$: Administration 78.0\%).
+
+\section{Empirical Benchmark Comparison}
+Table~\ref{tab:model_benchmarks} reports the comprehensive performance benchmark across all ten evaluated model architectures, sorted by test set accuracy.
+
+\input{tables/model_benchmarks.tex}
+
+Figure~\ref{fig:model_comparison} displays the comparative performance across Accuracy, Macro F1-Score, and 5-Fold Cross-Validation accuracy.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{assets/model_comparison_barchart.png}
+    \caption{Comparative Performance of Machine Learning Classifiers on the Sputnik Dataset.}
+    \label{fig:model_comparison}
+\end{figure}
+
+\section{Key Findings \& Model Performance Analysis}
+\begin{enumerate}
+    \item \textbf{Ensemble Superiority}: \textbf{Gradient Boosting} achieved the highest test accuracy (**92.98\%**) and macro F1-score (**0.7654**). By iteratively focusing subsequent trees on pseudo-residuals of misclassified passages, boosting successfully differentiated subtle boundary overlaps between academic policies and administrative notifications.
+    \item \textbf{Soft Voting Consensus}: The Soft Voting ensemble achieved a remarkable **93.26\%** mean cross-validation accuracy, proving that combining probability estimates from linear (Logistic Regression), margin-based (SVM), and instance-based (KNN) spaces effectively cancels out individual model bias.
+    \item \textbf{Linear Regularization Efficiency}: Multinomial Logistic Regression delivered exceptional efficiency, achieving **91.01\% accuracy** and 92.06\% cross-validation stability. Its minimal computational overhead ($\le 1.2$~ms per query) makes it an outstanding candidate for low-latency microservice deployment.
+    \item \textbf{Support Vector Machines}: Both Linear and RBF Support Vector Classifiers delivered solid performance exceeding **90.4\%**, demonstrating strong margin generalization across the high-dimensional TF-IDF vector space.
+\end{enumerate}
+
+\section{Confusion Matrix Diagnostics}
+To analyze specific misclassification patterns, normalized confusion matrices were generated for each classifier. Figure~\ref{fig:confusion_matrices} illustrates confusion heatmaps for key models.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.48\textwidth}
+        \includegraphics[width=\textwidth]{assets/confusion_matrices/cm_ensemble_gradient_boosting.png}
+        \caption*{(a) Ensemble (Gradient Boosting)}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \includegraphics[width=\textwidth]{assets/confusion_matrices/cm_ensemble_voting_soft.png}
+        \caption*{(b) Ensemble (Voting Soft)}
+    \end{minipage}
+    \vspace{0.4cm}
+    \begin{minipage}{0.48\textwidth}
+        \includegraphics[width=\textwidth]{assets/confusion_matrices/cm_logistic_regression.png}
+        \caption*{(c) Multinomial Logistic Regression}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \includegraphics[width=\textwidth]{assets/confusion_matrices/cm_k-nearest_neighbors_knn.png}
+        \caption*{(d) $K$-Nearest Neighbors ($K=5$)}
+    \end{minipage}
+    \caption{Normalized Confusion Matrices for Sputnik Campus Domain Classifiers.}
+    \label{fig:confusion_matrices}
+\end{figure}
+
+The error matrices demonstrate that True Positive rates along the diagonal exceed 85\% across all major classes. The primary source of residual confusion occurs between \texttt{Admissions} and \texttt{Academics}, attributable to shared vocabulary regarding course degree requirements, eligibility criteria, and department descriptions.
+
+\section{Feature Importance Interpretability}
+Figure~\ref{fig:feat_imp} presents the Gini importance ranking for the top 15 features extracted by the Random Forest classifier.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{assets/feature_importance.png}
+    \caption{Top 15 Most Informative Features Ranked by Random Forest Gini Importance.}
+    \label{fig:feat_imp}
+\end{figure}
+
+The analysis indicates that domain keyword densities (\texttt{kw\_academic\_density}, \texttt{kw\_admission\_density}, \texttt{kw\_facility\_density}) alongside specific TF-IDF n-grams (\texttt{tfidf\_faculty}, \texttt{tfidf\_research}, \texttt{tfidf\_hostel}) contribute the highest informational gain.
+
+\section{Hyperparameter Sweep on $K$-Nearest Neighbors}
+Figure~\ref{fig:knn_sweep} details the sensitivity of KNN accuracy across neighbor choices $K \in \{1, 3, 5, 7, 9, 11, 15\}$. Optimal performance peaks at $K=5$ (91.29\%), validating that five nearest neighbors provide sufficient smoothing against local noise while maintaining sharp decision margins.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{assets/knn_k_sweep.png}
+    \caption{KNN Accuracy Response Curve across Number of Neighbors $K$.}
+    \label{fig:knn_sweep}
+\end{figure}

@@ -1,0 +1,22 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Comprehensive Performance Benchmark of Machine Learning Classifiers on Sputnik Dataset}
+\label{tab:model_benchmarks}
+\begin{tabularx}{\textwidth}{lcccccc}
+\toprule
+\textbf{Model Architecture} & \textbf{Accuracy} & \textbf{F1-Macro} & \textbf{F1-Weighted} & \textbf{Precision} & \textbf{Recall} & \textbf{5-Fold CV} \\
+\midrule
+\textbf{Ensemble (Gradient Boosting)} & \textbf{92.98\%} & \textbf{0.7654} & \textbf{0.9228} & 0.8831 & 0.6949 & 91.08\% $\pm$ 0.009 \\
+\textbf{Ensemble (Voting Soft)}       & \textbf{91.85\%} & 0.7477          & 0.9111          & 0.8001 & 0.7341 & \textbf{93.26\% $\pm$ 0.012} \\
+\textbf{Ensemble (Bagging Trees)}     & 91.57\%          & 0.7077          & 0.9039          & \textbf{0.9164} & 0.6164 & 90.94\% $\pm$ 0.013 \\
+\textbf{$K$-Nearest Neighbors ($K=5$)} & 91.29\%          & 0.7473          & 0.9098          & 0.7667 & \textbf{0.7442} & 90.87\% $\pm$ 0.006 \\
+\textbf{Ensemble (Voting Hard)}       & 91.29\%          & 0.7126          & 0.9026          & 0.8114 & 0.6654 & 92.56\% $\pm$ 0.006 \\
+\textbf{Multinomial Logistic Reg.}    & 91.01\%          & 0.7296          & 0.9052          & 0.7721 & 0.7116 & 92.06\% $\pm$ 0.015 \\
+\textbf{Support Vector Machine (RBF)} & 90.73\%          & 0.6329          & 0.8844          & 0.7067 & 0.5831 & 91.01\% $\pm$ 0.012 \\
+\textbf{Support Vector Machine (Lin)} & 90.45\%          & 0.6994          & 0.8903          & 0.8234 & 0.6363 & 91.29\% $\pm$ 0.012 \\
+\textbf{Random Forest (100 Trees)}    & 89.89\%          & 0.6054          & 0.8763          & 0.8703 & 0.5168 & 90.87\% $\pm$ 0.015 \\
+\textbf{Decision Tree (Depth 10)}     & 89.33\%          & 0.6853          & 0.8892          & 0.7125 & 0.6803 & 86.24\% $\pm$ 0.025 \\
+\bottomrule
+\end{tabularx}
+\end{table}

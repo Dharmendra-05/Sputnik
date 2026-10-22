@@ -1,0 +1,47 @@
+\chapter{Sputnik Campus Chatbot Architecture}
+
+\section{System Overview}
+The practical culmination of this research is the \textbf{Sputnik Campus Chatbot Engine}, implemented in \texttt{src/sputnik/chatbot/}. Rather than relying on ungrounded black-box neural generation, Sputnik pairs statistical query classification with classical vector space passage retrieval to provide deterministic, verifiable answers cited directly from official ABV-IIITM documentation.
+
+\section{Core Component Pipeline}
+The system pipeline operates in four coordinated stages:
+\begin{enumerate}
+    \item \textbf{Query Preprocessing}: When a student enters a natural language query (e.g., \textit{"Where is the boys hostel mess located and what are timings?"}), the preprocessor computes linguistic metrics and keyword term densities matching the training feature space.
+    
+    \item \textbf{Statistical Intent Routing}: The query vector is passed to the trained classifier (Multinomial Logistic Regression or Linear SVM). The model predicts the institutional domain:
+    \begin{equation}
+        c^* = \arg\max_{k \in \{1,\dots,5\}} P(y = k \mid \vec{x}_{\text{query}})
+    \end{equation}
+    alongside a calibrated confidence score.
+    
+    \item \textbf{Vector Space Retrieval}: The query is vectorized via TF-IDF against the vocabulary space. Cosine similarity is evaluated across all 1,780 indexed passages:
+    \begin{equation}
+        \text{sim}(q, d_j) = \frac{\vec{v}_q \cdot \vec{v}_{d_j}}{||\vec{v}_q||_2 \, ||\vec{v}_{d_j}||_2}
+    \end{equation}
+    Documents matching the predicted domain $c^*$ receive a 25\% relevance score boost, prioritizing domain-congruent institutional excerpts.
+    
+    \item \textbf{Grounded Answer Synthesis}: The top-ranking passages are returned with their official source URLs, document identifiers, and confidence indicators. If a query yields low cosine similarity ($<0.04$), a graceful fallback directs the student to the official administrative portal.
+\end{enumerate}
+
+\section{Interactive CLI Deployment}
+An interactive command-line interface was implemented in \texttt{src/sputnik/chatbot/cli.py}, enabling real-time terminal queries:
+\begin{lstlisting}[language=bash]
+$ python -m src.sputnik.chatbot.cli
+=================================================================
+Sputnik: ABV-IIITM Gwalior Campus Companion
+Machine Learning Query Routing & Knowledge Retrieval System
+=================================================================
+Loading models and indexing 1,780 campus knowledge documents...
+Sputnik is ready!
+Student > What is the B.Tech CSE syllabus?
+
+Sputnik :
+[Academics & Curriculum | Confidence: 100.0%]
+-------------------------------------------------------
+The curriculum at ABV-IIITM Gwalior is designed to integrate IT tools
+with management concepts... B.Tech in Computer Science Engineering
+offers core credits in Data Structures, Algorithms, Machine Learning...
+-------------------------------------------------------
+Source Citation(s):
+  https://www.iiitm.ac.in/course_b-tech-in-computer-science-engineering
+\end{lstlisting}

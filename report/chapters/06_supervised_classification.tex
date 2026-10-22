@@ -1,0 +1,73 @@
+\chapter{Supervised Classification \& Ensemble Architectures}
+
+\section{Overview of Model Selection}
+To classify student and faculty queries into the five target campus domains, we evaluated ten distinct supervised learning algorithms spanning linear models, non-parametric tree ensembles, instance-based classifiers, margin-based separators, and multi-model consensus ensembles.
+
+\section{Multinomial Logistic Regression}
+Multinomial Logistic Regression generalizes binary logistic regression to $K=5$ classes using the normalized exponential (softmax) link function:
+\begin{equation}
+    P(y = k \mid \vec{x}) = \frac{\exp(\vec{w}_k^\top \vec{x} + b_k)}{\sum_{j=1}^K \exp(\vec{w}_j^\top \vec{x} + b_j)}
+\end{equation}
+The model weights are learned by minimizing the regularized negative log-likelihood (cross-entropy loss) with an $L_2$ Tikhonov penalty:
+\begin{equation}
+    \mathcal{L}(\mathbf{W}) = -\sum_{i=1}^N \sum_{k=1}^K \mathbb{I}(y_i = k) \log P(y_i = k \mid \vec{x}_i) + \frac{1}{2C} \sum_{k=1}^K ||\vec{w}_k||_2^2
+\end{equation}
+Optimization was executed using the quasi-Newton Broyden--Fletcher--Goldfarb--Shanno (L-BFGS) solver with maximum iterations set to $1000$.
+
+\section{Decision Tree Classifier}
+Decision trees construct a hierarchical partition of the feature space through recursive binary splitting. At each internal node $m$, the algorithm selects the feature $j$ and split threshold $\theta$ that maximizes the reduction in Gini Impurity $I_G(m)$:
+\begin{equation}
+    I_G(m) = 1 - \sum_{k=1}^K p_{mk}^2
+\end{equation}
+\begin{equation}
+    \Delta I_G(m, j, \theta) = I_G(m) - \frac{N_L}{N_m} I_G(m_L) - \frac{N_R}{N_m} I_G(m_R)
+\end{equation}
+To prevent catastrophic overfitting on small text fragments, tree growth was regularized by constraining maximum tree depth ($\text{max\_depth} = 10$) and minimum sample split thresholds ($\text{min\_samples\_split} = 4$).
+
+\section{Random Forest Classifier}
+Random Forests mitigate the high variance of individual decision trees by constructing an ensemble of $B=100$ de-correlated trees $\{\mathcal{T}_b\}_{b=1}^B$. Each tree is trained on an independent bootstrap sample $\mathcal{D}_b$ drawn with replacement from the training set. At each split, a random subset of features $m = \sqrt{D} \approx 8$ is evaluated. Final class predictions are aggregated via majority voting:
+\begin{equation}
+    \hat{y}_{\text{RF}}(\vec{x}) = \text{mode} \left( \{\mathcal{T}_b(\vec{x})\}_{b=1}^B \right)
+\end{equation}
+
+\section{$K$-Nearest Neighbors (KNN)}
+$K$-Nearest Neighbors is an instance-based non-parametric classifier. Given a test query vector $\vec{x}_*$, KNN identifies the $K$ closest training vectors under standard Euclidean distance:
+\begin{equation}
+    d(\vec{x}_*, \vec{x}_i) = \sqrt{\sum_{j=1}^D (x_{*,j} - x_{i,j})^2}
+\end{equation}
+Class assignment is computed via distance-weighted voting:
+\begin{equation}
+    P(y = k \mid \vec{x}_*) = \frac{\sum_{i \in \mathcal{N}_K(\vec{x}_*)} w_i \, \mathbb{I}(y_i = k)}{\sum_{i \in \mathcal{N}_K(\vec{x}_*)} w_i}, \quad w_i = \frac{1}{d(\vec{x}_*, \vec{x}_i) + \epsilon}
+\end{equation}
+
+\section{Support Vector Machines (SVM)}
+Support Vector Machines construct optimal separating hyperplanes that maximize the margin between support vectors across class boundaries:
+\begin{equation}
+    \min_{\vec{w}, b, \vec{\xi}} \frac{1}{2} ||\vec{w}||_2^2 + C \sum_{i=1}^N \xi_i \quad \text{s.t.} \quad y_i (\vec{w}^\top \phi(\vec{x}_i) + b) \ge 1 - \xi_i, \quad \xi_i \ge 0
+\end{equation}
+We evaluated both:
+\begin{itemize}
+    \item \textbf{Linear SVM}: $\phi(\vec{x}) = \vec{x}$, providing efficient linear decision boundaries across high-dimensional TF-IDF vectors.
+    \item \textbf{Non-linear RBF SVM}: Employs the Radial Basis Function kernel:
+    \begin{equation}
+        K(\vec{x}_i, \vec{x}_j) = \exp(-\gamma ||\vec{x}_i - \vec{x}_j||^2), \quad \gamma = \frac{1}{D \cdot \text{Var}(X)}
+    \end{equation}
+\end{itemize}
+
+\section{Ensemble Learning Architectures}
+We explored three distinct multi-model combination paradigms:
+\begin{enumerate}
+    \item \textbf{Soft Voting Classifier}: Aggregates predicted posterior class probabilities across heterogeneous learners:
+    \begin{equation}
+        P_{\text{ensemble}}(y = k \mid \vec{x}) = \frac{1}{M} \sum_{m=1}^M P_m(y = k \mid \vec{x})
+    \end{equation}
+    combining Logistic Regression, Random Forest, and KNN.
+    
+    \item \textbf{Bagging Classifier}: Bootstrap aggregating across 40 randomized decision trees to minimize estimation variance.
+    
+    \item \textbf{Gradient Boosting Classifier}: Builds an additive model in a forward stage-wise manner by fitting shallow decision tree regressors to pseudo-residuals (negative gradient of the multi-class cross-entropy loss):
+    \begin{equation}
+        F_m(\vec{x}) = F_{m-1}(\vec{x}) + \eta \sum_{j=1}^{J_m} \gamma_{jm} \mathbb{I}(\vec{x} \in R_{jm})
+    \end{equation}
+    with learning rate $\eta = 0.1$ and 80 boosting estimators.
+\end{enumerate}

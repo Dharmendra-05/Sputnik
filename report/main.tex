@@ -1,0 +1,79 @@
+\documentclass[11pt,a4paper]{report}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{hyperref}
+
+% Typography Polish
+\setlength{\emergencystretch}{2.5em}
+
+% Hyperlink Styling
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black!85!blue,
+    citecolor=black!75!blue,
+    urlcolor=black!75!blue,
+    pdftitle={Sputnik: Statistical Machine Learning Pipeline & Knowledge Retrieval System for Campus Domain Intelligence},
+    pdfauthor={Dharmendra Pradhan, Ajay Choudhary, Srinjan Sanyal},
+    pdfsubject={ES514 Machine Learning Techniques Semester Project Report},
+    pdfkeywords={Machine Learning, K-Means, K-Map, PCA, Random Forest, KNN, Logistic Regression, SVM, Ensemble, Information Retrieval}
+}
+
+% Code Listing Styling
+\definecolor{codegreen}{rgb}{0,0.5,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.98,0.98,0.98}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2
+}
+\lstset{style=mystyle}
+
+\begin{document}
+
+% Frontmatter
+\input{frontmatter/titlepage.tex}
+\input{frontmatter/abstract.tex}
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\clearpage
+
+% Core Chapters
+\input{chapters/01_introduction.tex}
+\input{chapters/02_data_scraping_and_ingestion.tex}
+\input{chapters/03_preprocessing_and_cleaning.tex}
+\input{chapters/04_feature_engineering.tex}
+\input{chapters/05_clustering_and_kmap.tex}
+\input{chapters/06_supervised_classification.tex}
+\input{chapters/07_experimental_results.tex}
+\input{chapters/08_chatbot_architecture.tex}
+\input{chapters/09_limitations_conclusion.tex}
+
+\end{document}

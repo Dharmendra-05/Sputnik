@@ -1,0 +1,108 @@
+"""
+Sputnik Intent & Campus Domain Classifier
+Classical Machine Learning Query Routing Engine
+
+Uses Support Vector Machine (Linear SVM) and Multinomial Logistic Regression
+trained on engineered linguistic, domain keyword, and TF-IDF features to route
+student queries into 5 campus domains without deep learning dependencies.
+"""
+
+from __future__ import annotations
+
+import json
+import logging
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import pandas as pd
+from sklearn.calibration import CalibratedClassifierCV
+from sklearn.linear_model import LogisticRegression
+from sklearn.preprocessing import StandardScaler
+from sklearn.svm import LinearSVC
+
+from src.sputnik.preprocessing.cleaner import CATEGORIES
+from src.sputnik.preprocessing.feature_extractor import (
+    compute_keyword_densities,
+    compute_linguistic_features,
+)
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
+logger = logging.getLogger("sputnik.classifier")
+
+
+class SputnikIntentClassifier:
+    """Statistical Machine Learning Classifier for routing student campus queries."""
+
+    def __init__(self, dataset_path: Path | str = "data/processed/sputnik_ml_dataset.csv"):
+        self.dataset_path = Path(dataset_path)
+        self.is_trained = False
+        self.categories = CATEGORIES
+        self.scaler = StandardScaler()
+        self.model = LogisticRegression(max_iter=1000, solver="lbfgs", C=1.0, random_state=42)
+        base_svm = LinearSVC(C=1.0, random_state=42)
+        self.svm_model = CalibratedClassifierCV(base_svm, cv=3)
+        self.feature_columns: list[str] = []
+
+    def fit(self) -> SputnikIntentClassifier:
+        """Trains the classifier on the preprocessed campus dataset."""
+        if not self.dataset_path.exists():
+            raise FileNotFoundError(f"Processed dataset not found at {self.dataset_path}")
+
+        df = pd.read_csv(self.dataset_path)
+        meta_cols = ["doc_id", "category", "label"]
+        self.feature_columns = [c for c in df.columns if c not in meta_cols]
+
+        X = df[self.feature_columns].values
+        y = df["label"].values
+
+        X_scaled = self.scaler.fit_transform(X)
+        self.model.fit(X_scaled, y)
+        self.svm_model.fit(X_scaled, y)
+        self.is_trained = True
+        logger.info(f"IntentClassifier trained on {len(df)} samples across {len(self.feature_columns)} features.")
+        return self
+
+    def extract_query_features(self, query: str) -> np.ndarray:
+        """Transforms a user query into the standard feature vector space."""
+        ling = compute_linguistic_features(query)
+        kw = compute_keyword_densities(query)
+
+        vec = np.zeros(len(self.feature_columns))
+        for idx, col in enumerate(self.feature_columns):
+            if col in ling:
+                vec[idx] = ling[col]
+            elif col in kw:
+                vec[idx] = kw[col]
+            # TF-IDF query tokens
+            elif col.startswith("tfidf_"):
+                token = col.replace("tfidf_", "").replace("_", " ")
+                if token in query.lower():
+                    vec[idx] = 1.0
+
+        return vec
+
+    def predict(self, query: str, use_svm: bool = False) -> dict[str, Any]:
+        """Predicts the campus domain and confidence score for a query."""
+        if not self.is_trained:
+            self.fit()
+
+        vec = self.extract_query_features(query)
+        vec_scaled = self.scaler.transform([vec])
+
+        clf = self.svm_model if use_svm else self.model
+        probs = clf.predict_proba(vec_scaled)[0]
+        pred_idx = int(np.argmax(probs))
+        confidence = float(probs[pred_idx])
+        predicted_category = self.categories[pred_idx]
+
+        return {
+            "query": query,
+            "category": predicted_category,
+            "category_id": pred_idx,
+            "confidence": round(confidence, 4),
+            "model_type": "Support Vector Machine (Linear SVM)" if use_svm else "Multinomial Logistic Regression",
+            "probabilities": {
+                cat: round(float(probs[i]), 4) for i, cat in enumerate(self.categories)
+            },
+        }

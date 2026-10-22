@@ -235,11 +235,19 @@ def train_and_evaluate_all_models(
         n_estimators=80, learning_rate=0.1, max_depth=4, random_state=random_state
     )
 
+    # Support Vector Machines
+    from sklearn.calibration import CalibratedClassifierCV
+    from sklearn.svm import LinearSVC, SVC
+    svm_linear = CalibratedClassifierCV(LinearSVC(C=1.0, random_state=random_state), cv=3)
+    svm_rbf = CalibratedClassifierCV(SVC(kernel="rbf", C=1.0, random_state=random_state), cv=3)
+
     models: dict[str, Any] = {
         "Logistic Regression": (lr_model, X_train_scaled, X_test_scaled),
         "Decision Tree": (dt_model, X_train, X_test),
         "Random Forest": (rf_model, X_train, X_test),
         "K-Nearest Neighbors (KNN)": (knn_model, X_train_scaled, X_test_scaled),
+        "Support Vector Machine (Linear SVM)": (svm_linear, X_train_scaled, X_test_scaled),
+        "Support Vector Machine (RBF SVM)": (svm_rbf, X_train_scaled, X_test_scaled),
         "Ensemble (Voting Soft)": (voting_soft, X_train_scaled, X_test_scaled),
         "Ensemble (Voting Hard)": (voting_hard, X_train_scaled, X_test_scaled),
         "Ensemble (Bagging)": (bagging_model, X_train, X_test),

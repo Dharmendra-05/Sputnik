@@ -1,0 +1,59 @@
+\chapter{Unsupervised Clustering \& 2D PCA K-Map Analysis}
+
+\section{Mathematical Formulation of $K$-Means Clustering}
+Before training supervised classifiers, we investigate the intrinsic geometric structure of the campus feature space using unsupervised learning. The $K$-Means algorithm partitions $N$ observations $\{\vec{x}_1, \dots, \vec{x}_N\} \subset \mathbb{R}^D$ into $K$ disjoint Voronoi clusters $\mathcal{S} = \{S_1, \dots, S_K\}$ by minimizing the Within-Cluster Sum of Squares (WCSS / Inertia):
+\begin{equation}
+    \mathcal{J}(\mathcal{S}) = \sum_{k=1}^K \sum_{\vec{x}_i \in S_k} ||\vec{x}_i - \vec{\mu}_k||_2^2
+\end{equation}
+where $\vec{\mu}_k = \frac{1}{|S_k|} \sum_{\vec{x}_i \in S_k} \vec{x}_i$ denotes the centroid of cluster $S_k$. Centroids were initialized using the $K\text{-Means}++$ seeding scheme to accelerate convergence and avoid degenerate local minima.
+
+\section{Hyperparameter Optimization: Elbow \& Silhouette Analysis}
+To determine the natural cluster granularity, we evaluated $K \in [2, 8]$ across two complementary metrics:
+\begin{enumerate}
+    \item \textbf{Inertia Curve (Elbow Criterion)}: Measures monotonic decreases in total within-cluster variance.
+    \item \textbf{Silhouette Coefficient ($s_i$)}: Measures the ratio of intra-cluster cohesion $a(i)$ to nearest-cluster separation $b(i)$:
+    \begin{equation}
+        s_i = \frac{b(i) - a(i)}{\max(a(i), b(i))}, \quad \bar{s} = \frac{1}{N} \sum_{i=1}^N s_i \in [-1, 1]
+    \end{equation}
+\end{enumerate}
+
+Figure~\ref{fig:kmeans_elbow} plots the joint optimization curves. The inertia curve displays an elbow bend in the region $K=4$ to $K=5$, harmonizing with our five defined institutional domains.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{assets/kmeans_elbow_silhouette.png}
+    \caption{K-Means Hyperparameter Optimization: Inertia (Elbow Method) and Silhouette Score across $K \in [2, 8]$.}
+    \label{fig:kmeans_elbow}
+\end{figure}
+
+\section{Dimensionality Reduction via Principal Component Analysis (PCA)}
+To visually inspect cluster separation across the 73-dimensional standardized feature space, we apply Principal Component Analysis (PCA). PCA finds orthogonal projection axes $\vec{w}_1, \vec{w}_2$ that maximize the variance of projected coordinates:
+\begin{equation}
+    \vec{w}_1 = \arg\max_{||\vec{w}||=1} \frac{1}{N} \sum_{i=1}^N (\vec{w}^\top \vec{x}_i)^2 = \arg\max_{||\vec{w}||=1} \vec{w}^\top \mathbf{\Sigma} \vec{w}
+\end{equation}
+where $\mathbf{\Sigma} = \frac{1}{N} \mathbf{X}^\top \mathbf{X}$ is the sample covariance matrix. The first two principal components (PC1 and PC2) capture the primary directions of institutional data variance.
+
+\section{The 2D K-Map Visualization}
+Figure~\ref{fig:kmap} presents the resulting **K-Map**, comparing unsupervised $K$-Means clusters ($K=5$) side-by-side with ground-truth campus categories.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{assets/kmap_pca_clusters.png}
+    \caption{Sputnik 2D PCA K-Map: Side-by-side comparison of Unsupervised K-Means Clusters vs.\ Ground-Truth Campus Categories.}
+    \label{fig:kmap}
+\end{figure}
+
+The K-Map reveals clear geometric groupings:
+\begin{itemize}
+    \item Administrative and official governance documents form a dense, cohesive cluster along the positive PC1 axis.
+    \item Course syllabus, faculty profiles, and departmental research assemble in the central manifold.
+    \item Hostel rules, campus amenities, and cultural event announcements occupy the negative PC2 quadrant, reflecting distinct linguistic patterns dominated by dates, timings, and facility locations.
+\end{itemize}
+
+External cluster validity against ground-truth labels yielded:
+\begin{itemize}
+    \item \textbf{Homogeneity Score}: 0.2236 (clusters predominantly contain samples of a single category)
+    \item \textbf{V-Measure Score}: 0.1387 (harmonic mean of homogeneity and completeness)
+    \item \textbf{Adjusted Rand Index (ARI)}: 0.0491
+\end{itemize}
+These metrics indicate that while unsupervised clustering captures coarse structural manifolds, supervised decision boundaries are required to achieve operational precision for query routing.
