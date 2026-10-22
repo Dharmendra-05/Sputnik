@@ -1,0 +1,85 @@
+IIITM Gwalior
+Dr. Neelesh Yadav
+Home
+Faculties
+Dr. Neelesh Yadav
+Dr. Neelesh Yadav
+Assistant Professor , Department of Electrical and Electronics Engineering
+Email:
+neelesh@iiitm.ac.in
+Experience:
+Postdoctoral: 3 Years
+Address:
+Office
+: 001, Block-G
+Biography
+Biography
+Dr. Neelesh Yadav: MIEEE
+Dr Neelesh Yadav received the B.Tech. and M. Tech. dual degrees from Lovely Professional University, Punjab, India, in 2016, and the Ph. D. degree in Electrical Engineering from the Indian Institute of Technology Mandi, Mandi, India, in 2022. From 2023 to 2025, he was a postdoctoral researcher with the Power Electronics Group, Tallinn University of Technology, Tallinn, Estonia. He is currently working as an assistant professor at Atal Bihari Vajpayee-Indian Institute of Information Technology and Management (ABV-IIITM), Gwalior, India. He received the 2nd Prize Award from the IEEE IAS Renewable and Sustainable Energy Conversion Systems (RSECS) Committee for his paper, published in the
+IEEE Transactions on Industry Applications,
+during the 2020–2021 period. His research interests include power electronics, control and power management in DC microgrids, fault detection, and AC-DC/DC-DC converters, partial power converters.
+Academic Qualifications
+Selected Publications:
+Academic Qualifications
+Degree
+Year
+Subject
+University/Institution
+Ph.D
+2022
+Power Electronics
+IIT Mandi (H.P.)
+B.Tech-M.Tech
+2016
+Electrical and Electronics Engineering
+(Power Electronics)
+Lovely Professional University (Punjab)
+Selected Publications:
+Zero Partiality," in
+IEEE Transactions on Industry Applications
+, vol. 61, no. 2, pp. 3259-3268, March-April 2025, doi: 10.1109/TIA.2025.3525607.
+N. Yadav
+, Naser Hassanpour, Andrii Chub, Andrei Blinov, Dmitri Vinnikov, Ilya Galkin, "Performance Evaluation of Step-Up/Down Partial Power Converters Based on Current-Fed DC-DC Topologies," in
+IEEE Transactions on Industry Applications
+, vol. 60, no. 5, pp. 7111-7124, Sept.-Oct. 2024, doi: 10.1109/TIA.2024.3413050.
+Hassanpour, A. Chub,
+N. Yadav
+, A. Blinov and D. Vinnikov, "High-Efficiency Partial Power Converter for Integration of Second-Life Battery Energy Storage Systems in DC Microgrids," in
+IEEE Open Journal of the Industrial Electronics Society
+, vol. 5, pp. 847-860, 2024, doi: 10.1109/OJIES.2024.3389466.
+N. Yadav
+, Balasundaram Pattabiraman, Narsa Reddy Tummuru, B.S. Soundharajan, K.S. Kasiviswanathan, Adebayo J. Adeloye, Subhamoy Sen, Mukesh Maurya, S. Vijayalakshmanan, "Toward improving water-energy-food nexus through dynamic energy management of solar powered automated irrigation system",
+Heliyon
+, Volume 10, Issue 4, 2024, e25359, ISSN 2405-8440.
+N. Yadav
+, Naser Hassanpour, Andrii Chub, Andrei Blinov, Dmitri Vinnikov, Ilya Galkin, Omar Abdel-Rahim, "Performance Evaluation of Step-Up/Down Partial Power Converters Based on Current-Fed DC-DC Topologies,"
+in IEEE Transactions on Industry Applications,
+vol. 60, no. 5, pp. 7111-7124, Sept.-Oct. 2024, doi: 10.1109/TIA.2024.3413050.
+N. Yadav
+, N. Hassanpour, A. Chub, A. Blinov and D. Vinnikov, "Improved Maximum Power Point Tracking Algorithm for Step-Up/Down Partial Power Converters Operating Around Zero Partiality," in
+IEEE Journal of Emerging and Selected Topics in Power Electronics
+, doi: 10.1109/JESTPE.2024.3354843.
+Chub, N. Hassanpour,
+N. Yadav
+, T. Jalakas, A. Blinov and D. Vinnikov, "Analysis of Design Requirements and Optimization Possibilities of Partial Power Converter for Photovoltaic String Applications in DC Microgrids," in
+IEEE Access
+, doi: 10.1109/ACCESS.2024.3354375.
+N. Yadav
+and N. R. Tummuru, "Filter Capacitor Current Dynamics-Based Time-Frequency Domain Short-Circuit Fault Detection and Isolation in Experimental Low-Voltage DC Microgrid System, "
+IEEE Transactions on Industrial Electronics
+, 2023, doi:10.1109/TIE.2023.3239934.
+N. Yadav
+and N. R. Tummuru, "Application of Filter Capacitor Dynamics Based Short Circuit Fault Detection Method in Ring-Type DC Microgrid, "
+IEEE Transactions on Industrial Electronics
+, 2022, doi: 10.1109/TIE.2022.3183363.
+N. Yadav
+and T. N. Reddy, "Short-Circuit Fault Detection and Isolation Using Filter Capacitor Current Signature in Low-Voltage DC Microgrid Applications, " in
+I
+EEE Transactions on Industrial Electronics
+, doi: 10.1109/TIE.2021.3109523.
+N. Yadav
+and N. R. Tummuru, "A Real-Time Resistance Based Fault Detection Technique for Zonal Type Low-Voltage DC Microgrid Applications, " in
+IEEE Transactions on Industry Applications
+, vol. 56, no. 6, pp. 6815-6824, Nov.-Dec. 2020, doi: 10.1109/TIA.2020.3017564.
+Search
+Search

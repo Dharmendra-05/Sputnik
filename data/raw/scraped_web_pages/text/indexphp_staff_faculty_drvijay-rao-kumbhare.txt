@@ -1,0 +1,171 @@
+IIITM Gwalior
+Dr. Vijay Rao Kumbhare
+Home
+Faculties
+Dr. Vijay Rao Kumbhare
+Dr. Vijay Rao Kumbhare
+Assistant Professor , Department of Electrical and Electronics Engineering
+Email:
+vijay@iiitm.ac.in
+Experience:
+Pre-PhD: 5 Years 11 Months and Post-PhD: 4 Years 3 Months
+Address:
+Block IV, C- 201A, ABV-IIITM, Morena Link Road, Gwalior-474015 (M.P.)
+Personal Web Page:
+https://orcid.org/0000-0001-6941-2933
+Biography
+Dr. Vijay Rao Kumbhare:  SMIEEE (USA)
+Dr. Vijay Rao Kumbhare is currently working as an Assistant Professor in the Department of Electrical and Electronics Engineering at ABV-IIITM Gwalior, India. He has over 10 years of teaching experience from various reputable colleges/universities. He received his Ph.D. degree in Electronics & Communication Engineering from IIIT Naya Raipur, Chhattisgarh, India in Nov. 2021. He received his M.Tech degree in Electronics and Electrical Communication Engineering from Indian Institute of Technology, Kharagpur, in 2011 and B.Tech degree in Electronics and Telecommunication Engineering from National Institute of Technology, Raipur, in 2008. He has published more than 10 SCI Journals, and 17+ reputed international conference papers. He is an active IEEE Senior Member and affiliated with various Professional societies, including the International Association of Engineering (IAENG) and the National Society of Professional Engineers (NSPE). He has co-authored one textbook titled “Introduction to Microelectronics to Nanoelectronics: Design and Technology” (CRC Press, November 2020). He conferred two “Best Paper Award” at Shri Mata Vaishnav Devi University, Katra, J&K, INDIA, ICRTAET-2015, and Best Paper Award from Parul University International Conference on Engineering & Technology, PiCET-2024. He served as an active Finance Committee member of the IEEE Student Branch at IIIT Naya Raipur, India. He also organized and participated in various Faculty development programs and a reputable workshop. He is an active reviewer for reputed IEEE Transactions on Nanotechnology, Analog Integrated Circuits and Signal Processing (Springer), Journal of Computational Electronics, IET Nano-biotechnology, Scientific Reports (Springer Nature), and various other reputable journals and conferences.
+Academic Qualifications
+Selected Publications:
+Competitive Grant(s):
+Faculty Development / Management Development / Workshops / Conferences
+Academic Qualifications
+Degree
+Year
+Subject
+University/Institution
+Ph.D
+2021
+VLSI
+DSPM IIITNR NAYA RAIPUR (C.G.)
+M.Tech
+2011
+TSE
+IIT KHARAGPUR (W.B.)
+B.Tech
+2008
+ECE
+NIT RAIPUR (C.G.)
+Selected Publications:
+G. Gowthami, J. Aditya, and
+V. R. Kumbhare,
+“Secure and Energy-Efficient TRNG and NV–SRAM Design Using VGSOT–MTJ/CNTFET Hybrid Integration”
+,
+Journal of Magnetism and Magnetic Materials
+, Vol. 635, 173607 2025.  (DOI:
+doi.org/10.1016/j.jmmm.2025.173607
+) [
+Link
+]
+V. R. Kumbhare,
+T. Rathi, and M. K. Majumder, “Significance of Porous Graphene for Gas Sensing and Charge Storage Applications”, IETE Journal of Research, Taylor & Francis, vol.70, no. 08,  pp.6976-6987, 19 Feb 2024.  (
+DOI
+: 10.1080/03772063.2024.2315191) [
+Link
+]
+V. R. Kumbhare
+, P. P. Paltani, and M. K. Majumder, “First Principles Analysis of Intercalated Doped Zigzag MLGNR: Prospects for Nano-interconnect Applications,”
+Journal of Computational Electronics, Springer, Vol. 22,
+pp. 50-60,
+29 Nov.
+2022.
+(
+DOI
+: 10.1007/s10825-022-01976-9) [
+Link
+]
+V. R. Kumbhare
+, R. Kumar, M. K. Majumder, S. Kumar, P. P. Paltani, B. K. Kaushik, and R. Sharma, “High-Speed Interconnects: History, Evolution, and the Road Ahead,” in
+IEEE Microwave Magazine,
+vol. 23, no. 8, pp. 66-82, 07 July 2022
+. (
+DOI:
+10.1109/MMM.2021.3136268) [
+Link
+]
+C. C. Sahu,
+V. R. Kumbhare,
+and M. K. Majumder, “Compact AC Modeling of Eddy Current for Cylindrical Through Silicon Via,”
+IETE Journal of Research
+, ISSN: 0974-780X, vol. 69, issue-08, pp. 5399-5411, 06-Oct-2021. (
+DOI:
+10.1080/03772063.2021.1982410) [
+Link
+]
+V. R. Kumbhare
+, P. P. Paltani, and M. K. Majumder, “Performance Analysis of Mixed CNT Bundle Interconnects at 10 nm Technology,” in
+IET Circuits, Devices & Systems,
+vol. 14, no. 7, pp. 1049 – 1057, ISSN: 1751-8598, 17-August-2020.
+(DOI:
+10.1049/iet-cds.2019.0516
+) [
+Link
+]
+V. R. Kumbhare
+, P. P. Paltani, and M. K. Majumder, “Analysis of Top- and Side-Contact MLGNR Interconnects: Impact on Crosstalk, Stability and Electromigration,” in
+Journal of Computational Electronics, Springer,
+vol. 19, no. 4, pp. 1588-1596
+, ISSN:
+1572-8137, 12-Aug-
+2020.
+(
+DOI:10.1007/s10825-020-01558-7
+) [
+Link
+]
+V. R. Kumbhare
+, P. P. Paltani, and M. K. Majumder, “Relative stability of shielded top- and side contact multilayered GNR interconnects,” in
+International Journal of Electronics Letters,
+Vol. 9, no. 04, pp. 447-458, ISSN: 2168-1732,
+20-Jul-
+2020. (DOI
+:10.1080/21681724.2020.1793393
+) [
+Link
+]
+V. R. Kumbhare
+, P. P. Paltani, C. Venkataiah, and M. K. Majumder, “Analytical study of bundled MWCNT and edged-MLGNR interconnects: Impact on propagation delay and area,” in
+IEEE Transactions on Nanotechnology Letters
+, vol. 18, no. 1, pp. 606-610,
+ISSN:
+1941-0085, 10-June-2019.
+(DOI: 10.1109/TNANO.2019.2920679) [
+Link
+]
+V. R. Kumbhare
+, P. P. Paltani, and M. K. Majumder, “Impact of interconnect spacing on crosstalk for multilayered graphene nanoribbon,” in
+IETE Journal of Research
+,
+Taylors & Francis
+, vol. 68, issue 2, pp. 1064-1073, ISSN: 0974-780X, 11-July-2019
+(DOI: 10.1080/03772063.2019.1637788) [
+Link
+]
+Competitive Grant(s):
+Sl
+Grant (Project/ Consultancy)
+Funding Agency
+PI/Co-PI
+1
+Fabrication of Multi-layered Graphene Nanoribbon (MLGNR) Interconnects to Characterize an Optimum Crosstalk Delay
+INUP-CeNSE by MeitY at IISC Bangalore
+Co-PI
+2
+Low Power and Low Latency Interconnect Design for VLSI Circuits
+KLEF, Hyderabad (Internal Seed Research Grant)
+PI
+3
+IoT based Smart Irrigation System using AWS Cloud
+SigSemiCon Technologies Private Limited
+PI
+4
+Performance analysis of emerging spintronics devices for LIM and Hardware security
+SigSemiCon Technologies Private Limited
+PI
+Faculty Development / Management Development / Workshops / Conferences
+SN
+Title
+Period
+Sponsoring Organization
+Venue
+From
+To
+1.
+AI Enabled Autonomous Navigation Systems
+27-01-2026
+31-01-2026
+I-Hub data, IIIT Hyderabad
+KLEF, Hyderabad
+Search
+Search

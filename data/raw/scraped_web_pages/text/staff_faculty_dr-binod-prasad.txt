@@ -1,0 +1,371 @@
+IIITM Gwalior
+Dr. Binod Prasad
+Home
+Faculties
+Dr. Binod Prasad
+Dr. Binod Prasad
+Assistant Professor , Department of Electrical and Electronics Engineering
+Email:
+binod@iiitm.ac.in
+Experience:
+9 Years
+Address:
+C Block -109, Department of Electrical and Electronics Engineering, ABV-IIITM, Morena Link Road, Gwalior-474015 (M.P.)
+Personal Web Page:
+https://scholar.google.com/citations?hl=en&user=uEFj_HwAAAAJ&view_op=list_works&sortby=pubdate
+Biography
+Dr. Binod Prasad is currently working as an Assistant Professor in the Department of Electrical and Electronics Engineering at Atal Bihari Vajpayee-Indian Institute of Information Technology & Management, Gwalior. Prior to this, he was associated with Indian Institute of Technology Guwahati as a Post-Doctoral Fellow.
+He completed his Ph.D. from National Institute of Technology Durgapur in the area of wireless communication in 2017. His research interest includes Cognitive radio networks, Cooperative Communication, Energy Harvesting in Cognitive Radio Networks and Physical Layer Security. He is also serving as a reviewer to IEEE Access and Wiley journals.
+ORCID ID                    :
+orcid.org/0000-0002-5453-2075
+Research Interests:
+Wireless Communication, Cognitive Radio Networks, Cooperative Communication, IRS aided Communication, Application of Machine learning in Wireless communication
+Sponsored Projects:
+Journal Publication
+Conference Publication
+Academic Qualifications
+Experience:
+Selected Publications: (Up to 10 Journals/Conferences)
+Competitive Grant(s):
+Faculty Development / Management Development / Workshops / Conferences
+Sponsored Projects:
+1. Title: Machine Learning Aided Self Sustainable Future Wireless Networks
+Role: Principal Investigator, Funding Agency: DST- SERB, Govt. of India, (2022-25)
+Amount: Rs 2762475/-
+2.
+Title: AUTOEMR: An AI-based System for Generating Structured Medical Information
+Role: Co-Principal Investigator, Funding Agency: TIIC, ABV-IIITM Gwalior, (2021-22)
+Amount: 3,00,000/
+3.
+Title: Design of NextGen Hearing Aids
+Role: Co-Principal Investigator, Funding Agency: TIIC, ABV-IIITM Gwalior, (2021-22)
+Amount: 3,00,000/-
+Journal Publication
+B. Prasad
+, S. D. Roy, and S. Kundu. Performance of a Cognitive Relay Network under AF Relay Selection Scheme with Imperfect Channel Estimation.
+Radioengineering
+,
+Proceedings of Czech and Slovak Technical Universities
+vol. 25, no. 2, pages 289-296, 2016.
+B. Prasad
+, A. Bhowmick, S. D. Roy and S. Kundu. Performance of Cognitive Relay Network with Novel Hybrid Spectrum Access Schemes with Imperfect CSI.
+International Journal of Communication Systems, Wiley
+, Vol. 29, No. 11, pp.1761-1776, 2016.
+A. Bhowmick,
+B. Prasad
+, S. D. Roy and S. Kundu. Performance of Cognitive Radio Network with Novel Hybrid Spectrum Access Schemes.
+Wireless Personal Communications, Springer
+Vol, 91, no. 2, pp 541-560, June 2016.
+K. Yadav,
+B. Prasad
+, A. Bhowmick, S. D. Roy, and S. Kundu. Throughput Performance under Primary User Emulation Attack in Cognitive Radio Networks.
+International Journal of Communication Systems (IJCS), Wiley
+, Vol. 30, no. 18, pp- e3371, 2017.
+P. Maji,
+B. Prasad
+, S. D. Roy, S. Kundu. Secrecy Outage of a Cognitive Radio Network with Selection of Energy Harvesting Relay and Imperfect CSI. Wireless Personal communication, Springer, Vol. 100, no. 02, pp.-571-586, 2018.
+B. Prasad
+, S. D. Roy and S. Kundu. Performance of Cognitive Relay Network with Energy Harvesting Relay under Imperfect CSI. International Journal of Communication Systems, Wiley, Vol. 31, no. 09, pp.-e3549, 2018.
+C. Das,
+B. Prasad
+, A. Bhowmick, S. D. Roy, and S. Kundu. Performance of an Energy harvesting Cooperative Cognitive Radio Network with Hybrid Spectrum Access Scheme.
+Wireless Personal Communications, Springer
+, Vol. 99, no. 4, pp. 1503-1520, 2018.
+S. Nallagonda, A. Bhowmick,
+B. Prasad.
+Throughput performance of cooperative spectrum sensing network with improved energy detectors and SC diversity over fading channels. Wireless Networks, Vol. 27, no. 6, pp-1-12, 2021.
+S. Nallagonda, A. Bhowmick and
+B. Prasad.
+On Selection of Parameters for Cooperative Spectrum Sensing Schemes over
+κ
+–
+μ
+Fading Channels,
+IETE Journal of Research
+, pp. 1-11, 2022.
+A. Gupta, A. Trivedi, and
+B. Prasad.
+B-GWO based multi-UAV deployment and power allocation in NOMA assisted wireless networks,
+Wireless Networks
+., Pp. 1-13, 2022.
+A. Gupta, A. Trivedi, and
+B. Prasad.
+Multi-UAV deployment for NOMA-enabled wireless networks based on IMOGWO algorithm,
+AEU - International Journal of Electronics and Communications
+, Vol. 153,  pp. 15429, 2022.
+A. Gupta, A. Trivedi, and
+B. Prasad.
+Deployment and trajectory design of fixed-wing UAVs in NOMA assisted wireless networks
+,
+Physical Communication
+, Vol. 54, 2022.
+A. Bhowmick,
+B. Prasad, and
+S. Nallagonda
+.
+Throughput and harvesting time trade-off in a energy harvesting cognitive radio network
+Wireless Networks.,
+Vol. 29, pp. 2619–2633, 2023.
+A. Gupta, A. Trivedi, and
+B. Prasad.
+Multi-UAV and IRS placement for secure data transmission in NOMA-enabled wireless networks, A
+EU - International Journal of Electronics and Communications
+, Volume 178, 2024
+.
+V. Srivastava,
+B. Prasad,
+IRS assisted spectrum sensing in cognitive radio network with grey wolf optimization
+,
+Physical Communication
+,
+Volume 66, 2024.
+S Chatterjee, D Bhardwaj,
+B. Prasad
+, K Sarawadekar. Scalable Matrix Decomposition-Based Less-Complex HEVC Transform Architecture,
+IEEE Transactions on Consumer Electronics
+, Vol. 70, no. 4, pp. 6691-6699, 2024.
+V. Srivastava, B. Prasad, Enhancing Adaptive Spectrum Access: An Intelligent Reflecting Surface Assisted CRN for Future Wireless Communication, IEEE Access, Vol. 13, pp. 129348 -129358, 2025.
+V. Srivastava, B. Prasad, Performance Analysis of CR-NOMA Network with Grey Wolf Optimization and Intelligent Reflecting Surface, International Journal of Communication Systems, Wiley, Vol. 38, no. 13, pp.e70201, 2025.
+A. Gupta, A. Trivedi, and
+B. Prasad. A multi-objective optimization approach for path planning of fixed-wing UAVs in NOMA-THz networks,
+Wireless Networks.,
+2025. DOI: https://doi.org/10.1007/s11276-025-04004-3
+S. Sharma, D. Satyarthi, S.S. Rathore, B. Prasad. Image forgery detection and localization using deep learning techniques. J Forensic Sci.  Vol. 71, pp. 1680–1692,. DOI: https://doi.org/10.1111/1556-4029.70351, 2026.
+V. Srivastava, B. Prasad. Actor-critic based deep reinforcement learning framework for underlay communication. Wireless Networks, Springer, vol. 32, pp. 1947–1960, DOI: https://doi.org/10.1007/s11276-026-04161-z, 2026.
+V. Srivastava and B. Prasad. IRS Aided Non-linear Energy Harvesting with Harvester Sensitivity in CRN: A Deep Reinforcement Learning Approach, IEEE Communications Letters, vol. 30, pp. 2078-2082, 2026.
+Conference Publication
+B. Prasad
+, S. D. Roy and S. Kundu. Computation of Coverage Area of Cognitive Radio Network under Shadowed Environment with Spectrum Underlay.
+in Proc. of IEEE CIEC (intl Conf. on Control, Instrumentation, Energy and Communication)
+, Kolkata, Jan 2014.
+B. Prasad
+, S. D. Roy and S. Kundu. Outage and SEP of Secondary User with Imperfect Channel Estimation and Primary user interference.
+in Proc. of IEEE CONECCT
+, Bangalore, Jan 2014.
+B. Prasad
+, S. D. Roy and S. Kundu. Outage Performance of Cognitive Relay Network with Imperfect Channel Estimation Under Proactive DF Relaying.
+in Proc.of IEEE NCC
+, IIT Kanpur, Feb 2014.
+B. Prasad
+, S. D. Roy and S. Kundu. Outage and SEP Performance of Secondary User in Spectrum Sharing with Imperfect Channel Estimation.
+in Proc. of ICACC
+, Cochin, Aug. 2014.
+B. Prasad
+, S. D. Roy and S. Kundu. Outage performance of SU under spectrum sharing with imperfect CSI and primary user interference.
+in Proc. of ICACCI
+, New Delhi, Sept. 2014.
+B. Prasad
+, A. Roy, S. D. Roy and S. Kundu. Effects of Primary User Interference and Channel Estimation Errors on Ergodic Capacity of Secondary User.
+in Proc. of IEEE TENCON
+, Bangkok, Oct. 2014.
+S. Kundu,
+B. Prasad
+, S Dhar Roy. Spectrum sharing networks with imperfect channel state information.
+in Proc. of International Conference on Computer,Communication, Control and Information Technology (C3IT)
+, pp.1-6, Feb. 2015.
+B. Prasad
+, S. D. Roy and S. Kundu. Throughput of Secondary User in Underlay Cognitive Relay Network with Energy Harvesting.
+in Proc. of 18th International Symposium on Wireless Personal Multimedia Communications (WPMC-15)
+, Hyderabad, India.
+B. Prasad
+, S. D. Roy and S. Kundu. Secondary Throughput in Underlay Cognitive Radio Network with Imperfect CSI and Energy Harvesting Relay.
+in Proc. of IEEE International Conference on Advanced Networks and Telecommunications Systems (ANTS-2015)
+, Kolkata, India.
+P. Maji,
+B. Prasad
+, S. D. Roy, S. Kundu. Secrecy Outage of a Cognitive Relay Network with Energy Harvesting and Imperfect CSI.
+in Proc. of 18th International Symposium on Wireless Personal Multimedia Communications (WPMC-15)
+, Hyderabad, India.
+R. Sanyal,
+B. Prasad
+, S. D. Roy and S. Kundu. Performance Analysis of Power Controlled Cognitive Radio with Imperfect Nakagami-m Fading CSI.
+in Proc. of International Conference on Microelectronics, Computing and Communication (MicroCom 2016)
+, Durgapur, Jan. 2016.
+S. Sharma,
+B. Prasad
+, S. D. Roy and S. Kundu. Outage Performance of Secondary User in Cognitive Relay Network with Multiple PUs.
+in proc. of International conference Recent Advances on Information Technology (RAIT)
+, ISM Dhanbad, March 2016.
+B. Prasad
+, A. U G Sankararao, S. D. Roy and S. Kundu. Throughput and Outage of a Wireless Energy Harvesting Based Cognitive Relay Network.
+in Proc. of ICACCI
+, Jaipur, India.
+B. Prasad
+, R. Bhattacharjee and S. K. Bose, "Cooperative Communication under Nonlinear Energy Harvesting Model and Interference Signal,"
+in proc. of IEEE
+TENCON
+, Kochi, India, Oct. 2019.
+Academic Qualifications
+Degree
+Year
+Subject
+University/Institution
+PhD
+2017
+Wireless Communication
+National Institute of Technology Durgapur
+M. Tech.
+2011
+Electronics and Communication Engg.
+Kalyani Govt. Engineering College, West Bengal
+B.Tech.
+2006
+Electronics and Communication Engg.
+West Bengal University of Technology
+Experience:
+Sl. No.
+Organisation
+Position held
+Pay scale
+From
+To
+Total duration
+1
+ABV-IIITM Gwalior
+Assistant Professor (Grade-I)
+Pay level-12, AGP-8000
+28.12.2023
+Till Date
+2 Yr 3 months
+2
+ABV-IIITM Gwalior
+Assistant Professor (Grade-II)
+Pay level-11, AGP-7000
+22.12.2022
+28.12.2023
+1 Yr
+3
+ABV-IIITM Gwalior
+Assistant Professor (Grade-II)
+Pay level-10, AGP-6000
+21.02.2019
+21.12.2022
+3 yrs 10 months
+4
+IIT Guwahati
+Institute Post Doctoral Fellow
+26.03.2018
+7.02.2019
+10 months
+5
+VPKBIET, Baramati, Pune
+Asst. Professor
+15600-39100 with AGP 6000
+15.06.2017
+21.03.2018
+9 months
+Selected Publications: (Up to 10 Journals/Conferences)
+V. Srivastava,
+B. Prasad
+, Enhancing Adaptive Spectrum Access: An Intelligent Reflecting Surface Assisted CRN for Future Wireless Communication, IEEE Access, Vol. 13, pp. 129348 -129358, 2025.
+V. Srivastava,
+B. Prasad
+, Performance Analysis of CR-NOMA Network with Grey Wolf Optimization and Intelligent Reflecting Surface, International Journal of Communication Systems, Wiley, Vol. 38, no. 13, pp.e70201, 2025.
+A. Gupta, A. Trivedi, and
+B. Prasad
+. A multi-objective optimization approach for path planning of fixed-wing UAVs in NOMA-THz networks, Wireless Networks., vol.31, no. 7, pp.4483-4497, 2025.
+A. Trivedi,
+B. Prasad
+, “Multi-UAV and IRS placement for secure data transmission in NOMA-enabled wireless networks,” AEU - International Journal of Electronics and Communications, Vol. 178, 2024.
+V. Srivastava,
+B. Prasad
+, “IRS assisted spectrum sensing in cognitive radio network with grey wolf optimization,” Physical Communication, Vol. 66, 2024.
+S Chatterjee, D Bhardwaj,
+B. Prasad
+, K Sarawadekar, “Scalable Matrix Decomposition-Based Less-Complex HEVC Transform Architecture,” IEEE Transactions on Consumer Electronics, Vol. 70, no. 4, pp. 6691-6699, 2024.
+S. Nallagonda, A. Bhowmick and
+B. Prasad,
+“On Selection of Parameters for Cooperative Spectrum Sensing Schemes over κ–μ Fading Channels,” IETE Journal of Research, pp. 1-11, 2023.
+A. Bhowmick,
+B. Prasad
+, and S. Nallagonda, “Throughput and harvesting time trade-off in a energy harvesting cognitive radio network,” Wireless Networks., Vol. 29, pp. 2619–2633, 2023.
+A. Gupta, A. Trivedi, and
+B. Prasad
+, “B-GWO based multi-UAV deployment and power allocation in NOMA assisted wireless networks,” Wireless Networks., pp. 1-13, 2022.
+A. Gupta, A. Trivedi, and
+B. Prasad
+, “Multi-UAV deployment for NOMA-enabled wireless networks based on IMOGWO algorithm,” AEU-International Journal of Electronics and Communications, Vol. 153, pp. 15429, 2022.
+A. Gupta, A. Trivedi, and
+B. Prasad
+, “Deployment and trajectory design of fixed-wing UAVs in NOMA assisted wireless networks,” Physical Communication, Vol. 54, 2022.
+R.K. Ratnesh, A. Goel, G. Kaushik, H. Garg, Chandan, M. Singh,
+B. Prasad
+, “Advancement and challenges in MOSFET scaling,” Materials Science in Semiconductor Processing, Vol. 134, 2021.
+S. Nallagonda, A. Bhowmick,
+B. Prasad
+, “Throughput performance of cooperative spectrum sensing network with improved energy detectors and SC diversity over fading channels,” Wireless Networks, Vol. 27, no. 6, pp-1-12, 2021.
+Competitive Grant(s):
+Sl
+Grant (Project/ Consultancy)
+Funding Agency
+PI/Co-PI
+1
+Machine Learning Aided Self Sustainable Future Wireless Networks
+SERB(DST),GOI
+PI
+2
+Design of NextGen Hearing Aids
+TIIC, ABV-IIITM Gwalior
+Co-PI
+3
+An AI-based System for Generating Structured Medical Information
+TIIC, ABV-IIITM Gwalior
+Co-PI
+Faculty Development / Management Development / Workshops / Conferences
+SN
+Title
+Period
+Sponsoring Organization
+Venue
+From
+To
+1.
+Innovations in IoT for Emerging Applications
+12.02.2022
+16.02.2022
+TIIC, ABV-IIITM Gwalior
+ABV-IIITM Gwalior
+2.
+Novel Tools and Techniques for UAV Assisted Communication
+26.06.2023
+25.07.2023
+SERB, GOI
+ABV-IIITM Gwalior
+3
+Machine Learning for Wireless Communication and Networking
+15.07.2024
+21.07.2024
+Self finance
+ABV-IIITM Gwalior
+4
+Hands-on on Machine Learning for Signal Processing
+1.07.2024
+7.07.2024
+Self finance
+ABV-IIITM Gwalior
+5
+Role of AI-Powered Techniques for Next-Generation Networks
+16.07.2024
+22.07.2024
+Self finance
+ABV-IIITM Gwalior
+6
+Emerging Tools and Techniques for 6G Wireless Communication
+21.02.25
+25.02.25
+SERB-Sponsored
+Dept. of EEE ABV-IIITM Gwalior
+7
+Intelligent and Sustainable Communication Technology for 6G and Beyond Networks
+13.07.2025
+22.07.2025
+Sponsored by E&ICT Academy, IIITDM Jabalpur
+Dept. of EEE ABV-IIITM Gwalior
+8
+Recent Developments in Communication and Antenna Design Technology for 6G and beyond
+21.07.2025
+30.07.2025
+Sponsored by E&ICT Academy, NIT Warangal
+Dept. of EEE ABV-IIITM Gwalior
+Search
+Search

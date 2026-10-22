@@ -1,0 +1,144 @@
+IIITM Gwalior
+Prof. Kiran Kumar Pattanaik
+Home
+Faculties
+Prof. Kiran Kumar Pattanaik
+Prof. Kiran Kumar Pattanaik
+Professor
+Email:
+kkpatnaik@iiitm.ac.in
+Address:
+Block III, Room 117, Department of Information Technology, ABV-IIITM, Morena Link Road, Gwalior-474015 (M.P.)
+Personal Web Page:
+https://orcid.org/0000-0003-3920-1873
+Biography
+K K Pattanaik holds Bachelor degree in Electrical & Electronics Engineering, MTech, and PhD in Computer Science & Engineering. He works in various engineering application domains involving Distributed and Mobile Computing, Wireless Sensor Network protocols, and Edge Computing. Dr. Pattanaik (Senior Member of IEEE) is a reviewer for several leading Journals in the areas of communication, networks and IIoT.
+He serves the Advisory Board - Scientific Consultation Panel at the Digital Innovation Centre (DiGInnoCent s.r.o.
+https://www.diginnocent.com/
+) based at Czech Republic in the area of Distributed Computing and Industrial IoT. DIC has collaboration with 13 countries executing several projects pan Europe and outside. Recently he is nominated as the
+"Member Nomination Committee" of Shastri Indo Canada Institute (SICI)
+. Currently, he is the office bearer for
+IEEE Systems Council (MP Section Chapter)
+in the capacity of Vice-Chair.
+He received the
+ABV - Research Excellence Award - 2023
+for his outstanding contributions in research and scholarly activities on the 17 January 2024.
+Certificate of Honour
+From left: Prof. K K Pattanaik, Prof. Kripa Shankar, Prof. Durg Singh Chauhan, Prof. Sri Niwas Singh
+Source: SCOPUS (updated on 16.11.2024)
+Other Details
+Academic Qualifications
+Research Interests
+Outreach activities
+Selected Publications
+Research Lab(s)
+Faculty Development / Management Development / Workshops / Conferences
+Other Details
+Number of PhD Students Graduated
+: 09
+M. Tech. Graduated
+: 76
+Number of Publications
+: 34 (Journals), 23 (Conferences), h-index: 20, i10 index: 42
+Number of Projects:
+09
+Number of Keynote/Invited Talks Delivered:
+08
+Number of Committee Memberships:
+06
+Patents:
+01
+Academic Qualifications
+Degree
+Year
+Subject
+University/Institution
+PhD
+2010
+Computer Science and Engineering
+Birla Institute of Technology, Mesra, Jharkhand
+M. Tech.
+2003
+Computer Science and Engineering
+MNNIT Allahabad, Prayagraj, UP
+B.E.
+1997
+Electrical and Electronics Engineering
+Kuvempu University/BIET, Davanagere, Karnataka
+Research Interests
+Distributed and Mobile Computing, WSN protocols, Edge Computing, Industrial IoT
+Outreach activities
+Vice-Chair IEEE Systems Council (Madhya Pradesh)
+Associate Editor IEEE Internet of Things Journal
+Selected Publications
+Himanshu Gauttam, K.K. Pattanaik, Saumya Bhadauria, Garima Nain, “SCL: A sustainable deep learning solution for edge computing ecosystem in smart manufacturing,” in Journal of Industrial Information Integration, Vol. 42, 2024.
+Garima Nain, K. K. Pattanaik, Gopal Krishan Sharma, Himanshu Gauttam, “PackMASNet: An information integration approach for quality inspection in industry 5.0,” in Expert Systems with Applications, Vol. 255 part B, 2024.
+Himanshu Gauttam, K.K. Pattanaik, Saumya Bhadauria, Garima Nain, Putta Bhanu Prakash, “An efficient DNN splitting scheme for edge-AI enabled smart manufacturing,” in Journal of Industrial Information Integration, Vol. 34, 2023.
+Garima Nain, K.K. Pattanaik, G. K. Sharma, “Towards Edge Computing in Intelligent Manufacturing: Past, Present and Future,” in Journal of Manufacturing Systems, Vol. 62, 2022.
+Himanshu Gauttam, K.K. Pattanaik, Saumya Bhadouria, “Cost Aware Topology Formation Scheme for Latency Sensitive Applications in Edge Infrastructure-as-a-Service Paradigm,” in Journal of Network and Computer Applications, Vol. 199, 2022.
+S. Jain, K. K. Pattanaik, R. K. Verma, S. Bharti and A. Shukla, "Delay-Aware Green Routing for Mobile-Sink-Based Wireless Sensor Networks," in IEEE Internet of Things Journal, Vol. 8, no. 6, 2021.
+S. Bharti, K. K. Pattanaik, P. Bellavista, "Value of Information Based Sensor Ranking for Efficient Sensor Service Allocation in Service Oriented Wireless Sensor Networks," in IEEE Transactions on Emerging Topics in Computing, Vol. 9, 2021.
+Rahul Kumar Verma, K. K. Pattanaik, Sourabh Bharti, Divya Saxena, and Jiannong Cao., “A Query Processing Framework for Efficient Network Resource Utilization in Shared Sensor Networks,” in ACM Transactions on Sensor Networks, Vol. 16, 2020.
+Sapna, K.K. Pattanaik, Aditya Trivedi, “A dynamic distributed boundary node detection algorithm for management zone delineation in Precision Agriculture,” in Journal of Network and Computer Applications, Vol. 167, 2020.
+Shubhra Jain, K.K. Pattanaik, Anupam Shukla, “QWRP: Query-driven virtual wheel based routing protocol for wireless sensor networks with mobile sink,” in Journal of Network and Computer Applications, Vol. 147, 2019.
+Research Lab(s)
+Sl
+Grant (Project/ Consultancy)
+Funding Agency
+PI/Co-PI
+1
+Information-Centric Networks for Resilient Smart Urban InfRastructurE
+IGSTC
+PI
+2
+Dynamic Bayesian Network Model for Behavioral Study of Autonomous Data Agents
+SERB
+PI
+3
+Emerging Trends in the Application of Digital Technology in Post-Disaster Management
+SICI LG
+PI
+4
+Host Menor under ASEAN program
+ASEAN
+PI
+Faculty Development / Management Development / Workshops / Conferences
+SN
+Title
+Period
+Sponsoring Organization
+Venue
+From
+To
+1.
+General Chair in ANTIC-2023
+20/12/2023
+22/12/2023
+Self
+Banaras Hindu University, Varanasi
+2.
+General Chair in ANTIC-2022
+22/12/2022
+24/12/2022
+Self
+Banaras Hindu University, Varanasi
+3
+General Chair in ANTIC-2021
+17/12/2021
+19/12/2021
+Self
+Banaras Hindu University, Varanasi
+4
+Emerging Trends in the Application of Digital Technology in Post-Disaster Management
+16/03/2023
+17/03/2023
+SICI
+ABV-IIITM Gwalior
+5
+Advanced E-SDP on “IoT Techniques in Health and Environment”
+21/01/2025
+25/01/2025
+MSME, Govt. of India
+ABV-IIITM Gwalior
+Search
+Search

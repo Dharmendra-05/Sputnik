@@ -1,0 +1,202 @@
+IIITM Gwalior
+Sponsored Projects
+Home
+Sponsored Projects
+Sponsored Projects
+IIITM carries out research projects sponsored by external agencies. These projects are across several fields of technology and management. Research is an important area for us, and the best human and technological resources are deployed for successful completion these projects. These external projects are normally placed under a faculty's supervision. For us research is integral to learning and thus a continuous process. Some of our ongoing sponsored projects are as here under.
+Research Projects:
+S. No.
+Title of the Project
+Name of Principal Investigator
+Funding Agency
+1
+Technology Incubation & Development of Entrepreneurs (TIDE 2.0) in the areas of Electronics and ICT
+Dr. Manoj Kumar Dash
+MCIT, DIT, New Delhi
+2
+UNNAT BHARAT ABHIYAN
+Dr Vishal Vyas
+MHRD,
+3
+Assistive Learning Device for Children with Hearing Loss
+Dr Vinal Patel
+SERB NEW DELHI
+4
+Compact Modelling for Quasi-Ballistic Transport in GAA MOSFET and Design of Radiation Hardened SRAM Array
+Dr Gaurav Kaushal
+SERB NEW DELHI
+5
+Graph Theoretic Approach in Large scale Epidemic and Ecological Models
+Dr Anuraj Singh
+SERB NEW DELHI
+6
+Malware Analysis using Machine Learning Techniques for Industrial Control
+Prof Aditya Trivedi
+IIT Kanpur
+7
+Design of Privacy -preserving and efficient mechanisms for handling heterogeneous biometric data in the context of Aadhaar
+Dr  Debanjan Sadhya
+SERB,New Delhi
+8
+Artificial Intelligence Enabled Dialogue based Online Medical System Development for Precision Healthcare
+Dr  Santosh Singh Rathore
+SERB,New Delhi
+9
+Research Productivity and Performance Enhancement System (CARS)
+Prof   Gyan Prakash
+DRDO,AGRA
+10
+Study of Impact of Integration, Seasonality and Control on Ecological and Epidemiological Models
+Dr  Anuraj Singh
+SERB,NEW DELHI
+11
+Dynamic Bayesian Network model for behavioural study of autonomous data agents"
+Dr  K K Pattanaik
+SERB,NEW DELHI
+12
+Machine Learning Aided Self Sustainable Future Wireless Networks
+Dr  Binod Prasad
+SERB,NEW DELHI
+13
+Developing a framework for assessing innovation readiness, research intensity and technology resilience of firms
+Prof   Gyan Prakash
+DSIR,NEW DELHI
+14
+Chips to Startup (C2S) Programme
+Prof Manisha Pattanaik  Chief Investigator
+Meit New Delhi
+15
+Purification and Valorization through Indigenous Tailoring of Raw Polymeric Waste into Advanced Multidimensional Carbon Nano Materials (PAVITRAM) for Large Scale Energy Storage Applications Including Supercapacitors and Batteries"
+Prof  Anurag Srivastava
+Kumaun University , Nainital
+16
+“ Puff Dispersion Model for Instantaneous Release of Heavy Gas Chemicals"
+Prof Joydip Dhar
+DRDE , Gwalior
+17
+“ Impact Analysis of Women Police Station (WPS) to reduce crime against women in the state of Madhya Pradesh "
+Prof Anurag Srivastava
+National Commission for Women , New Delhi
+18
+Exploring Trends in Science Technology and Innovation (STI) Indicators for Policy Planning
+Dr Vishal Vyas
+DST , New Delhi
+19
+“ Design of Metamaterials for biosening and ICT applications .
+Dr  Pinku Ranjan
+DST , New Delhi
+20
+“ Service Quality Index for In house Medical Facilities Case of Private and Public Higher Educational Institutional Institutions in India .
+Dr  Arun kumar
+ICSSR, New Delhi
+21
+Development of an Adaptive Smart City Framework to solve urban area problems using Internet of Things
+Dr  Veena  Anand
+SERB New Delhi
+22
+Development of Prototype Assistive Listening Device by Incorporating a Microphone Array and Haptic Stimulation
+Dr Vinal Patel
+DBT ,New Delhi
+23
+Design and Development of Intelligent Physical Layer Security Techniques for Wireless Health Monitoring Applications
+Dr  Mahendra Kumar Shukla
+SERB New Delhi
+24
+Design and Analysis of Hybrid FSO/THZ- based Backhaul Networks for 6G Communications
+Dr  Praveen  Kumar Singhya
+SERB New Delhi
+25
+Design and Development of a Millimeter wave Circularly Polarized Dielectric Resonator Antenna for Ka -Band (26.5 GHz-40 GHz) Satellite IoT Applications
+Dr  Rakesh  Chowdhury
+SERB New Delhi
+26
+A conceptual study on Model based Systems Engineering in the context of Comple Systems from DRDO ADRDE through contract for acquisition of research services mode
+Prof Gyan Prakash
+ADRDE AGRADRDO
+27
+Unifying Goals in Smart EV Charging through Game Theory and Multi- Objective Optimization
+Prof Pramod Kumar Singh
+SPARC , IIT Kharagpur
+28
+“Two Dimensional Graphitic Carbon Nitride Hybrids based Solid State Flexible Supercapacitors Synthesis Simulation Characterization and Fabrication of High Energy and Power Density Devices”
+Prof Anurag Srivastava
+SPARC , IIT Kharagpur
+29
+A Scalable Consensus and Energy Efficient Blockchain Enabled Healthcare System
+Dr Amrendra Singh Yadav
+C3IHUB'S IIT Kanpur
+30
+Rekhi Centre of Excellence for the Science of Happiness
+Dr Kapil Kant and Dr Rashmi Ranjan
+Rekhi Centre of Excellence for the Science of Happiness
+31
+Design and analysis of Reconfigurable THz antenna with Machine learning approach for 6G Application
+Dr Pinku Ranjan
+TCoE India
+32
+Multihop Hybrid THz FSO Assisted Backhaul Links for Sixth Generation Communication
+Dr Gaurav Pandey
+TCoE India
+33
+Design and analysis of a semantic learning based architecture for end-to-end communication with resource management
+Prof Aditya Trivedi and CO-PI Dr Mahendra Kumar Shukla
+TCoE India
+34
+Trackling Channel Estimation in 6G based ISAC System aided by Intelligent Reflecting Surface
+Prof Aditya Trivedi and CO-PI Dr Mahendra Kumar Shukla
+TCoE India
+35
+Development of multi-refrence active noise cancellation and bone conduction headset for cleare communication under an extremely noisy environment of flight operation
+Dr Vinal Patel
+DRDO New Delhi
+36
+Behavior -Conditioned Safety Aware Synthetic Generation for the Indian traffic
+Dr Rahul Kala
+IIIT Hyderabad
+37
+Conceptual mathematical modeling for ecological sustainability
+Dr Purnenu Mishra
+Norwegian University of Life Sciences
+38
+Wellness Sense: Autonomous System for Smart Preventive Lifestyle Management
+Dr Anjali
+IIT MANDI
+39
+Delopment of Relayed Terahertz/Free space optical based communication systems over fadin and turbulent environment
+Dr Gaurav Sharma
+DRDO,New Delhi
+40
+Devlopment of Securev Mixed Terahertz Underwater Wireless Opticals Communication systems for Naval applications
+Dr Gaurav Sharma
+ANRF,New Delhi
+41
+Developing Standarddized RF Data frameworks for AI Powered 6G Networks
+Dr Amandeep Kaur
+ANRF,New Delhi
+42
+Design of Compact MIMO Circularly Polarized Antenna for Next Generation Wireless Communications
+Dr Somesh Kumar
+Vidhilekha Soft Solutions Pvt Ltd.Haryana
+43
+Relevance of Clinical Evidence Data for Determining Insurance Premium and Covergage
+Dr Narendra Singh Punn
+IIT Bhilai
+44
+Highspeed Stochastic Simulation Framework for Nanostructured Materials in Advanced Biomedical Applications
+Dr Alok Kamal
+ANRF,New Delhi
+45
+Micro Orgnism Physics Driven neural networks (MOPD -NNs) for thermo-bioconvection in porus cavities
+Dr Prabir Barman
+ANRF,New Delhi
+46
+A Study on the social integration of disabled persons and use of AI Assistance Technology researce. The Contribution of higher Education in India.
+Dr M K Dash (PI) & Dr Veena Anand (Co-PI)
+HEFA, Bengaluru
+47
+Aggregation operators on different classes of intuitionistic fuzzy numbers and its applications
+Dr Jeevaraj S & Dr Pragya Shukla
+KFU, Saudi Arabia
+×
+Search
+Search

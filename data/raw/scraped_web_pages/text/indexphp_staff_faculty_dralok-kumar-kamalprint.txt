@@ -1,0 +1,284 @@
+IIITM Gwalior
+Dr. Alok Kumar Kamal
+Home
+Faculties
+Dr. Alok Kumar Kamal
+Dr. Alok Kumar Kamal
+Assistant Professor , Department of Electrical and Electronics Engineering
+Email:
+kamal@iiitm.ac.in
+Experience:
+AKTU(Assistant professor)  Aug 2013 to May 2017>  ABV-IIITM Gwalior(Assistant professor)26th Dec 2022 to Present
+Address:
+C Block , Room No-C106, ABV-IIITM, Morena Link Road, Gwalior-474015 (M.P).
+Personal Web Page:
+https://www.iiitm.ac.in/0000-0002-9211-4368
+Biography
+Dr. Alok Kumar Kamal is an assistant professor of Electrical and Electronics Engineering at the Atal Bihari Vajpayee - Indian Institute of Information Technology & Management Gwalior. He received his master’s in VLSI design from NIT Hamirpur, Himachal Pradesh in 2013 and his Ph.D. from Indian Institute of Technology Patna, in the area of emerging MOS transistors for neuromorphic applications in 2022. Presently he is exploring, device-circuit co-simulation design for the development of Spiking Neural Networks (SNN). He has published his works in IEEE Transactions (TED, TNANO) and other SCI listed journals.
+Experience:
+1. Assistant professor
+ABV-IIITM Gwalior
+(26
+th
+Dec 2022 to Present)
+2. Assistant professor
+AKTU
+(Aug 2013 to May 2017)
+Teaching Interests: 1) Solid state devices
+2) Analog electronics
+3) VLSI Design
+4) VLSI Technology
+Research Interests: 1) Semiconductor device physics
+2) Design, simulation and modelling of semiconductor devices
+3) Capacitorless memory
+4) Device based artificial neuron/synapse
+5) Neuromorphic hardware
+Member of Professional bodies:
+IEEE Circuits and Systems Society
+IEEE Electron Device Society
+IEEE Member
+IEEE Electronic Packaging Society
+List of Publications:
+Patent:
+Abhash Kumar, Bharat Gupta, Jawar Singh, and
+Alok Kumar Kamal
+, “An Ultra-Low Energy Charge Trapping Transistor Device with Neuro-Inspired Learning Capabilities,” India Patent No. 542768 [Granted]
+Journals:
+A. K. Kamal
+, N. Kamal, and J. Singh, “A low power L-shaped gate bipolar impact ionization MOSFET based capacitorless one transistor dynamic random access memory cell”,
+Japanese Journal of Applied Physics
+185301 (2021).
+A. K. Kamal
+, and J. Singh, “Fully Planar Impact Ionization (I
+2
+)-RAM Cell With High- Performance and Non-destructive Readout”,
+IEEE Transactions on Electron Devices
+, vol. 68, No. 9, pp. 4350-4355, (2021).
+A. K. Kamal
+, and J. Singh, “Simulation-Based Ultralow Energy and High-Speed LIF Neuron Using Silicon Bipolar Impact Ionization MOSFET for Spiking Neural Networks”,
+IEEE Transactions on Electron Devices
+, vol. 67, No. 6, pp. 2600-2606, (2020).
+N. Kamal,
+A. K. Kamal
+and J. Singh, “L-Shaped Tunnel Field-Effect Transistor-Based 1T DRAM With Improved Read Current Ratio, Retention Time, and Sense Margin”,
+IEEE Transactions on Electron Devices
+, vol. 68, No. 6, pp. 2705-2711, (2021).
+A. K. Kamal
+, A. Thakur and J. Singh, “Emulating Switching from Short-Term to Long-Term Plasticity of Bio-Synapse using Split Gate MOSFET”,
+IEEE Transactions on Nanotechnology
+, vol. 21,pp. 449-454, (2022).
+A. Kumar,
+A. K. Kamal
+, J. Singh and B. Gupta, "Ultra Low Energy Charge Trapping MOSFET with Neuro-Inspired Learning Capabilities," in
+IEEE Transactions on Nanotechnology
+, doi: 10.1109/TNANO.2023.3283987.
+A. Lahgere,
+A. K. Kamal
+and R. Kumar, "Band-to-Band Tunneling based Unified RAM (URAM) for Low Power Embedded Applications," in
+IEEE Transactions on Nanotechnology
+, doi: 10.1109/TNANO.2024.3436014.
+M. M. Ahmad,
+A. K. Kamal
+, H. Agarwal and A. Lahgere, "Revisiting Negative Capacitance Effect for 1T-DRAM Application," in
+IEEE Transactions on Electron Devices
+, vol. 73, no. 6, pp. 3557-3564, June 2026, doi: 10.1109/TED.2026.3683039.
+List of Publications:
+Academic Qualifications
+Experience
+Research Interests
+Selected Publications: (Up to 10 Journals/Conferences)
+Competitive Grant(s):
+Faculty Development / Management Development / Workshops / Conferences
+List of Publications:
+Patent:
+Abhash Kumar, Bharat Gupta, Jawar Singh, and
+Alok Kumar Kamal
+, “An Ultra-Low Energy Charge Trapping Transistor Device with Neuro-Inspired Learning Capabilities,” India Patent No. 542768 [Granted]
+Journals:
+A. K. Kamal
+, N. Kamal, and J. Singh, “A low power L-shaped gate bipolar impact ionization MOSFET based capacitorless one transistor dynamic random access memory cell”,
+Japanese Journal of Applied Physics
+185301 (2021).
+A. K. Kamal
+, and J. Singh, “Fully Planar Impact Ionization (I
+2
+)-RAM Cell With High- Performance and Non-destructive Readout”,
+IEEE Transactions on Electron Devices
+, vol. 68, No. 9, pp. 4350-4355, (2021).
+A. K. Kamal
+, and J. Singh, “Simulation-Based Ultralow Energy and High-Speed LIF Neuron Using Silicon Bipolar Impact Ionization MOSFET for Spiking Neural Networks”,
+IEEE Transactions on Electron Devices
+, vol. 67, No. 6, pp. 2600-2606, (2020).
+N. Kamal,
+A. K. Kamal
+and J. Singh, “L-Shaped Tunnel Field-Effect Transistor-Based 1T DRAM With Improved Read Current Ratio, Retention Time, and Sense Margin”,
+IEEE Transactions on Electron Devices
+, vol. 68, No. 6, pp. 2705-2711, (2021).
+A. K. Kamal
+, A. Thakur and J. Singh, “Emulating Switching from Short-Term to Long-Term Plasticity of Bio-Synapse using Split Gate MOSFET”,
+IEEE Transactions on Nanotechnology
+, vol. 21,pp. 449-454, (2022).
+A. Kumar,
+A. K. Kamal
+, J. Singh and B. Gupta, "Ultra Low Energy Charge Trapping MOSFET with Neuro-Inspired Learning Capabilities," in
+IEEE Transactions on Nanotechnology
+, doi: 10.1109/TNANO.2023.3283987.
+A. Lahgere,
+A. K. Kamal
+and R. Kumar, "Band-to-Band Tunneling based Unified RAM (URAM) for Low Power Embedded Applications," in
+IEEE Transactions on Nanotechnology
+, doi: 10.1109/TNANO.2024.3436014.
+Conferences:
+A. K. Kamal
+, N. Kamal and A. Lahgere, "Scalability Prespective of Nanotube TFET Capacitorless DRAM in Sub-20 nm Regime,"
+Proc. Int. IEEE Latin American Electron Devices Conference (LAEDC), Guatemala City, Guatemala
+, May 2024, pp. 1-4.
+L. Ahire, A. Shah, K. Lakshya and
+A. K. Kamal
+, "Kernel Prediction based Blind Motion Deblurring," Proc. Int. 2nd IEEE International Conference on Interdisciplinary Approaches in Technology and Management for Social Innovation
+(IATMSI)
+, Gwalior, India, March 2024, pp. 1-6.
+R. Maheshwari, K. Pathak and
+A. K. Kamal
+, "Context Aware CNN approach to denoise Salt and Pepper Images," Proc. Int. 2nd IEEE International Conference on Interdisciplinary Approaches in Technology and Management for Social Innovation
+(IATMSI)
+, Gwalior, India, March 2024, pp. 1-6.
+A. Kumar,
+A. K. Kamal
+, J. Singh and B. Gupta, "Fully Depleted MOSFET Based Bio-Plausible Synapse for Ultra-Low Energy Applications," 2023
+27th International Conference Electronics, Palanga, Lithuania
+, 2023, pp. 1-5, doi: 10.1109/IEEECONF58372.2023.10177580.
+Academic Qualifications
+Degree
+Year
+Subject
+University/Institution
+PhD
+2022
+Electrical Engineering
+IIT Patna, Bihar
+M. Tech.
+2013
+VLSI Design
+NIT Hamirpur, Hamirpur, HP
+B.E.
+2009
+Electronics and Communication Engineering
+Dr.KNMIET, Gaziabad, UP
+Experience
+1. Assistant professor
+ABV-IIITM Gwalior
+26
+th
+Dec 2022 to Present
+2. Assistant professor
+AKTU
+Aug 2013 to May 2017
+Research Interests
+Device Modelling and Simulation of Semiconductor Devices, Volatile and Non-Volatile Memories, Neuromorphic Computing.
+Selected Publications: (Up to 10 Journals/Conferences)
+M. M. Ahmad,
+A. K. Kamal
+, H. Agarwal and A. Lahgere, "Revisiting Negative Capacitance Effect for 1T-DRAM Application," in
+IEEE Transactions on Electron Devices
+, pp.1-8, 2026 doi: 10.1109/TED.2026.3683039.
+A. Lahgere,
+A. K. Kamal
+and R. Kumar, "Band-to-Band Tunneling Based Unified RAM (URAM) for Low Power Embedded Applications," in
+IEEE Transactions on Nanotechnology
+, vol. 23, pp. 629-635, 2024, doi: 10.1109/TNANO.2024.3436014.
+A. Kumar,
+A. K. Kamal
+, J. Singh and B. Gupta, "Ultra Low Energy Charge Trapping MOSFET With Neuro-Inspired Learning Capabilities," in
+IEEE Transactions on Nanotechnology
+, vol. 22, pp. 266-272, 2023, doi: 10.1109/TNANO.2023.3283987.
+A. K. Kamal
+, N. Kamal, A. Lahgere and S. Kumar, "Energy Efficient Negative Capacitance L-Shaped Tunnel Field Effect Transistor," TENCON 2025 - 2025 IEEE Region 10 Conference (TENCON), Kota Kinabalu, Malaysia, 2025, pp. 875-879, doi: 10.1109/TENCON66050.2025.11374963.
+K. Lakshya,
+A. K. Kamal
+, A. Anjali and H. Rai, "Dual-Stage Inpainting Approach for Character Reconstruction in Ancient Hindi Texts,"
+2024 IEEE International Conference on Computer Vision and Machine Intelligence (CVMI)
+, Prayagraj, India, 2024, pp. 1-6, doi: 10.1109/CVMI61877.2024.10782411.
+A. Shah,
+A. K. Kamal
+and Neeraj, "Steganographic Encryption and Decryption Using Duality Preserving GANs,"
+2024 IEEE 22nd International Conference on Industrial Informatics (INDIN)
+, Beijing, China, 2024, pp. 1-5, doi: 10.1109/INDIN58382.2024.10774348.
+A. K. Kamal
+, N. Kamal and A. Lahgere, "Scalability Prespective of Nanotube TFET Capacitorless DRAM in Sub-20 nm Regime,"
+2024 IEEE Latin American Electron Devices Conference (LAEDC)
+, Guatemala City, Guatemala, 2024, pp. 1-4, doi: 10.1109/LAEDC61552.2024.10555702.
+L. Ahire, A. Shah, K. Lakshya and
+A. K. Kamal
+, "Kernel Prediction based Blind Motion Deblurring,"
+2024 IEEE International Conference on Interdisciplinary Approaches in Technology and Management for Social Innovation (IATMSI)
+, Gwalior, India, 2024, pp. 1-6, doi: 10.1109/IATMSI60426.2024.10502619.
+R. Maheshwari, K. Pathak and
+A. K. Kamal
+, "Context Aware CNN approach to denoise Salt and Pepper Images,"
+2024 IEEE International Conference on Interdisciplinary Approaches in Technology and Management for Social Innovation (IATMSI)
+, Gwalior, India, 2024, pp. 1-6, doi: 10.1109/IATMSI60426.2024.10502512.
+A. Kumar,
+A. K. Kamal
+, J. Singh and B. Gupta, "Fully Depleted MOSFET Based Bio-Plausible Synapse for Ultra-Low Energy Applications,"
+2023 27th International Conference Electronics
+, Palanga, Lithuania, 2023, pp. 1-5, doi: 10.1109/IEEECONF58372.2023.10177580.
+Competitive Grant(s):
+Sl
+Grant (Project/ Consultancy)
+Funding Agency
+PI/Co-PI
+1
+High-Speed Stochastic Simulation Framework for Nanostructured Materials in Advanced Biomedical Applications
+ANRF
+PI
+2
+Emulating Biological Neuron and Synapse Dynamics in Emerging CMOS Compatible Nanoscale Device
+ABV-IIITM Gwalior
+PI
+Faculty Development / Management Development / Workshops / Conferences
+SN
+Title
+Period
+Sponsoring Organization
+Venue
+From
+To
+1.
+Fellowship and Award Chair in IATMSI-2026
+12/03/2026
+14/03/2026
+IEEE MP Section
+ABV-IIITM Gwalior
+2.
+Evolution and Trends in nanoscale Devices and Packaging technology
+04/09/2025
+11/09/2025
+E&ICT
+ABV-IIITM Gwalior
+3.
+Analog IC Design: Schematic to Layout
+17/12/2024
+23/12/2024
+Self
+ABV-IIITM Gwalior
+4.
+Chip Design Flow Behavioural to Layout
+16/05/2024
+22/05/2024
+Self
+ABV-IIITM Gwalior
+5.
+Publishing Chair in IATMSI-2024
+14/03/2024
+16/03/2024
+IEEE MP Section
+ABV-IIITM Gwalior
+6.
+Intelligent transportation System towards Safe, Clean and Sustainable Mobility
+12/05/2023
+13/05/2023
+TIIC ABV-IIITM Gwalior
+ABV-IIITM Gwalior
+Search
+Search

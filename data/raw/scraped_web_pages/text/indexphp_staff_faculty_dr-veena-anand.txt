@@ -1,0 +1,139 @@
+IIITM Gwalior
+Dr. Veena Anand
+Home
+Faculties
+Dr. Veena Anand
+Dr. Veena Anand
+Associate Professor
+Email:
+veena@iiitm.ac.in
+Experience:
+13 Years
+Address:
+A - Block Room No. 107, ABV-IIITM, Morena Link Road, Gwalior-474015 (M.P)
+Biography
+Dr. Veena Anand is currently working as an Associate Professor in the Department of Information Technology at ABV-IIITM Gwalior. She was previously working as an Assistant Professor in the Department of Computer Science and Engineering at National Institute of Technology (NIT) Raipur, Chhattisgarh, India. She received her Ph.D. in Information technology from NIT Raipur. She has received her M.Tech. degree in Systems Engineering from IIT-BHU - Indian Institute of Technology (BHU) Varanasi and B.Tech degree in Computer Science and Engineering from Madan Mohan Malaviya Engineering College, Gorakhpur. Her research interests include Computer Networking, Mobile ad-hoc Networks, Wireless Sensor Networks, and Internet of Things.
+Other Details
+Academic Qualifications
+Research Interests
+Selected Publications
+Research Lab(s)
+Competitive Grant(s)
+Faculty Development / Management Development / Workshops / Conferences
+Other Details
+Number of PhD Students Graduated
+: 05
+Number of M. Tech. Graduated
+: 50
+Number of Publications
+: 24 (Journals),15 (Conferences), h-index: 18, i10 index: 27
+Number of Projects:
+04
+Academic Qualifications
+Degree
+Year
+Subject
+University/Institution
+PhD
+2018
+Information Technology
+NIT Raipur
+M. Tech.
+2012
+Systems Engineering
+Indian Institute of Technology (BHU) Varanasi
+B.E.
+2009
+Computer Science and Engineering
+Madan Mohan Malaviya Engineering College, Gorakhpur
+Research Interests
+Internet of Things, Wireless Sensor Networks, MANET, Soft Computing
+Selected Publications
+Kumar, K. S., Singh, D., &
+Anand, V
+. (2024). Strategic Node Deployment Scheme for Maximizing Coverage Area and Network Lifetime in UASNs using Voronoi-Fuzzy C-Means and Salp Swarm Optimization.
+IEEE Sensors Journal
+.
+Varma, P. S.,
+Anand, V
+., & Donta, P. K. (2023). Federated KNN-based Privacy-Preserving Position Recommendation for Indoor Consumer Applications.
+IEEE Transactions on Consumer Electronics
+.
+Singh, S.,
+Anand, V
+., & Yadav, S. (2024). Trust-based clustering and routing in WSNs using DST-WOA.
+Peer-to-Peer Networking and Applications
+, 1-13.
+Kumar, K.S., Singh, D. &
+Anand, V
+. Dcaro: Dynamic cluster formation and AUV-aided routing optimization for energy-efficient UASNs.
+Peer-to-Peer Netw. Appl.
+(2024).
+Jaiswal, K., &
+Anand, V
+. (2024). ESND-FA: An Energy-Efficient Scheduled Based Node Deployment Approach Using Firefly Algorithm for Target Coverage in Wireless Sensor Networks.
+International Journal of Wireless Information Networks
+, 1-21.
+Jaiswal, K.,
+Anand, V
+. EOMR: An Energy‐Efficient Optimal Multi‐ path Routing Protocol to Improve QoS in Wireless Sensor Network for IoT Applications. Wireless Pers Commun 111, 2493–2515 (2020).
+Anand, Veena, and Sudhakar Pandey. (2020). "New approach of GA–PSO‐based clustering and routing in wireless sensor networks." International Journal of Communication Systems: e4571. Vol. 33.
+Pandey, S.,
+Anand, V.
+Load‐Balanced Clustering Scheme with Sink Mobility for Heterogeneous Wireless Sensor Networks. Acad.Sci. Lett. 40, 335–341 (2017).
+Jaiswal, K.,
+Anand, V
+. FAGWO-H: A hybrid method towards fault-tolerant cluster-based routing in wireless sensor network for IoT applications. J Supercomput. Vol 78. pp 11195–11227. (2022).
+Jaiswal, K., Anand, V. A QoS aware optimal node deployment in wireless sensor network using Grey wolf optimization approach for IoT applications. Telecommun Syst (2021). Vol. 78, Issue 4, pp 559-576.
+Research Lab(s)
+Wireless Sensor Networks (WSN) Lab
+Competitive Grant(s)
+Sl
+Grant (Project/ Consultancy)
+Funding Agency
+PI/Co-PI
+1
+Development of an Adaptive Smart City Framework to solve urban area problems using Internet of Things.
+SERB
+PI
+2
+Privacy preserving and energy efficient indoor localization model in smart buildings.
+FIG, ABV-IIITM
+PI
+3
+Multi-Modal Fall Detection, India.
+Propress India
+PI
+4
+A Study on The social integration of disabled persons and use of AI Assistance Technology research. The Contribution of  Higher Education in India”
+HEFA
+Co-PI
+Faculty Development / Management Development / Workshops / Conferences
+SourceURL:file:///home/maxdesksales1011/Downloads/DoIT.doc
+SN
+Title
+Period
+Sponsoring Organization
+Venue
+From
+To
+1.
+ESDP on Startup Awareness for SC/ST Women
+31/1/2025
+04/2/2025
+MSME
+ABV-IIITM Gwalior
+2.
+FDP on  &
+22/12/2022
+24/12/2022
+AICTE & MoE'S INNOVATION CELL
+ABV-IIITM Gwalior
+3
+Workshop on “Emerging Topics of Computer Vision and Multimedia
+17/12/2021
+19/12/2021
+TIIC
+ABV-IIITM Gwalior
+Search
+Search

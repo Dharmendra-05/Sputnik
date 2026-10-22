@@ -1,0 +1,108 @@
+IIITM Gwalior
+Dr. Bhanu Chander
+Home
+Faculties
+Dr. Bhanu Chander
+Dr. Bhanu Chander
+Assistant Professor
+Email:
+bhanuchander@iiitm.ac.in
+Experience:
+3.5 Years
+Address:
+A Block -217, ABV-IIITM Gwalior
+Personal Web Page:
+https://scholar.google.com/citations?user=89FvfOAAAAAJ&hl=en
+Biography
+Dr. Bhanu Chander is an Assistant Professor at ABV – Indian Institute of Information Technology and Management, Gwalior (ABV-IIITM Gwalior). Before joining here, he was an Assistant Professor at the Indian Institute of Information Technology, Kottayam (IIIT-K) from 2022 to 2025. He received his PhD degree from Pondicherry Central University. His research includes Wireless Sensor Networks, IoT Security, Cyber Physical Systems, Privacy and Security, Authentication Protocols design and analysis, energy-efficient 6G networks, Outlier Detection in WSN, IDS and IPS, ML in Cyber Security, Cryptography and Network Security. He is an academic reviewer recognized by IEEE, ACM, and Springer journals, and has served for various scientific journals and conferences in the review process of more than 50 articles. He contributed as a track chair and session chair for numerous international conferences and workshops. He performed as a technical program committee (TPC) member for several international conferences organized by IEEE and Springer. He published more than 15 research papers in peer-reviewed international/national journals and conferences, three (3) edited books on WSN, Internet of Things, and Cyber security in the digital world, which Taylor & Francis and CRC Press published. He has also written and published over 16 book chapters in IGI Global publications, Springer, Wiley, and Elsevier.
+Other Details
+Academic Qualifications
+Research Interests
+Selected Publications
+Competitive Grant(s)
+Faculty Development / Management Development / Workshops / Conferences
+Other Details
+Number of PhD Students Graduated
+: Ongoing
+Number of M. Tech. Graduated
+: 1
+Number of Publications
+: 11 (Journals), 5 (Conferences), h-index: 9, i10 index: 8
+Number of Projects:
+1
+Number of Keynote/Invited Talks Delivered: 6
+Number of Committee Memberships:
+1
+Academic Qualifications
+Degree
+Year
+Subject
+University/Institution
+PhD
+2022
+Computer Science and Engineering
+Pondicherry University
+M. Tech.
+2016
+Computer Science and Engineering
+Central University of Rajasthan
+B.Tech
+2013
+Computer Science and Engineering
+Acharya Nagarjuna University
+Research Interests
+WSN and IoT Security, Authentication Protocol Design and Analysis, Cryptography, Machine Learning based IDS and IPS.
+Selected Publications
+Bhanu chander, Chinju, Lekha and Kumaravelan (2024). Toward Trustworthy Artificial Intelligence (TAI) in the Context of Explainability and Robustness, ACM Computing Surveys. Volume: 57, Issue: 6, Pages: 1-49, ACM
+Bhanu chander and Kumaravelan. (2023). An ECC-based enhanced and secured authentication protocol for IoT and cloud server. Int. J. of Communication Networks and Distributed Systems.
+Volume 29,  Issue 4
+, Pages 407 – 425.
+Bhanu chander and Kumaravelan. (2022). A secured and lightweight RFID-tag based authentication protocol with privacy-preserving in Telecare medicine information system. Computer Communications. Volume 191, pp: 425-437.
+Chander, B., & Kumaravelan, G. (2022). An Improved 2-Factor Authentication Scheme for WSN Based on ECC. IETE Technical Review, 1-12.
+Chander, G. B., & Kumaravelan, G. (2022). SVDD based outlier detection in WSN via Multi-interpolation Autoencoder. International Journal for Information and Computer Security.
+Bhanu chander and G. Kumaravelan. (2021). Outlier detection strategies for WSNs: A survey, Journal of King Saud University-Computer and Information Sciences, (SCI).
+Volume 34, Issue 8, Part B
+, September 2022, Pages 5684-5707.
+Chander, G. B., & Kumaravelan, G. (2022). RFID tag-based mutual authentication protocol with improved security for TMIS. Int. J. Information and Computer Security. (Scopus, Elsevier).
+Chander, B., Kumaravelan (2022). ECC-Based Secure and Efficient Authentication for Edge Devices and Cloud Server with Session Key Establishment. In: Ullah, A., Anwar, S., Rocha, Á., Gill, S. (eds) Proceedings of International Conference on Information Technology and Applications. Lecture Notes in Networks and Systems, vol 350. Springer, Singapore.
+Chander B., Gopalakrishnan K. (2021) Secure, Efficient, Lightweight Authentication in Wireless Sensor Networks. In Machine Learning, Deep Learning and Computational Intelligence for Wireless Communication. Lecture Notes in Electrical Engineering, vol 749. Springer, Singapore.
+Chander, B., Kumaravelan (2022). Cluster-Based Probabilistic Neural Networks for Outlier Detection Via Autoencoder Variants. In: Gupta, D., Sambyo, K., Prasad, M., Agarwal, S. (eds) Advanced Machine Intelligence and Signal Processing. Lecture Notes in Electrical Engineering, vol 858. Springer, Singapore.
+Competitive Grant(s)
+Sl
+Grant (Project/ Consultancy)
+Funding Agency
+PI/Co-PI
+1
+Design and Evolution of a Tiny ML-based Light-Weight Intrusion Detection System for Resource-Constrained IoT and WSN devices
+FIG, ABV-IIITM
+PI
+Faculty Development / Management Development / Workshops / Conferences
+SN
+Title
+Period
+Sponsoring Organization
+Venue
+From
+To
+01
+FDP on “From Transformation to Protection: Mastering Cybersecurity Challenges in the Digital Era”
+July 5, 2025
+July 14, 2025
+NIT Warangal and IIIT Kottayam
+(Online Mode) Department of Cyber Security, IIIT Kottayam
+02
+FDP on “Exploring IoT in the Digital Era: From Smart Devices to Intelligent Systems”
+June 9, 2025
+June 18, 2025
+NIT Warangal and IIIT Kottayam
+(Online Mode)
+Department of Cyber Security, IIIT Kottayam
+03
+FDP/workshop on "Advances in Robotics: Real-Time Control, Applications, and Innovations"
+May 26, 2025
+May 30, 2025
+IIIT Kottayam
+(Online Mode)
+Department of Cyber Security, IIIT Kottayam
+Search
+Search

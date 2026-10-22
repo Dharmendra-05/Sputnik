@@ -1,0 +1,151 @@
+IIITM Gwalior
+Prof. Mahua Bhattacharya
+Home
+Faculties
+Prof. Mahua Bhattacharya
+Prof. Mahua Bhattacharya
+Professor
+Email:
+mb@iiitm.ac.in
+Address:
+A Block -Cabin No. 201, ABV-IIITM, Morena Link Road, Gwalior-474015 (M.P.)
+Biography
+Dr. Mahua Bhattacharya
+e-mail: mb@iiitm.ac.in, mahuabhatta@gmail.com
+Designation : Professor ( Information & Communication Technology )
+ABV Indian Institute of Information Technology & Management
+Morena Link Road, Gwalior 474010, Madhya Pradesh, India.
+Contact : +91- 0751 -2449828 (O)
+Other Details
+Academic Qualifications
+Research Interests
+Selected  Publications (2020-2025)
+Competitive Grant(s)
+Faculty Development / Management Development / Workshops / Conferences
+Other Details
+PhD Students Graduated
+: 09,
+on going
+: 4
+M. Tech. Graduated
+: more than 180
+Publications
+: 56  (Journals), 103 (Conferences),(Book Chapter) 25,
+h-index:
+23, i10 index: 56
+Sponsored Projects:
+10
+Keynote/Invited Talks Delivered:
+31,
+Committee Memberships:
+11
+Number  of Abroad visit with academic assignments (Session Chair,  Invited Speaker,   Program Chair, Workshop organizer) :
+15
+Academic Qualifications
+Degree
+Year
+Subject
+University/Institution
+PhD
+2001
+Electronics and Communication Science Unit (ECSU)
+University  of  Calcutta/
+Indian Statistical Institute, Calcutta.
+M. Tech.
+1990
+Radio Physics and Electronics
+University  of  Calcutta
+B.ETech
+1988
+Radio Physics and Electronics
+University of  Calcutta
+Research Interests
+Image Processing, Computer Vision, Artificial Intelligence, Soft  Computing, Medical  Image Analysis, IOT Enabled WSN, Digital Farming  and  Automation.
+Selected  Publications (2020-2025)
+Mishra S, Singh G, Bhattacharya M. Tissue specific tumor-gene link prediction through sampling based GNN using a heterogeneous network,  Medical & Biological Engineering & Computing,  Springer-Nature   2024 Aug;62(8):2499-2510.
+Mishra S, Chinthala A, Bhattacharya M. Drug–target prediction through self supervised learning with dual task ensemble approach,. Computational Biology and Chemistry. Elsevier, Dec,  2024.
+G. Kaur and M. Bhattacharya, "Green Fault Tolerant AIoT-Enabled Mobile Sink Data Collection Scheme in Sensor Networks," in IEEE Transactions on Vehicular Technology, vol. 73, no. 10, pp. 15385-15394, Oct. 2024,
+Kaur, Gagandeep & Bhattacharya, Mahua. (2023). Intelligent Fault Diagnosis for AIT-Based Smart Farming Applications. IEEE Sensors Journal. 10.1109/JSEN..3321417., 2023
+pp. 28261–28269
+Ravi Shanker, Heet Sankesara, Surendra Nagar
+,
+Mahua Bhattacharya,
+“
+RESPNet: resource-efficient and structure-preserving network for deformable image registration”. The Journal of Supercomputing., Springer, March,;vol. 79, issue 5:pp-4713-4736, 2023.
+Kaur, Gagandeep, Prasenjit Chanak, and Mahua Bhattacharya. "A Green Hybrid Congestion Management Scheme for IoT-Enabled WSNs." IEEE Transactions on Green Communications and Networking vol. 6, issue 4, : pp-2144-2155 , December 2022
+Mukta Sharma, Ayes Mandloi, and Mahua Bhattacharya, “A Novel DeepML Framework for Multi-classification of Breast Cancer based on Transfer Learning” International Journal of Imaging Systems and Technology, John Wiley & Sons Inc,, vol. 32, issue 6,   pp 1963-1977 , November 2022.
+G Kaur
+,
+P Chanak, M Bhattacharya,
+“
+Obstacle Aware Intelligent Fault Detection Scheme for Industrial Wireless Sensor Networks” IEEE Transactions on Industrial Informatics,. Vol. 18, issue 10, pp. 6876-6886, October 2022.
+Kaur G, Chanak P, Bhattacharya M. Energy-efficient intelligent routing scheme for IoT-enabled WSNs. IEEE Internet of Things Journal. 2021 Jan 14;8(14):
+pp. 11440–11449
+.
+.
+Mukta Sharma and Mahua Bhattacharya, “Discrimination and Quantification of Live/Dead Rat Brain Cells using Non-Linear Segmentation Model” Medical & Biological Engineering & Computing , Springer -Verlag , pp:1127-1146, 2020.
+Competitive Grant(s)
+SI
+Grant (Project/ Consultancy)
+Funding Agency
+PI/Co-PI
+1
+Development of PC Based Software for Conventional X-ray Image Enhancement Using Image Processing Techniques
+DST, GOI
+PI
+2
+Digital Watermarking of Video
+Meity,GOI
+PI
+3
+Computer Telephony Integration (CTI) based Call Centre Software, Collaboration with SM  Telesys  Ltd. Noida,
+DSIR, GOI
+PI
+4
+Vision Based Expert Systems for Vacuum Picking of Cotton In collaboration with CSIR- CMERI, Centre for excellence for Farm Machinery, Ludhiana.
+DST, GOI
+PI
+5
+To Study the Effect of Electromagnetic Radiations On Biological Cell / Tissues Using Non-Invasive Imaging Techniques.  Collaboration with Manipal University , Life Science Divisions, Manipal Karnataka
+DST and DOT, GOI
+PI
+6
+Morphological and Neurobiological Changes in   Spinocerebellar Ataxia Affected Patients (SCA) through MRI Techniques Using Computer Vision Based Analysis” in Collaboration with All India Institute of Medical Sciences, NMR Division, New Delhi
+SERB, DST
+PI
+7
+Centre of Excellence for Digital Farming Solutions for Enhancing Productivity by Robots, Drones and AGVs (DFA), in collaboration with IIT-Kharagpur, National Agricultural Higher Education Project (NAHEP), Indian Council of Agricultural Research
+(NAHEP),  (ICAR), Ministry of Agriculture
+Co-PI
+8
+Development of AI/ML module in ARISTO Platform for chemotherapy automation process
+MIDAS Life Care Intl. Pvt. Ltd, Mumbai
+PI
+Faculty Development / Management Development / Workshops / Conferences
+SN
+Title
+Period
+Sponsoring Organization
+Venue
+From
+To
+3
+“AI-Powered Approaches for Neuro Degenerative Disease and Autoimmune Disease Related Discovery” Workshop
+03/12/2024
+06/12/2024
+IEEE BIBM
+Lisbon, Portugal
+4
+FDP on Explainable AI in Computer Vision for Precision Agriculture.
+23/04/2025
+30/04/2025
+EICT, IIITDM, Jabalpur
+ABV IIITM Gwalior
+5
+Special Session Organizer and Chair “AI and Machine Learning for Biomedical Data Analysis Aiming Improved Diagnostic Procedures”
+03/09/2025
+05/09/2025
+CMBBE Symposium
+Barcelona , Spain
+Search
+Search

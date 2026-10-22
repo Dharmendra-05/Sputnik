@@ -1,0 +1,458 @@
+IIITM Gwalior
+Dr. Vinal Patel
+Home
+Faculties
+Dr. Vinal Patel
+Dr. Vinal Patel
+Assistant Professor , Department of Electrical and Electronics Engineering
+Email:
+vp@iiitm.ac.in
+Experience:
+6 Years
+Address:
+C Block -107, ABV-IIITM, Morena Link Road, Gwalior-474015 (M.P.)
+Personal Web Page:
+https://scholar.google.com/citations?user=prPiZHQAAAAJ&hl=en
+Professional Experience
+Academic Credentials
+List of Journals:
+List of International Conferences:
+Patents Granted:
+Administrative Responsibilities / Institutional Roles:
+Conferences/FDP/Workshop Organized:
+Academic Qualifications
+Selected Publications: (Up to 10 Journals/Conferences)
+Competitive Grant(s):
+Faculty Development / Management Development / Workshops / Conferences
+Professional Experience
+Assistant Professor, Indian Institute of Information Technology and Management, Gwalior, Feb. 2019 to present.
+Research Fellow, Institute of Sound and Vibration (ISVR), University of Southampton, United Kingdom, Feb. 2018 to Feb. 2019.
+Academic Credentials
+Ph.D.: Indian Institute of Technology Gandhinagar, 2018.
+M.Tech.: Indian Institute of Technology Guwahati, 2013.
+B.E.: Chhattisgarh Swami Vivekanand Technical University, 2010.
+Grants and Funding:
+S.No.
+Type of Funding
+Scheme
+Agency
+Amount
+Role
+1.
+Research Grant
+ISRO, RESPOND
+ISRO
+15.55 Lakhs
+PI
+2.
+Research Grant
+LSRB
+DRDO
+30.03 Lakhs
+PI
+3.
+Research Grant
+Medical Device
+DBT
+22.62 Lakhs
+PI
+4.
+Research Grant
+SRG
+SERB
+10.78 Lakhs
+PI
+5.
+Incubation Grant
+TIDE 2.0
+TIIC, ABV-IIITM
+3 Lakhs
+PI
+6.
+Incubation Grant
+TIDE 2.0
+TIIC, ABV-IIITM
+3 Lakhs
+Co-PI
+7.
+Workshop Funding
+KARYASHALA, Accelerate Vigyan
+SERB
+5 Lakhs
+PI
+8.
+Skill Internship Funding
+VRITIKA, Accelerate Vigyan
+SERB
+1.5 Lakhs
+PI
+List of Journals:
+Ankit Verma,
+Vinal Patel
+, Binod Prasad, “Design and Analysis of Hyperbolic Secant-Based Spline Nonlinear Adaptive Filtering Algorithms,”
+Digital Signal Processing
+, Elsevier, 2026. Accepted: 29 September 2026.
+Ankit Verma,
+Vinal Patel
+, Binod Prasad, “Steady-state analysis for low-rank approximated spline adaptive filters,”
+Signal Processing
+, Elsevier, 2026. Accepted, 2026.
+N. M. Johari, K. K. Pattanaik,
+Vinal Patel
+, "Context-Aware Adaptive Filtering Framework for Lightweight Online Prediction," in
+IEEE Networking Letters
+, vol. 8, pp. 87-91, 2026
+Saurabh Singh Raghuvanshi, K. V. Arya,
+Vinal Patel
+, “Lightweight Swin Transformer Based Parameterized Hypercomplex Convolutional Residual U-Net for Lung Nodule Segmentation,”
+National Academy Science Letters
+, 2026. DOI: 10.1007/s40009-026-02160-4.
+Vinal Patel
+, Sankha Subhra Bhattacharjee, Jesper Rindom Jensen, Mads Græsbøll Christensen, Jacob Benesty, “Nonlinear acoustic echo cancellation using low-complexity low-rank recursive least-squares algorithms,”
+Signal Processing
+, Vol. 225, 109623, 2024.
+Saurabh Singh Raghuvanshi, K. V. Arya,
+Vinal Patel
+, “PSbBO-Net: A Hybrid Particle Swarm and Bayesian Optimization-based DenseNet for Lung Cancer Detection using Histopathological and CT Images,”
+International Journal of Electrical and Electronics Research
+, Vol. 12, Issue 3, pp. 1074–1086, 2024. DOI: 10.37391/IJEER.120343.
+Vinal Patel
+, Sankha Subhra Bhattacharjee, M. G. Christensen, “Generalized SoftRoot-Sign Based Robust SparsityAware Adaptive Filters,”
+IEEE Signal Processing Letters
+, Vol. 30, pp. 200–204, 2023.
+Vinal Patel
+, Somanath Pradhan, “Nonlinear System Identification Using Varying Exponential Even Mirror Fourier Nonlinear Filters,”
+Journal of Signal Processing Systems
+, Vol. 95, pp. 671–678, 2023.
+Vinal Patel,
+Sankha Subhra Bhattacharjee, Jordan Cheer, Nithin V. George, “Hybrid feedback active noise control headset based on binaural signal utilization,”
+Applied Acoustics
+, Vol. 200, 109062, 2022.
+Vinal Patel
+, Jordan Cheer, “A hybrid multi-reference subband control strategy for active noise control headphones,”
+Applied Acoustics
+, Vol. 197, 108932, 2022.
+Sankha Subhra Bhattacharjee,
+Vinal Patel
+, Nithin V. George, “Nonlinear Spline Adaptive Filters based on a Low Rank Approximation,”
+Signal Processing
+, Vol. 201, 108726, 2022.
+Vinal Patel
+, Sankha Bhattacharjee, Nithin V. George, “Convergence analysis of adaptive exponential functional link network,”
+IEEE Transactions on Neural Networks and Learning Systems
+, Vol. 32, No. 2, pp. 882–891, 2021.
+Vinal Patel,
+Sankha Bhattacharjee, Nithin V. George, “A Family of Logarithmic Hyperbolic Cosine Spline Nonlinear Adaptive Filters,”
+Applied Acoustics
+, Vol. 178, 107973, 2021.
+Vinal Patel
+, Jordan Cheer, Simone Fontana, “Design and Implementation of an Active Noise Control Headphone with Directional Hear-Through Capability,”
+IEEE Transactions on Consumer Electronics
+, Vol. 66, No. 1, pp. 32–40, 2020.
+Vinal Patel
+, Nithin V. George, “Multi-channel spline adaptive filters for non-linear active noise control,”
+Applied Acoustics
+, Vol. 161, 107142, 2020.
+Jordan Cheer,
+Vinal Patel
+, Simone Fontana, “The application of a multi-reference control strategy to noise cancelling headphones,”
+The Journal of the Acoustical Society of America
+, Vol. 145, No. 5, pp. 3095–3103, 2019.
+Poonam Pandey,
+Vinal Patel
+, Nithin V. George, Sairam S. Mallajosyula, “KELM-CPPpred: Kernel Extreme Learning Machine Based Prediction Model for Cell-Penetrating Peptides,”
+Journal of Proteome Research
+, Vol. 17, No. 9, pp. 3214–3222, 2018.
+Vinal Patel
+, Jordan Cheer, Nithin V. George, “Modified Phase-Scheduled-Command FxLMS Algorithm for Active Sound Profiling,”
+IEEE/ACM Transactions on Audio, Speech, and Language Processing
+, Vol. 25, No. 9, pp. 1799–1808, 2017.
+Somanath Pradhan,
+Vinal Patel
+, Dipen Somani, Nithin V. George, “An Improved Proportionate Delayless Multiband-Structured Subband Adaptive Feedback Canceller for Digital Hearing Aids,”
+IEEE Transactions on Audio, Speech and Language Processing
+, Vol. 25, No. 8, pp. 1633–1643, 2017.
+Milan Rathod,
+Vinal Patel
+, Nithin V. George, “Generalized spline nonlinear adaptive filters,”
+Expert Systems with Applications
+, Vol. 83, pp. 122–130, 2017.
+Somanath Pradhan,
+Vinal Patel
+, Kashyap Patel, Jyoti Maheshwari, Nithin V. George, “Acoustic feedback cancellation in digital hearing aids: A sparse adaptive filtering approach,”
+Applied Acoustics
+, Vol. 122, pp. 138–145, 2017.
+Vinal Patel
+, Vaibhav Gandhi, Shashank Heda, Nithin V. George, “On the Design of Adaptive Exponential Functional Link Network based Nonlinear Filters,”
+IEEE Transactions on Circuits and Systems I: Regular Papers
+, Vol. 63, pp. 1434–1442, 2016.
+Vinal Patel
+, Nithin V. George, “Compensating acoustic feedback in feed-forward active noise control systems using spline adaptive filters,”
+Signal Processing
+, Vol. 120, pp. 448–455, 2016.
+Vinal Patel
+, Nithin V. George, “Nonlinear active noise control using spline adaptive filters,”
+Applied Acoustics
+, Vol. 93, pp. 38–43, 2015.
+List of International Conferences:
+Singh, S. Singh Raghuvanshi and
+Patel,
+"Design of Medium to Low Bitrate Neural Audio Codec,"
+2023 IEEE 8th International Conference for Convergence in Technology (I2CT)
+, Lonavla, India, , pp. 1-5, 2023.
+Swarup, D. Sadhya,
+V. Patel
+and K. De, "Presentation Attack Detection in Iris Recognition through Convolution Block Attention Module,"
+2022 IEEE International Joint Conference on Biometrics (IJCB)
+, Abu Dhabi, United Arab Emirates, , pp. 1-8, 2022.
+Gupta, S. S. Raghuvanshi and
+Patel
+, "Motion Anomaly Detection in Surveillance Videos Using Spatial and Temporal Features,"
+2022 IEEE 7th International conference for Convergence in Technology (I2CT)
+, Mumbai, India, pp. 1-6, 2022.
+Chopra, J. Dhar and
+Patel
+, "LinArc - Deep Face Recognition Using LinCos And ArcFace,"
+2021 Advanced Communication Technologies and Signal Processing (ACTS)
+, Rourkela, India, pp. 1-4, 2021.
+Vinal Patel
+, "Low-Complexity Implementation of Functional Link Affine Projection Algorithm for Active Noise Control System,"
+2021 IEEE Bombay Section Signature Conference (IBSSC)
+, Gwalior, India, pp. 1-4, 2021.
+Kumar and Vinal
+Patel
+, "Sound Event Detection: A Wavelet Based Approach For Weakly Labelled Data,"
+2021 IEEE Bombay Section Signature Conference (IBSSC)
+, Gwalior, India, pp. 1-4, 2021.
+Choudhary, D. Sadhya and
+Patel
+, "Automatic Speaker Verification using Gammatone Frequency Cepstral Coefficients,"
+2021 8th International Conference on Signal Processing and Integrated Networks (SPIN)
+, Noida, India, pp. 424-428, 2021.
+Vinal Patel
+, Danilo Comminiello, Michele Scarpiniti, Nithin V George and Aurelio Uncini, "Design of hybrid nonlinear spline adaptive filters for active noise control," in Proc. of 2016 International Joint Conference on Neural Networks (IJCNN), Vancouver, Canada, 2016.
+Vinal Patel
+, and Nithin V. George, "Partial update even mirror Fourier non-linear filters for active noise control," in Proc. of 23rd European Signal Processing Conference (EUSIPCO), Nice, France, 2015.
+Vinal Patel
+, and Nithin V. George, "Design of dynamic linear-in-the-parameters nonlinear filters for active noise control," in Proc. of 24th European Signal Processing Conference (EUSIPCO), Budapest, Hungary, 2016.
+Vinal Patel
+, Somanath Pradhan, and Nithin V. George, "Collaborative Adaptive Exponential Linear-in-the-parameters Nonlinear Filters," in Proc. of 25th European Signal Processing Conference (EUSIPCO), Kos Island, Greece, 2017.
+Vinal Patel
+, and Nithin V. George, "Design of fractional order non-linear active noise control systems," in Proc. of 23rd International congress on sound and vibration (ICSV), Greece, Athens, 2016.
+Somanath Pradhan, Sankha Bhattacharjee,
+Vinal Patel
+, and Nithin V. George, "Speech enhancement in digital hearing aids: an active noise control approach," in Proc. of 24th International congress on sound and vibration (ICSV), London, UK, 2017.
+Raj Shah, Sandeep Reddy,
+Vinal Patel
+, and Nithin V. George, "Improving convergence in finite word length nonlinear active noise control systems," in Proc. of 20th International Conference on Digital Signal Processing (DSP), Singapore, 2015.
+Nisarg Shah, Akshay Pngale,
+Vinal Patel
+and Nithin V. George, "An adaptive background subtraction scheme for video surveillance systems," Proc. 2017 IEEE International Symposium on Signal Processing and Information Technology (ISSPIT), Bilbao, Spain, 2017.
+Patents Granted:
+Somanath Pradhan,
+Vinal Patel
+and Nithin V. George, “AN APPARATUS FOR CANCELLING ACOUSTIC FEEDBACK AND A METHOD THEREOF”, Patent No.: 507174, Granted on 05/02/2024.
+Somanath Pradhan,
+Vinal Patel
+and Nithin V. George, “AN ACOUSTIC FEEDBACK CANCELLATION SYSTEM FOR ASSISTIVE LISTENING DEVICE AND METHOD THEREOF”, Patent No. : 537601, Granted on 10/05/2024.
+Saurabh Singh Raghuvanshi, Prof K. V. Arya, and
+Vinal Patel,”
+AI-POWERED LUNG NODULE DETECTION DEVICE” Design No.: 449706-001, 05/06/2025.
+K. K. Pattanaik, Nihit Mohan Johri, and
+Vinal Patel
+, “HEALTH MONITORING WEARABLE PENDANT,” Design No.: 497557-001, 07/04/2026.
+Vinal Patel
+, Binod Prasad, Tarun Kumar, Deepak Gupta, "HEADSET," Design No.: 493325-001, 02/03/2026.
+Administrative Responsibilities / Institutional Roles:
+Associate Dean, Student Activities, ABV-IIITM Gwalior (2024–2026)
+Deputy Centre In-Charge, JoSAA, ABV-IIITM Gwalior (2023–2024)
+Deputy Centre In-Charge, JoSAA, ABV-IIITM Gwalior (2024–2025)
+Co-Coordinator, Institute Convocation 2025
+Co-Coordinator, Institute Convocation 2024
+Convener, Institute Brochure Committee (2022-2026)
+Assistant Warden, Boys’ Hostel–II (2023–2024)
+Member, NIRF Institute Committee (2023–2025)
+Conferences/FDP/Workshop Organized:
+Conference Chair
+,
+IEEE International Conference on Intelligent Signal Processing and Effective Communication Technologies (INSPECT-2024)
+, held on
+7–8 December 2025
+.
+Conference Chair
+,
+IEEE International Conference on Intelligent Signal Processing and Effective Communication Technologies (INSPECT-2025)
+, held on
+7–8 November 2024
+.
+Co-Coordinator
+,
+Emerging Tools and Techniques for 6G Wireless Communication
+,
+21–25 February 2025
+.
+Co-Coordinator
+,
+Android App Development
+,
+01 February 2025
+.
+Co-Coordinator
+,
+Hands-On Machine Learning for Biomedical Signal Processing
+,
+24–30 June 2024
+.
+Co-Coordinator
+,
+Machine Learning for Signal Processing
+,
+1–7 July 2024
+.
+Co-Coordinator
+,
+Machine Learning for Wireless Communication and Networking
+,
+8–14 July 2024
+.
+Co-Coordinator
+,
+Role of AI-Powered Techniques for Next-Generation Networks
+,
+16–22 July 2024
+.
+Co-Coordinator
+,
+Novel Tools and Techniques for UAV Assisted Communication
+,
+26 June – 25 July 2023
+.
+Co-Coordinator
+,
+Machine Learning Tools & Techniques for Audio Signal Processing
+,
+20 June – 20 July 2023
+.
+Coordinator
+,
+Application of Machine Learning in Audio Signal Processing
+,
+5–11 September 2022
+.
+Scopus Author ID: 56506245500
+Orcid ID: 0000-0001-8804-5665
+Academic Qualifications
+Degree
+Year
+Subject
+University/Institution
+PhD
+2018
+Signal Processing
+Indian Institute of Technology Gandhinagar
+M. Tech.
+2013
+Signal Processing
+Indian Institute of Technology Guwahati
+B.E.
+2010
+Electronics and Telecommunication Engineering
+Chhattisgarh Swami Vivekanand Technical University
+Selected Publications: (Up to 10 Journals/Conferences)
+Vinal Patel
+, Sankha Subhra Bhattacharjee, Jesper Rindom Jensen, Mads Græsbøll Christensen, Jacob Benesty,” Nonlinear acoustic echo cancellation using low-complexity low-rank recursive least-squares algorithms,”Signal Processing, 109623 ,2024.
+Vinal Patel
+, S. S. Bhattacharjee and M. G. Christensen, "Generalized Soft-Root-Sign Based Robust Sparsity-Aware Adaptive Filters," in IEEE Signal Processing Letters, vol. 30, pp. 200-204, 2023.
+Vinal Patel
+, Sankha Bhattacharjee, Nithin V. George, “Convergence analysis of adaptive exponential functional link network,” IEEE Transactions on Neural Networks and Learning Systems, Vol. 32, No. 2, pp. 882-891, 2021.
+Vinal Patel
+, Jordan Cheer and Simone Fontana, “Design and Implementation of an Active Noise Control Headphone with Directional Hear-Through Capability,” IEEE Transactions on Consumer Electronics, vol. 66, no. 1, pp. 32-40, Feb. 2020.
+Jordan Cheer,
+Vinal Patel
+, and Simone Fontana, “The application of a multi-reference control strategy to noise cancelling headphones,” The Journal of the Acoustical Society of America 145:5, pp.3095-3103, 2019.
+Vinal Patel
+, Sankha Subhra Bhattacharjee, Jordan Cheer, Nithin V. George, “Hybrid feedback active noise control headset based on binaural signal utilization,” Applied Acoustics, Volume 200, 109062, 2022.
+Vinal Patel
+, Nithin V. George, “Multi-channel spline adaptive filters for non-linear active noise control, Applied Acoustics, Volume 161, pp. 107142, 2020.
+Vinal Patel
+, Jordan Cheer, “A hybrid multi-reference subband control strategy for active noise control headphones,” Applied Acoustics, Volume 197, 108932, 2022.
+Vinal Patel
+, Sankha Subhra Bhattacharjee, Nithin V. George, “A family of logarithmic hyperbolic cosine spline nonlinear adaptive filters,” Applied Acoustics, Volume 178, 2021,107973.
+Vinal Patel
+, Pradhan, S. Nonlinear System Identification Using Varying Exponential Even Mirror Fourier Nonlinear Filters. J Sign Process Syst., 95, 671–678, 2023.
+Competitive Grant(s):
+Sl
+Grant (Project/ Consultancy)
+Funding Agency
+PI/Co-PI
+1
+Assistive Learning Device for Children with Hearing Loss
+SERB
+PI
+2
+Development of a prototype assistive listening device by incorporating a microphone array and haptic stimulation
+DBT
+PI
+3
+Development of multi-reference active noise cancellation and bone conduction headset for clearer communication under an
+Extremely noisy environment of flight operation.
+DRDO
+PI
+4
+Acoustic Monitoring System
+ISRO
+PI
+5
+Design of NexGen Hearing Aid
+TIIC, ABV-IIITM Gwalior
+PI
+6
+AUTOEMR: An AI-based System for Generating Structured Medical Information
+TIIC, ABV-IIITM Gwalior
+Co-PI
+Faculty Development / Management Development / Workshops / Conferences
+SN
+Title
+Period
+Sponsoring Organization
+Venue
+From
+To
+1
+Conference Chair in IEEE INSPECT-2025
+07/11/2025
+08/11/2025
+IEEE
+ABV-IIITM Gwalior
+2.
+Conference Chair in IEEE INSPECT-2024
+07/12/2024
+08/12/2024
+IEEE
+ABV-IIITM Gwalior
+3.
+Event Organizer KARYASHALA, Accelerate Vigyan
+05/09/2022
+11/09/2022
+SERB
+ABV-IIITM Gwalior
+4
+Event Organizer VRITIKA, Accelerate Vigyan
+20/06/2023
+20/07/2023
+SERB
+ABV-IIITM Gwalior
+5
+CoEvent Organizer KARYASHALA, Accelerate Vigyan
+27/02/2023
+05/03/2023
+SERB
+ABV-IIITM Gwalior
+6
+CoEvent Organizer VRITIKA, Accelerate Vigyan
+22/06/2023
+21/07/2023
+SERB
+ABV-IIITM Gwalior
+Search
+Search

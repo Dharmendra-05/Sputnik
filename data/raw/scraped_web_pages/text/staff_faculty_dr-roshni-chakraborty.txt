@@ -1,0 +1,144 @@
+IIITM Gwalior
+Dr. Roshni Chakraborty
+Home
+Faculties
+Dr. Roshni Chakraborty
+Dr. Roshni Chakraborty
+Assistant Professor
+Email:
+roshni@iiitm.ac.in
+Address:
+A-110, Department of IT, ABV-IIITM, Gwalior, Morena Link Road, Gwalior-474015 (M.P.), India.
+Personal Web Page:
+https://dblp.org/pid/171/2226.html
+Biography
+I am an Assistant Professor at ABV IIITM Gwalior since August, 2024. Prior to joining here, I was an Assistant Professor at Institute of Computer Science, University of Tartu, Estonia from December, 2022 to August 2024 and a Postdoctoral Research Fellow at the Center for Data-Intensive Systems (Daisy), Aalborg University, Denmark from November 2020 to November 2022. I received my PhD degree from IIT Patna, India in 2020 and M.E. degree from IIEST Shibpur, India in 2014. My research area is AI for Social Good in which I work on applications of machine learning, network science and text mining on Computational Journalism, Crisis Informatics, Time-Series Analytics, Bias and Fairness and Signed Networks.
+Other Details
+Academic Qualifications
+Research Interests
+Experience
+Selected Publications
+Competitive Grant(s)
+Faculty Development / Management Development / Workshops / Conferences
+Other Details
+Number of PhD Students Graduated
+: Ongoing
+Number of M. Tech. Graduated
+: 5
+Number of Publications
+: 11 (Journals), 16 (Conferences), h-index: 7, i10 index: 5
+Number of Projects:
+1
+Number of Keynote/Invited Talks Delivered:
+10
+Academic Qualifications
+Degree
+Year
+Course Dept
+University/Institution
+PhD
+2020
+CSE
+IIT Patna
+M.E
+2014
+IT
+IIEST Shibpur India
+B.Tech
+2012
+CSE
+WBUT/ Narula Institute of Technology
+Research Interests
+Trustworthy ML, Computational Social Science, Social Network Analysis and Mining, Network Science.
+Experience
+Prior to joining here, was a Faculty at Institute of Computer Science, University of Tartu, Estonia from Dec 2022 to 15th Aug, 2024. I have also worked as a
+PostDoctoral Researcher  at Aalborg University, Denmark in the department of CSE.
+Selected Publications
+Piyush Kumar Garg
+, Roshni Chakraborty
+, Sourav Kumar Dandapat,
+ATSumm: auxiliary information enhanced approach for abstractive disaster tweet summarization with sparse training data
+,
+Knowledge-Based Systems 311, 112969, 2025
+Piyush Kumar Garg
+, Roshni Chakraborty
+, Sourav Kumar Dandapat,
+BD2TSumm: A Benchmark Dataset for Abstractive Disaster Tweet Summarization
+, Online Social Networks and Media 45, 100299, 2025.
+Piyush Kumar Garg
+, Roshni Chakraborty
+, Sourav Kumar Dandapat,
+PORTRAIT: a hybrid aPproach tO cReate extractive ground-TRuth summAry for dIsaster evenT
+,
+ACM Transactions on Web, 2025
+Piyush Kumar Garg
+, Roshni Chakraborty
+, Sourav Kumar Dandapat,
+IKDSumm: Incorporating Key-phrases into BERT for extractive Disaster Tweet Summarization, Computer Speech & Language, 2024.
+Piyush Kumar Garg
+, Roshni Chakraborty
+, Sourav Kumar Dandapat,
+ADSumm: annotated ground-truth summary datasets for disaster tweet summarization
+,
+Social Network Analysis and Mining 14 (1), 151
+, 2024.
+Uku Kangur, Krish Agrawal,
+Roshni Chakraborty
+, Rajesh Sharma,
+EviGenerate: Generative Evidence in Automated Fact-Checking
+, AAAI 2025 Workshop on Preventing and Detecting LLM Misinformation (PDLM), 2025.
+Lauri Lausi, Uku Kangur,
+Roshni Chakraborty
+, Rajesh Sharma,
+Political Stance Detection in Estonian News Media
+,
+Proceedings of the 9th International Workshop on Computational Linguistics for Uralic Languages, 2025.
+Parul Khandelwal
+,
+Preety Singh
+,
+Rajbir Kaur
+, Roshni Chakraborty, Stance Detection in Twitter Conversations Using Reply Support Classification.
+ICPRAM 2025
+.
+Simon Fox, Uku Kangur,
+Roshni Chakraborty
+, Rajesh Sharma, Crowdsourced Fact-Checking or Biased Commentary? Analyzing Political Bias in Twitter's Community Notes.
+WWW (Companion Volume) 2025
+.
+Parul Khandelwal, Preety Singh, Rajbir Kaur, Roshni Chakraborty
+,
+Attention-based semi-supervised active learning for multi-class tweet class
+,
+Knowledge and Information Systems, 2025
+Competitive Grant(s)
+Sl
+Grant (Project/ Consultancy)
+Funding Agency
+PI/Co-PI
+1.
+Fairness in News Recommendation
+FIG, ABV IIITM Gwalior
+PI
+Faculty Development / Management Development / Workshops / Conferences
+SN
+Title
+Period
+Sponsoring Organization
+Venue
+From
+To
+3
+Workshop on Online Social Networks : Analysis and Mining.
+08.02.2025
+08.02.2025
+TIIC, ABV IIITM Gwalior
+ABV-IIITM Gwalior
+6.
+Machine Learning for Social Good Workshop
+02.04.2025
+09.04.2025
+EICT Academy
+ABV-IIITM Gwalior
+Search
+Search

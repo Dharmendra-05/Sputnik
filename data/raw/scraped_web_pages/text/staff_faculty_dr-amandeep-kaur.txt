@@ -1,0 +1,155 @@
+IIITM Gwalior
+Dr. Amandeep Kaur
+Home
+Faculties
+Dr. Amandeep Kaur
+Dr. Amandeep Kaur
+Assistant Professor
+Email:
+amandeepkaur@iiitm.ac.in
+Address:
+Block-1, DoMS, ABV-IIITM Gwalior, Morena Link Road, Gwalior-474015 (M.P.)
+Personal Web Page:
+https://scholar.google.co.in/citations?user=FvN1z4wAAAAJ&hl=en
+Biography
+Dr. Amandeep Kaur received her Ph.D. from the National Institute of Technology Hamirpur. She is currently an Assistant Professor in the Department of Management Studies (DoMS) at ABV-Indian Institute of Information Technology and Management Gwalior, India. Previously, she served as an Assistant Professor at Dr. B. R. Ambedkar National Institute of Technology Jalandhar and the National Institute of Technology Hamirpur. Her areas of expertise include the intersection of Artificial Intelligence and Machine Learning in Healthcare, Operations, Quality of Service Management, Business Analytics, and Business Intelligence. She has published her research in various IEEE Transactions and other SCI-listed journals.
+Other Details
+Academic Qualifications
+Research Interests
+FDP/STC/Conferences Organized
+Competitive Grants
+Other Details
+Number of PhD Students Graduated
+: Ongoing
+Number of M. Tech. /MBA Graduated
+: 24
+Number of Publications
+: 19 (Journals), 09 (Conferences),
+h-index: 15, i10 index: 16
+Number of Projects:
+02+ 01 (Ongoing)
+Number of Keynote/Invited Talks Delivered:
+12
+Number of Committee Memberships:
+01
+Academic Qualifications
+Degree
+Year
+Subject
+University/Institution
+Ph.D.
+2021
+Electronics and Communication Engineering
+National Institute of Technology Hamirpur, HP
+M. Tech.
+2013
+Electronics and Communication Engineering
+Guru Nanak Dev University Amritsar, Punjab
+B. Tech.
+2011
+Electronics and Communication Engineering
+Guru Nanak Dev University Amritsar, Punjab
+Research Interests
+Selected Publications:
+(Up to 10 Journals/Conferences)
+Amandeep Kaur
+, “Intrusion Detection Approach for Industrial Internet of Things Traffic using Deep Recurrent Reinforcement Learning Assisted Federated Learning,” in IEEE Transactions on Artificial Intelligence, Vol. 6, No. 1, pp. 37–50, 2025. doi: 10.1109/TAI.2024.3443787.
+Amandeep Kaur
+, Ayushi Godara, “Machine Learning Empowered Green Task Offloading for Mobile Edge Computing in 5G Networks,” in IEEE Transactions on Network and Service Management, Vol. 21, No. 1, pp. 810–820, 2024. doi:
+10.1109/TNSM.2023.3294269.
+Neenu Sharma, Ramesh Kumar Sunkaria,
+Amandeep Kaur
+, “Electrocardiogram Heartbeat Classification Using Machine Learning and Ensemble Convolutional Neural Network-Bidirectional Long Short-Term Memory Technique,” in IEEE Transactions on Artificial Intelligence, Vol. 5, No. 6, pp. 2816–2827, 2024. doi: 10.1109/TAI.2023.3324627.
+Amandeep Kaur
+, Krishan Kumar, Arun Prakash, Rajeev Tripathi, “Imperfect CSI based Resource Management in Cognitive IoT Networks: A Deep Recurrent Reinforcement Learning Framework,” in IEEE Transactions on Cognitive Communications and Networking, Vol. 9, No. 5, pp. 1271–1281, 2023. doi: 10.1109/TCCN.2023.3271144.
+Amandeep Kaur
+et al., “Deep Recurrent Reinforcement Learning based Distributed Dynamic Spectrum Access in Multichannel Wireless Networks with Imperfect Feedback,” in IEEE Transactions on Cognitive Communications and Networking, Vol. 9, No. 2, pp. 281–292, 2023. doi: 10.1109/TCCN.2023.3234276.
+Amandeep Kaur,
+Krishan Kumar, “Imperfect CSI based Intelligent Dynamic Spectrum Management using Cooperative Reinforcement Learning Framework in Cognitive Radio Networks,” in IEEE Transactions on Mobile Computing, Vol. 21, No. 5, pp. 1672–1683, 2022. doi: 10.1109/TMC.2020.3026415.
+Amandeep Kaur
+, Krishan Kumar, “A Reinforcement Learning based Green Resource Allocation for Heterogeneous Services in Cooperative Cognitive Radio Networks,” in IEEE Transactions on Network and Service Management, Vol. 19, No. 2, pp. 1554–1566, 2022. doi: 10.1109/TNSM.2021.3137887.
+Amandeep Kaur
+, Krishan Kumar, “Energy-Efficient Resource Allocation in Cognitive Radio Networks under Cooperative Multi-Agent Model-Free Reinforcement Learning Schemes,” in IEEE Transactions on Network and Service Management, Vol. 17, No. 3, pp. 1337–1348, 2020. doi: 10.1109/TNSM.2020.3000274.
+Amandeep Kaur
+, Krishan Kumar, “A Reinforcement Learning based Evolutionary Multi-objective Optimization Algorithm for Spectrum Allocation in Cognitive Radio Networks,” in Physical Communication, Vol. 43, 2020. doi:
+10.1016/j.phycom.2020.101196.
+Amandeep Kaur
+, Krishan Kumar, “Intelligent Spectrum Management based on Reinforcement Learning Schemes in Cooperative Cognitive Radio Networks,” in Physical Communication, Vol. 43, 2020. doi:
+10.1016/j.phycom.2020.101226
+FDP/STC/Conferences Organized
+Faculty Development / Management Development / Workshops / Conferences
+SN
+Title
+Period
+Sponsoring Organization
+Venue
+From
+To
+1.
+STC on Supply Chain Analytics
+16/02/2024
+22/02/2024
+Self-sponsored
+ABV-IIITM Gwalior
+2.
+FDP on AI-driven Data Analytics for Business Research and Teaching
+24/05/2024
+30/05/2024
+Self-sponsored
+ABV-IIITM Gwalior
+3.
+FDP on Statistical Modelling, Data Mining and Machine Learning for Management Research
+02/08/2024
+08/08/2024
+Self-sponsored
+ABV-IIITM Gwalior
+4.
+AICTE ATAL FDP on Advanced Analytics for Next-generation Industrial Processes
+23/12/2024
+28/12/2024
+AICTE
+ABV-IIITM Gwalior
+5.
+GIAN course on Business Model Innovation
+02/01/2025
+06/01/2025
+Ministry of Education
+ABV-IIITM Gwalior
+6.
+International Conference on AI-driven Human-centric Solutions and Sustainable Transformations
+09/03/2025
+11/03/2025
+DSIR
+ABV-IIITM Gwalior
+7.
+STC on
+Decoding Business Insights: AI, Data Analytics and Research Synergies
+29/05/2025
+04/06/2025
+Self-sponsored
+ABV-IIITM Gwalior in collaboration with NIT Delhi (Online mode)
+8.
+FDP on AI and Data Analytics for Smart Manufacturing and Industrial Automation
+13/09/2025
+19/09/2025
+E&ICT Academy, IIITDM Jabalpur
+ABV-IIITM Gwalior
+Competitive Grants
+S.No
+Project Title
+Funding Agency
+PI/Co-PI
+1.
+Brain-Empowered Dynamic Spectrum Management for Cooperative Cognitive Radio Networks
+DST
+PI
+2.
+Enhancing Access and Patient-Centricity through AI-driven Healthcare Supply Chain
+ABV-IIITM Gwalior
+PI
+3.
+Developing Standardized RF Data Frameworks for AI-powered 6G Networks
+ANRF
+PI
+Search
+Search

@@ -1,0 +1,102 @@
+{
+  "dataset_samples": 1780,
+  "num_features": 73,
+  "categories": [
+    "Academics & Curriculum",
+    "Administration & Governance",
+    "Admissions & Careers",
+    "Campus Facilities & Hostels",
+    "Events & Notices"
+  ],
+  "cluster_metrics": {
+    "silhouette_score": 0.0762,
+    "homogeneity_score": 0.2236,
+    "completeness_score": 0.1005,
+    "v_measure_score": 0.1387,
+    "adjusted_rand_index": 0.0491
+  },
+  "results": [
+    {
+      "Model": "Logistic Regression",
+      "Accuracy": 0.9101,
+      "F1-Macro": 0.7296,
+      "F1-Weighted": 0.9052,
+      "Precision-Macro": 0.7721,
+      "Recall-Macro": 0.7116,
+      "CV-Mean": 0.9206,
+      "CV-Std": 0.0153
+    },
+    {
+      "Model": "Decision Tree",
+      "Accuracy": 0.8933,
+      "F1-Macro": 0.6853,
+      "F1-Weighted": 0.8892,
+      "Precision-Macro": 0.7125,
+      "Recall-Macro": 0.6803,
+      "CV-Mean": 0.8624,
+      "CV-Std": 0.0249
+    },
+    {
+      "Model": "Random Forest",
+      "Accuracy": 0.8989,
+      "F1-Macro": 0.6054,
+      "F1-Weighted": 0.8763,
+      "Precision-Macro": 0.8703,
+      "Recall-Macro": 0.5168,
+      "CV-Mean": 0.9087,
+      "CV-Std": 0.0153
+    },
+    {
+      "Model": "K-Nearest Neighbors (KNN)",
+      "Accuracy": 0.9129,
+      "F1-Macro": 0.7473,
+      "F1-Weighted": 0.9098,
+      "Precision-Macro": 0.7667,
+      "Recall-Macro": 0.7442,
+      "CV-Mean": 0.9087,
+      "CV-Std": 0.0063
+    },
+    {
+      "Model": "Ensemble (Voting Soft)",
+      "Accuracy": 0.9185,
+      "F1-Macro": 0.7477,
+      "F1-Weighted": 0.9111,
+      "Precision-Macro": 0.8001,
+      "Recall-Macro": 0.7341,
+      "CV-Mean": 0.9326,
+      "CV-Std": 0.0119
+    },
+    {
+      "Model": "Ensemble (Voting Hard)",
+      "Accuracy": 0.9129,
+      "F1-Macro": 0.7126,
+      "F1-Weighted": 0.9026,
+      "Precision-Macro": 0.8114,
+      "Recall-Macro": 0.6654,
+      "CV-Mean": 0.9256,
+      "CV-Std": 0.0061
+    },
+    {
+      "Model": "Ensemble (Bagging)",
+      "Accuracy": 0.9157,
+      "F1-Macro": 0.7077,
+      "F1-Weighted": 0.9039,
+      "Precision-Macro": 0.9164,
+      "Recall-Macro": 0.6164,
+      "CV-Mean": 0.9094,
+      "CV-Std": 0.0127
+    },
+    {
+      "Model": "Ensemble (Gradient Boosting)",
+      "Accuracy": 0.9298,
+      "F1-Macro": 0.7654,
+      "F1-Weighted": 0.9228,
+      "Precision-Macro": 0.8831,
+      "Recall-Macro": 0.6949,
+      "CV-Mean": 0.9108,
+      "CV-Std": 0.0093
+    }
+  ],
+  "top_model": "Logistic Regression",
+  "top_accuracy": 0.9101
+}

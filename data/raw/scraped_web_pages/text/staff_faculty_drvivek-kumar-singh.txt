@@ -1,0 +1,110 @@
+IIITM Gwalior
+Dr. Vivek Kumar Singh
+Home
+Faculties
+Dr. Vivek Kumar Singh
+Dr. Vivek Kumar Singh
+Assistant Professor
+Email:
+vks@iiitm.ac.in
+Experience:
+Assistant Professor (Senior Grade) from 1 Feb 2019 to 28 June 2025 at JIIT Noida
+Address:
+Room No. A-216, Department of Information Technology, Block III, ABV-IIITM Gwalior, 474015
+Biography
+EDUCATION
+Ph.D. in Information Technology (2015–2019)
+Indian Institute of Information Technology Allahabad (IIITA), Prayagraj
+Thesis
+: Compressive Sensing in Wireless Sensor Networks
+Master of Engineering in Information Technology (2013–2015)
+Indian Institute of Information Technology Allahabad (IIITA), Prayagraj
+Bachelor of Technology in Information Technology (2008–2012)
+Gautam Buddha Technical University (Formerly known as Uttar Pradesh Technical University)
+Other Details
+Academic Qualifications
+Research Interests
+Selected Publications
+Competitive Grant(s)
+Faculty Development / Management Development / Workshops / Conferences
+Other Details
+Number of PhD Students Graduated
+: Ongoing
+Number of M. Tech. Graduated
+: Ongoing
+Number of Publications
+: 8 (Journals), 6 (Conferences), h-index: 3, i10 index: 2
+Number of Projects:
+2
+Number of Keynote/Invited Talks Delivered:
+2
+Number of Committee Memberships:
+1
+Academic Qualifications
+Degree
+Year
+Subject
+University/Institution
+PhD
+2019
+Information Technology
+IIIT Allahabad
+M. Tech.
+2015
+Information Technology
+IIIT Allahabad
+B.Tech
+.
+2012
+Information Technology
+Gautam Buddha Technical University (Formerly known as U.P.T.U.)/ Accurate Institute of Management and Technology
+Research Interests
+Wireless Sensor Networks, Internet of Things, Industrial Internet of Things, Machine Learning, Cloud Computing, Edge and Fog Computing
+Selected Publications
+Vishal Krishna Singh, Vivek Kumar Singh and Manish Kumar. “In-Network Data Processing Based on Compressed Sensing in WSN: A Survey” (2017).  Wireless Personal Communications 96, no. 2 (2017): 2087-2124.
+Vivek Kumar Singh, Shekhar Verma, and Manish Kumar. "DBCS: Decomposition Based Compressive Sensing for Event Oriented Wireless Sensor Networks." Wireless Personal Communications 99, no. 1 (2018): 351-369.
+Vivek Kumar Singh, Shekhar Verma and Manish Kumar, " ODECS: An On-Demand Explosion based Compressed Sensing using Random Walks in Wireless Sensor Networks”, in IEEE Systems Journal.
+V. K. Singh, S. Verma and M. Kumar, "Stream Processing With Concept Drift for Event Identification in Sensors Enabled IoT Environment," in IEEE Sensors Journal, vol. 19,no. 24, pp. 12187-12195, 15 Dec.15, 2019.
+Singh, V.K., Singh, V.K. & Kumar, M. Network Health Monitoring of WSNs Using Node Loss Rate Calculations. Wireless Pers Commun 108, 253–268 (2019).
+Maurya, M.K., Singh, V.K., Shaw, S.K. et al. Fft-asvr: an adaptive approach for accurate prediction of IoT data streams. J Supercomput 80, 13976–13999 (2024).
+Singh, Kumar Pal, and Vivek Kumar Singh. "Prediction Model for Physical Machine Selection for Virtual Machine Placement." In Proceedings of the 2024 Sixteenth International Conference on Contemporary Computing, pp. 343-348. 2024.
+Kashav Ajmera, Tribhuwan Kumar Tewari, Vivek Kumar Singh, Vikash, and Pawan Kumar Upadhyay. 2023. Energy-Aware Dynamic Virtual Machine Scheduling in Cloud Computing: A Survey. In 2023 Fifteenth International Conference on Contemporary Computing (IC3-2023) (IC3 2023), August 03--05, 2023, Noida, India.
+Vivek Kumar Singh, Shekhar Verma, and Manish Kumar. "Jellyfish detection using wireless sensor networks." In Information and Communication Technology (CICT), 2017 Conference on, pp. 1-5. IEEE, 2017.
+Vivek Kumar Singh, Anubhav Shivhare and Manish Kumar. “Sparse matrix completion for effective recommendation system” in VCAS-18.
+Singh, S., Singh, V.K. & Jain, M. Decoding cloudburst formation: meteorological factors and advanced forecasting approaches. J Earth Syst Sci 135, 66 (2026). https://doi.org/10.1007/s12040-026-02785-5  (SCI, IF: 2.1 )
+Singh, K.P., Singh, V.K. & Ajmera, K. Analytical performance evaluation of multi-resource MCDM-based virtual machine scheduling in cloud data center. J Supercomput 82, 138 (2026). https://doi.org/10.1007/s11227-026-08250-w  (SCI, IF: 3.5 )
+S. Singh, M. Jain and V. K. Singh, "Numerical Simulation of Dharali Cloudburst August 2025 Based on WRF Model," 2026 International Conference on Intelligent Systems in Engineering, Secured Systems and Cybersecurity (ICISESSC), Greater Noida, India, 2026, pp. 427-432, doi: 10.1109/ICISESSC68634.2026.11542794.
+P. Mittal and V. K. Singh, "Smart Solar Energy Forecasting and Monitoring using IoT: Current Issues and Recent Trends," 2025 Seventeenth International Conference on Contemporary Computing (IC3), Noida, India, 2025, pp. 1-5, doi: 10.1109/IC366947.2025.11290125.
+Competitive Grant(s)
+Sl
+Grant (Project/ Consultancy)
+Funding Agency
+PI/Co-PI
+1
+Assessment and Modelling of Flash Floods in the Indian Himalayan Region - Ongoing
+FIG, ABV-IIITM
+PI
+2
+Early Warning System for Hydro Power Plant (Consultancy)-Completed (Oct 23 to Sep 24)
+Jaypee Institute of Information technology and Jaypee Power Ventures Limited
+PI
+Faculty Development / Management Development / Workshops / Conferences
+SN
+Title
+Period
+Sponsoring Organization
+Venue
+From
+To
+01
+Organized, “Proposal Writing for Extra Mural Funding” held on Nov 10th, 2023.
+Organised under the Committee of Sponsored Projects, Jaypee Institute of
+Information Technology, Noida.
+Nov 10, 2023
+Nov 10, 2023
+Jaypee Institute of
+Information Technology, Noida.
+Jaypee Institute of
+Information Technology, Noida
+Search
+Search

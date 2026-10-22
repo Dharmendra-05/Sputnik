@@ -1,0 +1,291 @@
+IIITM Gwalior
+Dr. Pragya Swami
+Home
+Faculties
+Dr. Pragya Swami
+Dr. Pragya Swami
+Assistant Professor , Department of Electrical and Electronics Engineering
+Email:
+pswami@iiitm.ac.in
+Experience:
+4 years
+Address:
+C Block-116, ABV-IIITM, Morena Road, Gwalior-474015 (M.P.)
+Personal Web Page:
+https://orcid.org/0000-0002-3380-7543
+Academics:
+Achievements:
+Research Collaborations:
+List of Publications
+Academic Qualifications
+Selected Publications:
+Competitive Grant(s):
+Faculty Development / Management Development / Workshops / Conferences
+Academics:
+Post-Doc.:
+SERB National Post Doctoral Fellow, Indian Institute of Technology Delhi
+Ph.D.:
+Indian Institute of Technology Indore, India
+M.Tech
+:
+ABV-Indian Institute of  Information Technology and Management, Gwalior, India
+B.Tech
+.:
+PDPM Indian Institute of Information Technology Design and Manufacturing, Jabalpur, India
+Achievements:
+Co-chair for Women in Engineering (WiE), a one-day mini conference, as part of IEEE International Conference on Advanced Networks and Telecommunications Systems (ANTS), 2018.
+SERB National Post-Doctoral Fellowship, Department of Science and Technology (DST), Government of India with Indian Institute of Technology Delhi.
+Research Collaborations:
+Prof. Tharmalingam Ratnarajah,
+University of Edinburgh
+,
+Edinburgh, UK.
+Prof. Zhiguo Ding (IEEE Fellow),
+The University of Manchester
+,
+Manchester, England
+.
+Dr. Satyanarayana Vuppala, Senior Research Scientist
+United Technologies Research Center, Ireland
+.
+Prof. Ondrej Krejcar,
+University of Hradec Kralove, Hradec Kralove, Czech Republic.
+Prof. Kwonhue Choi,
+Yeungnam University, Gyeongsan, South Korea
+List of Publications
+SCI /SCIE Journals:
+Swami, V. Bhatia, S. Vuppala and T. Ratnarajah, ``A cooperation scheme for user fairness and performance enhancement in NOMA-HCN,”
+IEEE Transactions on Vehicular Technology
+, vol. 67, no. 12, pp. 11965-11978, 2018, doi: 10.1109/TVT.2018.2877619,
+Impact Factor: 6.8
+.
+Swami, V. Bhatia, S. Vuppala and T. Ratnarajah, ``On user offloading in NOMA-HetNet using repulsive point process,”
+IEEE Systems Journal
+, vol. 13, no. 2, pp. 1409 - 1420, 2019, doi: 10.1109/JSYST.2018.2874310,
+Impact Factor: 4.802
+.
+Swami, V. Bhatia, S. Vuppala and T. Ratnarajah, ``User Fairness in NOMA-HetNet using Optimized Power Allocation and Time Slotting,”
+IEEE Systems Journal
+, vol. 15, no. 1, pp. 1005-1014, 2020, doi: 10.1109/JSYST.2020.2975250,
+Impact Factor: 4.802
+.
+Swami, M. Mishra, V. Bhatia, T. Ratnarajah, and A. Trivedi, “Performance Analysis of sub-6 GHz/mmWave NOMA Hybrid-HetNets using Partial CSI,”
+IEEE Transactions on Vehicular Technology,
+vol. 71, no. 12, pp. 12958 - 12971, 2022, doi: 10.1109/TVT.2022.3198144,
+Impact Factor: 6.8
+.
+Swami, M. Mishra, V. Bhatia, and T. Ratnarajah, ``Performance analysis of NOMA enabled hybrid network with limited feedback,”
+IEEE Transactions on Vehicular Technology
+, vol. 69, no. 4, pp. 4516–4521, 2020, doi: 10.1109/TVT.2020.2974004,
+Impact Factor: 6.8
+.
+S. Parihar, P. Swami, V. Bhatia, and Z. Ding, “Performance Analysis of SWIPT Enabled Cooperative-NOMA in Heterogeneous Networks Using Carrier Sensing,”
+IEEE Transactions on Vehicular Technology,
+vol. 70, no. 10, pp. 10646 - 10656, 2021, doi: 10.1109/TVT.2021.3110806,
+Impact Factor:
+6.8
+.
+S. Parihar, P. Swami, K. Choi, O. Krejcar, and V. Bhatia, “On Performance of NOMA-Based Wireless Powered Communication Networks Assisted With Power Beacons and PPP Distributed IN,”
+IEEE Wireless Communications Letters
+, vol. 10, no. 7, pp. 1294 - 1298, 2023, doi: 10.1109/LWC.2023.3273473,
+Impact Factor: 6.3
+.
+S. Parihar, P. Swami, and V. Bhatia, “On Performance of SWIPT Enabled PPP Distributed Cooperative NOMA Networks using Stochastic Geometry,”
+IEEE Transactions on Vehicular Technology,
+vol. 71, no. 5, pp. 5639 - 5644, 2022, doi:10.1109/TVT.2022.3155358,
+Impact Factor:
+6.8
+.
+Swami, M. Mishra, and A. Trivedi, ``Analysis of downlink power control and cooperation scheme for two-tier heterogeneous cellular network,”
+Wiley International Journal of Communication Systems
+, vol. 30, no. 13, 2017, https://doi.org/10.1002/dac.3282,
+Impact Factor: 1.89.
+Bhatia, P. Swami, S. Sharma and R. Mitra, ``Non-orthogonal Multiple Access - an Enabler for Massive Connectivity,"
+Springer Journal of the Indian Institute of Science
+, vol. 100, no. 2, pp. 337-348, 2020, doi: 10.1007/s41745-020-00162-9,
+Impact Factor: 2.46.
+Sahu, P. Swami, S. Sharma, and J. Singh, "Simplified drain current model for pinch-off double gate junctionless transistor,”
+IET/IEEE Electronics Letters
+, vol. 50, no. 2, pp. 116–118, 16 January 2014, doi: 10.1049/el.2013.3342,
+Impact Factor: 1.316
+.
+Conferences:
+Singh, P. Swami, V. Bhatia, P. Brida, “Channel Estimation in 5G and Beyond Networks Using Deep Learning,”
+IEEE 34th International Conference Radioelektronika, Zilina, Slovakia
+, 2024, pp. 1-5 doi: 10.1109/RADIOELEKTRONIKA61599.2024.10524095.
+Swami, and V. Bhatia, ``Impact of Distance on Outage Probability in IRS-NOMA for Beyond 5G Networks,”
+IEEE Annual Consumer Communications & Networking Conference (CCNC), Las Vegas, NV, USA,
+2021, pp. 1-2, doi: 10.1109/CCNC49032.2021.9369548.
+Swami, M. Mishra, V. Bhatia, and T. Ratnarajah, ``Outage Probability of Ultra High Frequency and Millimeter Wave Based in NOMA based HetNets,"
+IEEE International Symposium on Wireless Communication Systems (ISWCS)
+,
+Oulu, Finland,
+2019, pp. 166-170, doi: 10.1109/ISWCS.2019.8877297.
+S. Parihar, P. Swami, and V. Bhatia, ``Performance Evaluation of Energy Harvesting aided NOMA-HCN in IoT”,
+International Conference on Communication Systems and Network Technologies, Indore, India,
+2022, pp. 482-487, doi: 10.1109/CSNT54456.2022.9787624.
+Swami, V. Bhatia, S. Vuppala and T. Ratnarajah, ``Joint Optimization of Power Allocation and Channel Ratio for Offloading in NOMA-HetNets,"
+IEEE Globecom Workshops (GC Wkshps)
+,
+Abu Dhabi, United Arab Emirates,
+2018, pp. 1-6, doi: 10.1109/GLOCOMW.2018.8644421.
+Swami, V. Bhatia, S. Vuppala and T. Ratnarajah, ``Performance Analysis of Offloading in NOMA-HetNets using Imperfect CSI,"
+IEEE International Conference on Advanced Networks and Telecommunications Systems (ANTS)
+,
+Indore, India,
+2018, pp. 1-6, doi: 10.1109/ANTS.2018.8710131.
+Swami, V. Bhatia, S. Vuppala and T. Ratnarajah, ``User fairness and performance enhancement for cell edge user in NOMA-HCN with offloading,"
+IEEE Vehicular Technology Conference (VTC Spring)
+,
+Sydney, NSW, Australia
+, 2017, pp. 1-5, doi: 10.1109/VTCSpring.2017.8108692.
+Swami, V. Bhatia, S. Vuppala and T. Ratnarajah, ``Outage analysis of NOMA-HCN using repulsive point process,"
+IEEE Globecom Workshops (GC Wkshps)
+,
+Singapore
+, 2017, pp. 1-6, doi: 10.1109/GLOCOMW.2017.8269092.
+Swami, M. Mishra, and A. Trivedi, ``Performance Analysis of Two- Tier Cellular Network Using Power Control and Cooperation,"
+International Conference on Advances in Computing, Communications and Informatics (ICACCI)
+,
+Jaipur, India,
+2016, pp. 322-327, doi: 10.1109/ICACCI.2016.7732067.
+S. Parihar, Pragya Swami, and V. Bhatia, ``On Performance of IoT Devices Utilizing Energy Harvesting and Carrier Sensing in NOMA-HCN”,
+National Conference on Communications (NCC), Mumbai, India,
+2022, pp. 385-390, doi: 10.1109/NCC55593.2022.9806781.
+S. Parihar, A. Baghel, Pragya Swami, and V. Bhatia, ``On Performance of SWIPT Empowered NOMA-HetNet with Non-Linear Energy Harvesting”,
+National Conference on Communications (NCC), Chennai, India,
+2024, pp. 1-6, doi: 10.1109/NCC60321.2024.10485896.
+Book Chapter:
+Swami, and V. Bhatia, “NOMA for 5G and Beyond Wireless Networks,” in
+A Glimpse Beyond 5G in Wireless Network, Springer
+, pp. 143-166, 2021, doi: https://doi.org/10.1007/978-3-031-13786-0_5.
+Academic Qualifications
+Degree
+Year
+Subject
+University/Institution
+Post Doc.
+2022
+Intelligent Reflecting Surfaces
+SERB National Post Doctoral Fellow at Indian Institute of Technology Delhi.
+PhD
+2021
+Performance Analysis of NOMA in Heterogeneous Wireless Networks
+Indian Institute of Technology Indore, Indore, India
+M. Tech.
+2016
+CSE (Digital Communication)
+ABV-Indian Institute of Information Technology and Management, Gwalior, India
+B.E.
+2014
+Electronics and Communication
+PDPM Indian Institute of Information Technology Design and Manufacturing, Jabalpur, India
+Selected Publications:
+N. Kumari, P. Swami, I.A. Ansari, “LiDAR Guided PredictivevBeam Optimization in RealWorld mobile V2I mmWave Networks,” IEEE Communication Letters (Accepted), 2026,
+Impact Factor: 4.4
+.
+C. K. Bulusu, P. Swami, M. Pattanaik, M.K. Mishra, T. Ratnarajah, “NOMA-Enabled UAV Trajectory Optimization Using Deep Reinforcement Learning for Efficient IoT Data Collection,” IEEE Access, vol. 00, pp. 01-10, 2026,
+Impact Factor: 3.6
+.
+Y. K. Rathore, P. Swami, D. K. Dewangan, A. Trivedi, and R. Dubey, “Intelligent SWIPT-Assisted UAV-IRS Architecture,” IEEE Access, vol. 13, pp. 146295–146304, 2025,
+Impact Factor: 3.6
+.
+D. Boro, S. Jain, R. Mitra, and P. Swami, “LHCAF-based hyperparameter-free sparse channel estimator for hybrid MIMO millimeter wave communication under impulsive noise,” IEEE Signal Process. Lett., vol. 32, pp. 3515 - 3519, 2025,
+Impact Factor: 3.9.
+D. Boro, S. Jain, R. Mitra, and P. Swami, “Log-hyperbolic cosine based sparse channel estimation for hybrid MIMO millimeter wave communication under impulsive noise,”
+Comput. Electr. Eng., vol. 133, no. 111044, 2026,
+Impact Factor: 4.9.
+A. S. Parihar, P. Swami, K. Choi, P. Brida, and V. Bhatia, “On Performance of NOMA-Based Wireless Powered Communication Networks Assisted With Power Beacons and PPP Distributed IN,”
+IEEE Wireless Communications Letters
+, vol. 10, no. 7, pp. 1294 - 1298, 2023.
+P. Swami, M. Mishra, V. Bhatia, T. Ratnarajah, and A. Trivedi, “Performance Analysis of sub-6 GHz/mmWave NOMA Hybrid-HetNets using Partial CSI
+,”
+IEEE Transactions on Vehicular Technology,
+vol. 71, no. 12, pp. 12958 - 12971, 2022.
+A. S. Parihar, P. Swami, and V. Bhatia, “On Performance of SWIPT Enabled PPP Distributed Cooperative NOMA Networks using Stochastic Geometry,”
+IEEE Transactions on Vehicular Technology,
+vol. 71, no. 5, pp. 5639 - 5644, 2022.
+A. S. Parihar, P. Swami, V. Bhatia, and Z. Ding, “Performance Analysis of SWIPT Enabled Cooperative-NOMA in Heterogeneous Networks Using Carrier Sensing,”
+IEEE Transactions on Vehicular Technology,
+vol. 70, no. 10, pp. 10646 - 10656, 2021
+.
+P. Swami, and V. Bhatia, “NOMA for 5G and Beyond Wireless Networks,” in
+A Glimpse Beyond 5G in Wireless Network, Springer
+, pp. 143-166, 2021. (
+Book Chapter
+)
+P. Swami,
+M. Mishra
+, V. Bhatia, and T. Ratnarajah, ``Performance analysis of NOMA enabled hybrid network with limited feedback,”
+IEEE Transactions on Vehicular Technology
+, vol. 69, no. 4, pp. 4516–4521, 2020.
+P. Swami, V. Bhatia, S. Vuppala and T. Ratnarajah, ``User Fairness in NOMA-HetNet using Optimized Power Allocation and Time Slotting,”
+IEEE Systems Journal
+, vol. 15, no. 1, pp. 1005-1014, 2020.
+Competitive Grant(s):
+Sl
+Grant (Project/ Consultancy)
+Funding Agency
+PI/Co-PI
+1
+Enabling NOMA based UAV-IRS networks using AI
+Faculty Initiation Grant from ABV- IIITM Gwalior
+PI
+Faculty Development / Management Development / Workshops / Conferences
+SN
+Title
+Period
+Sponsoring Organization
+Venue
+From
+To
+1.
+STAIGE-EEE-2023
+20/12/2023
+22/12/2023
+Self
+ABV-IIITM Gwalior
+2.
+Hands-on on Machine Learning for Signal Processing
+01/07/2024
+07/07/2024
+Self
+ABV-IIITM Gwalior
+3
+Machine Learning for Wireless Communication and Networking
+15/07/2024
+21/07/2024
+Self
+ABV-IIITM Gwalior
+4
+Role of AI-Powered Techniques for Next-Generation Networks
+16/07/2024
+22/07/2024
+Self
+ABV-IIITM Gwalior
+5
+Hands-on on Machine Learning for Signal Processing
+01/07/2024
+07/07/2024
+Self
+ABV-IIITM Gwalior
+6
+IoT and ML for Advanced Biomedical Signal Processing
+15/01/2024
+24/01/2024
+EICT Academy
+ABV-IIITM Gwalior
+7
+Hands-on Course in Machine learning for Biomedical Signal Processing
+24/06/2024
+30/06/2024
+Self-Sponsored
+ABV-IIITM Gwalior
+8
+Emerging Tools and Techniques for 6G wireless Communication
+21-02-2025
+25-02-2025
+SERB
+ABV-IIITM Gwalior
+Search
+Search

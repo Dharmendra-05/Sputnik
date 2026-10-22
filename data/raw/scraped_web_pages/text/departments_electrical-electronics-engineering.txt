@@ -1,0 +1,384 @@
+IIITM Gwalior
+SIDE BAR
+About
+Head of the Department
+Outreach Activities
+Programmes
+Teaching Faculty
+Labs
+About Our Department
+The Department of Electrical and Electronics Engineering is one of the major departments being created in 2022 to achieve the mission and vision of the institute. The Department is engaged in teaching, research and development in the areas of VLSI, RF and Microwave Communication and Signal Processing, and Control and Automation. Currently, the Department offers M. Tech. in IC Design and Technology, M. Tech. in Autonomous Systems and Machine Intelligence, Dual Degree (M. Tech + PhD) Program in Electrical and Electronics Engineering
+,
+and Ph.D. program in different areas such as VLSI, interconnects, Neuromorphic modelling, Artificial intelligence, audio signal processing, digital image processing, wireless communication, antenna design, Molecular Communication, Microwave Photonics, Visible Light Communication, VLSI based biomedical systems and other allied areas. The faculty members of the department are also engaged in outreach activities by organizing workshops, faculty development programs, conferences, and academic and industry collaboration. Many government-sponsored research projects are also being undertaken by the faculty members of the department from SERB, DST, DBT, MeitY, DSIR, TEQIP and institute sponsored projects.
+Head of the Department
+Name:
+Dr. Manoj Singh Parihar
+Email:
+hodee@iiitm.ac.in
+Phone:
++91-751-2449812
+Address:
+Block -IV, DoEEE, Room No. 112, ABV-IIITM, Morena Link Road, Gwalior-474015 (M.P.)
+Area of Interest:
+RF and Microwave Passive and Active Circuit Design, RF Energy Harvesting, UWB and mmWave Circuits
+Mission
+Vision
+Courses of Study
+Past Events, Workshops & Training Programmes
+Teaching, research, and extension education in alignment with the new-age autonomous technologies and intelligent solutions.
+Design and development of integrative electrical, electronics and information and communication technology solutions with cross-functional perspectives..
+Nurturing, training, and skilling young minds for innovative electrical and electronics engineering real-time applications and solutions, and entrepreneurial mind set.
+To Provide cost effective solutions to the society.
+To achieve Global excellence through Electrical and Electronics Engineering lifelong learning education in the Knowledge Economy.
+B.Tech in Electrical and Electronics Engineering - (2023 Updated)
+M. Tech in IC Design and Technology
+M. Tech in Autonomous Systems and Machine Intelligence For Course Content
+Dual Degree (M.Tech + Ph.D) - (for 2025 batch onwards) For Course Content
+Sl. No.
+Title of the Course
+Name of Coordinator
+Category
+Duration
+1
+EICT Sponsored online FDP, Next Generation Multimedia Processing: Fundamentals to Research
+Dr. I. A. Ansari.
+FDP
+June 22 - 26, 2026
+2
+FDP, Hybrid mode STC Smart Signal Processing and AI Applications
+Dr. I. A. Ansari, Dr. Vinal Patel
+FDP
+25th April to 01 May 2026
+3
+FDP on IPR: Perspectives for Academicians and Researchers, Dr. Gaurav Pandey (Coordinator)
+Dr. Gaurav Pandey
+FDP
+20 March 2026
+4
+IEEE International Conference on Interdisciplinary Approaches in Technology and Management for Social Innovation (IATMSI-2026)
+Dr. Somesh Kumar
+Conference
+12-14 March 2026,
+5
+IEEE HACKSAGON-2026
+Dr. Somesh Kumar
+HACKSAGON
+4-5 March 2026
+6
+CBDE Workshop on Medical Entrepreneurship: From Clinical Problem to Market-Ready Innovation
+Dr. Gaurav Sharma
+Workshop
+21-22 Feb 2026
+7
+Intelligent Transportation Systems: Synergy of AI, Drones and EVs, AICTE Certificate Programme
+Dr. Manoj Singh Parihar
+Certificate Programme
+July- Dec 2025
+8
+6-Day online ATAL FDP on Recent Advances in Quantum Technology and its Applications
+Dr. Gaurav Pandey
+FDP
+24 Nov-29 Nov 2025
+9
+IEEE International Conference on Intelligent Signal Processing and Effective Communication Technologies (INSPECT 2025)
+Dr. I. A. Ansari, Dr. Vinal Patel, Dr. Binod Prasad
+Conference
+7-8 Nov 2025
+10
+FDP on Evolution and Trends in Nanoscale Devices and Packaging Technology
+Dr. Somesh Kumar and Dr. Alok Kamal
+FDP
+4-11 Sep 2025,
+11
+FDP on AI and IoT for Cross-Sectoral Innovation: Bridging Agriculture, Finance, and Healthcare
+Dr. Somesh Kumar
+FDP
+25-31 Aug 2025
+12
+DRDO Sponsored Workshop on “AI-Driven Soldier Support and Biosecurity in Next-Generation Communication Technologies
+Dr. Gaurav Sharma
+Workshop
+25-31 Aug 2025
+13
+Two-week FDP on Recent Trends in Dielectric Resonator Hybrid Antennas for 6G and Beyond Application
+Dr. Pinku Ranjan, Dr. Rakesh Chowdhury and Dr. Manoj Singh Parihar
+FDP
+July 09- 22, 2025
+14
+EICT Sponsored online FDP, Role of AI in Next Generation Communication and Sensing Technology
+Dr. Gaurav Sharma and Dr. Biswabandhu Jana
+Workshop
+13-14 May 2025
+15
+EICT Sponsored online FDP  Intelligent and sustainable Communication Technologies for 6G and Beyond Networks
+Prof. Manisha Pattanaik, Dr. Gaurav Kaushal and Dr. Biswabandhu Jana
+FDP
+02-08 May 2025
+16
+Integrating AI and IoT for Advanced Biomedical Signal Processing: Challenges, Solutions, and Future Prospects
+Dr. Vinal Patel
+EICT Sponsored FDP
+15-24 April 2025
+17
+Advance Hybrid Antennas design for 5G/ 6G Communication
+Dr. Pinku Ranjan, Dr. Rakesh Chowdhury and Dr. Manoj Singh Parihar
+FDP
+21-26 April 2025
+18
+Seminar on IPR for Academia and Research
+Dr. Gaurav Pandey and Prof. Joydeep Dhar
+Seminar
+23 April 2025
+19
+International conference on Interdisciplinary Approaches in Technology and Management for Social Innovation (IATMSI-2025)
+Dr. Somesh Kumar
+Conference
+6-8 March 2025
+20
+Emerging Tools and Techniques for 6G Wireless Communication
+Dr. Binod Prasad, Dr. Vinal Patel, Dr. Pragya Swami
+FDP
+21-25 Feb 2025
+21
+Pioneering Ideas: Research, Innovation, and Technology for the Future
+Dr. Manoj Singh Parihar and Dr. I. A. Ansari
+Workshop
+14-15 February 2025
+22
+AI/ML Applications for Next-Generation Wireless Communication
+Dr. Sandesh Jain Dr. Pinku Ranjan, Dr. Somesh Kumar
+FDP
+03- 09 Feb 2025
+23
+24
+Android App Development
+Dr. Vinal Patel, Dr. I. A. Ansari
+Workshop
+01 Feb 2025
+25
+IPR for Academia and Research
+Dr. Gaurav Pandey and Prof. Joydip Dhar
+Workshop
+25 Jan. 2025
+26
+IoT and Machine Learning for Advanced Biomedical Signal Processing
+Dr. I. A. Ansari, Dr. Pragya Swami, Dr. Biswabandhu Jana,
+FDP
+15- 24 January 2025
+27
+Novel Tools And Techniques for UAV Assisted Communication
+Dr. Binod Prasad, Dr. Vinal Patel
+Vritika
+26 June-25 July 2025
+28
+Analog IC Design: Schematic to Layout
+Dr Gaurav Kaushal, Dr. Somesh Kumar, Dr. Alok Kumar Kamal, Dr. Biswabandhu jana
+FDP
+17- 23 Dec 2024
+29
+Design And Analysis of Multi-Hop and Mesh Hybrid Networks for High-Rate Reliable B5G Communication
+Dr. Praveen Kumar Singya
+Vritika
+5 Aug - 4 Sep 2024
+30
+National Seminar on Challenges and Development in Innovation and Entrepreneurship
+Prof. Sanjeet Kumar Dwivedi, Prof. Anurag Srivastava, Prof. Manisha Pattanaik, Dr. Praveen Kumar Singya
+Seminar
+7 - 9 August 2024
+31
+Hands-On Machine Learning for Biomedical Signal Processing
+Dr. I. A. Ansari, Dr. Vinal Patel, Dr. Binod Prasad, Dr. Pragya Swami
+Workshop
+24 June - 30 June 2024
+32
+Machine Learning for Signal Processing
+Dr. Vinal Patel, Dr. Binod Prasad, Dr. I. A. Ansari, Dr. Pragya Swami
+Workshop
+1st July to 7th July 2024
+33
+Machine Learning for Wireless Communication and Networking
+Dr. Binod Prasad, Dr. Vinal Patel, Dr. I. A. Ansari, Dr. Pragya Swami
+Workshop
+8th July to 14th July 2024
+34
+Role of AI-Powered Techniques for Next-Generation Networks
+Dr. Pragya Swami, Dr. Binod Prasad, Dr. Vinal Patel, Dr. I. A. Ansari
+FDP
+16 July-22 July 2024
+35
+Chip Design Flow: Behavioural to Layout
+Dr. Somesh Kumar
+FDP
+16-22 May , 2024
+36
+Next Generation Communication and Microelectronics Technologies for Biomedical Applications
+Prof. Manisha Pattanaik, Dr. Gaurav Sharma, Dr. Biswabandhu Jana, Dr. I. A. Ansari
+Workshop
+6-7 April 2024
+37
+Recent Trends in Antenna Design and Technology for Next Generation Communication Ecosystem
+Dr. Rakesh Chowdhury, Dr. Pinku Ranjan, Dr. Somesh Kumar and Dr. Sandesh Jain
+Workshop
+4-10 March 2024
+38
+IEEE International conference on Interdisciplinary Approaches in Technology and Management for Social Innovation (IATMSI-2024)
+Dr. Somesh Kumar
+Conference
+14-16 March 2024.
+39
+IEEE International Conference INSPECT-2024
+Dr. I. A. Ansari and Dr. Vinal Patel
+Conference
+7-8 December 2024
+40
+Machine Learning Tools & Techniques for Audio Signal Processing
+Dr. Vinal Patel, Dr. Binod Prasad
+Vritika
+20 June-20 July 2023
+41
+Summer Training and Internship program for the Electrical and Electronics Department (STAIGE-EEE-2023)
+Dr. Pragya Swami
+Internship program
+15 May to15 June 2023
+42
+Recent Trends in Dielectric Resonator Antennas
+Dr. Pinku Ranjan
+Workshop
+17-23 July 2023
+43
+Intelligent Transportation Systems towards Safe, Clean and Sustainable
+Dr. Nalin Kumar Sharma
+Workshop
+12-13 May 2023
+44
+Advances in Nanoscale Transistors for Next-Generation Applications
+Dr. Somesh Kumar
+Workshop
+20-28 Feb 2023
+45
+Design and Development of Hybrid Antenna for 6G and Beyond Applications
+Dr. Pinku Ranjan
+Vritika
+1-31 Dec 2022
+46
+Advancement in VLSI Interconnects and Nanoscale Devices
+Dr. Somesh Kumar
+Workshop
+3-16 October 2022
+47
+Application of Machine Learning in Audio Signal Processing,
+Dr. Vinal Patel
+Workshop
+5-11 September 2022
+48
+Design and Fabrication of Hybrid/Flexible Antennas for 6G and beyond Applications
+Dr. Pinku Ranjan, Dr. Somesh Kumar.
+Workshop
+12-18 September 2022
+49
+Recent Trends in VLSI Devices, Circuits and Applications
+Dr. Somesh Kumar
+Workshop
+18-24 April 2022
+50
+Modelling of High-Speed VLSI Interconnects
+Dr. Somesh Kumar
+Vritika
+Jun-July 2022
+51
+International conference on Interdisciplinary Approaches in Technology and Management for Social Innovation (IATMSI-2022)
+Dr. Somesh Kumar
+Conference
+21-23 December 2022.
+Outreach Activities
+Programmes offered by the Department
+Masters of Technology in Autonomous Systems and Machine Intelligence
+Bachelor of Technology in Electrical and Electronics Engineering
+Masters of Technology in IC design and Technology
+Faculty
+View All
+Dr. Irshad Ahmad Ansari
+Assistant Professor
+Know More
+Dr. Rakesh Chowdhury
+Assistant Professor
+Know More
+Dr. Sandesh Jain
+Assistant Professor
+Know More
+Dr. Alok Kumar Kamal
+Assistant Professor
+Know More
+Dr. Gaurav Kaushal
+Assistant Professor
+Know More
+Dr. Somesh Kumar
+Assistant Professor
+Know More
+Dr. Vijay Rao Kumbhare
+Assistant Professor
+Know More
+Dr. Jatoth Deepak Naik
+Assistant Professor
+Know More
+Dr. Gaurav Pandey
+Assistant Professor
+Know More
+Dr. Manoj Singh Parihar
+Associate Professor
+Know More
+Dr. Vinal Patel
+Assistant Professor
+Know More
+Prof. Manisha Pattanaik
+Professor
+Know More
+Dr. Binod Prasad
+Assistant Professor
+Know More
+Dr. Pinku Ranjan
+Assistant Professor
+Know More
+Dr. Gaurav Sharma
+Assistant Professor
+Know More
+Prof. Sri Niwas Singh
+Professor
+Know More
+Dr. Praveen Kumar Singya
+Assistant Professor
+Know More
+Dr. Pragya Swami
+Assistant Professor
+Know More
+Dr. Neelesh Yadav
+Assistant Professor
+Know More
+Adjunct Faculty
+Dr. Kamal Chandra Das
+Adjunct Faculty
+Know More
+Dr. Sanjeet Kumar Dwivedi
+Adjunct Faculty
+Know More
+Dr. Surendra Pal
+Adjunct Faculty
+Know More
+Dr. Raghu Prasad
+Adjunct Faculty
+Know More
+Prof. Md. Hafizur Rahman
+Adjunct Faculty
+Know More
+Prof. Dr.-Ing.Guillermo Paya Vaya
+Adjunct Faculty
+Know More
+Er. Preet Yadav
+Adjunct Faculty
+Know More
+Labs in the Department
+View All
+Fundamental of Electrical and Electronics Lab
+Analog and Digital Electronics Lab
+Search
+Search

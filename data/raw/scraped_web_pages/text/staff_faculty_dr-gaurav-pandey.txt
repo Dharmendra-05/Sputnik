@@ -1,0 +1,344 @@
+IIITM Gwalior
+Dr. Gaurav Pandey
+Home
+Faculties
+Dr. Gaurav Pandey
+Dr. Gaurav Pandey
+Assistant Professor , Department of Electrical and Electronics Engineering
+Email:
+gpandey@iiitm.ac.in
+Experience:
+Experience: Teaching (6 Years), Research (8 Years)
+Address:
+Block-IV, Room No. 214, ABV-IIITM, Morena Link Road, Gwalior-474015 (M. P.)
+Personal Web Page:
+https://www.iiitm.ac.in/index.php/en/component/splms/teacher/drgaurav
+Biography
+Dr. Gaurav Pandey completed his master's degree in Digital Communication and Ph.D. in Electronics and Communication Engineering in 2012 and 2018, respectively. He served as a Post-Doctoral Fellow in Electrical Engineering at IIT Delhi. Dr. Pandey has been actively involved in the development of testbeds for Optical Communication, Microwave Photonics, and Optical-Wireless Communication, showcasing extensive experimental capabilities. He has made significant contributions to numerous projects funded by India's DST and European Union (EU). With over 40 publications in esteemed journals and conferences and the acquisition of three granted patents, Dr. Pandey has established himself as a leading researcher in the field. He is also an active member of OSA and IEEE, and frequently serves as a reviewer for prestigious journals.
+Projects:
+Workshops:
+Professional Membership:
+Served as Reviewer:
+Academic Qualifications
+Selected Publications:
+Competitive Grant(s):
+Faculty Development / Management Development / Workshops / Conferences
+Projects:
+Next-Generation converged Broadband Access Network (NG-CBAN),
+(Principal Investigator), ABV-IIITM Gwalior Sponsored FIG Project, (Budget: 10 Lakhs) (Ongoing)
+Workshops:
+One-day
+Faculty Development Program on
+“
+IPR for Academia and Research
+,” (Coordinator) organized by the ABV-IIITM Gwalior (25 January 2025), funded by TIIC, ABV-IIITM under Tide 2.0 Scheme of MEITY, GoI.
+Professional Membership:
+IEEE
+IEEE Young Professionals
+Optica, America
+American Physics Society (APS)
+Institution of Engineers (India)
+Served as Reviewer:
+IEEE Journal of Lightwave Technology
+IEEE Systems Journal
+IEEE Transactions on Wireless Communications
+Elsevier OPTIK Journal
+Springer Photonics Network Communication
+Elsevier Engineering Science and Technology, an International Journal
+Elsevier Ad Hoc Networks
+Taylor & Francis International Journal of Electronics International Journal of Electronics Letters
+Wiley Microwave and Optical Technology Letters
+Academic Qualifications
+Degree
+Year
+Subject
+University/Institution
+PDF
+2018
+-
+2021
+Electrical
+Engineering
+Indian
+Institute
+of
+Technology (IIT) Delhi
+PhD
+2018
+Electronics
+and
+Communication
+Engineering
+MANIT
+Bhopal,
+MP
+M.
+Tech.
+2012
+Digital
+Communication
+MANIT
+Bhopal,
+MP
+Selected Publications:
+G. Pandey
+, A. Malacarne, S. Maresca, M. M. H. Amir, A. Bogoni, M. Scaffardi, “Coherent Multi- Band MIMO Radar: Robustness Analysis to SSMF-based RF Signal Delivery,” Optics Letters, vol. 49, no. 6, pp. 1528-1531, 2024.
+M. M. H. Amir, S. Maresca,
+G. Pandey
+, A. Malacarne, A. Bogoni, and M. Scaffardi, “Performance Evaluation of Photonics-Based Coherent MIMO Radar Systems,” Inventions, MDPI, vol. 8, no. 4, 2023.
+M. Reza, M. M. H. Amir, M. Imran,
+G. Pandey
+, S. Maresca, F. Scotti, G. Serafino, A. Malacarne, C. Porzi, P. Ghelfi, A. Bogoni, and M. Scaffardi, “Multi-Static Multi-Band Synthetic Aperture Radar (SAR) Constellation Based on Integrated Photonic Circuits,” Electronics, MDPI, vol. 11, no. 24, pp. 1-25, 2022.
+G. Pandey
+, M. Imran, C. Porzi, A. Malacarne, P. Ghelfi, and A. Bogoni, “Modelling Tunable Integrated Optoelectronic Oscillators,” Italian Conference on Optics and Photonics (ICOP) 2024 - June 17-19, 2024 - Florence, Italy.
+M. Imran,
+G. Pandey
+, C. Porzi, A. Malacarne, P. Ghelfi, and A. Bogoni, “Comparative Numerical Analysis of Photonic Integrated Tunable Optoelectronic Oscillators Employing High-Q Optical Cavities,” Photonics in Switching and Computing (PSC) 2024 - July 15-17, 2024 - Bridgetown, Barbados.
+P.
+N.
+Goki,
+G.
+Pandey
+,
+W.
+Sacha,
+M.
+Lauermann,
+F.
+Dengyang,
+C.
+Koos,
+L.
+Poti,
+A.
+Bogoni,
+and
+A.
+Malacarne,
+“Optoelectronic
+Assembly
+of
+a
+Silicon
+Photonic
+4-Channel
+Coherent
+Receiver
+Array,”
+Photonics
+in
+Switching
+and
+Computing,
+July
+15-17,
+2024,
+Bridgetown,
+Barbados.
+M. Mahala, M. Pattanaik, and
+G. Pandey
+, “Advancing Real-Time Object Detection for Autonomous
+Vehicles
+with
+YOLOv11,”
+3
+rd
+IEEE
+International
+Conference
+on
+Interdisciplinary
+Approaches
+in
+Technology
+and
+Management
+for
+Social
+Innovation
+(IATMSI-2025),
+6-8
+March 2025, pp. 1-5.
+G.
+Pandey
+and
+A.
+Jaiswal,
+“Coordinated
+and
+non-Coordinated
+Direct-and-Relay
+Transmission: A
+Signal
+Space
+Diversity
+Approach,”
+IEEE
+Communications
+Letters,
+vol.
+25,
+no.
+6,
+pp.
+1825
+- 1829, Nov. 2020.
+A. Goel, and
+G. Pandey
+, “Design of Optical Waveguides Carrying LP
+01
+mode using FEM,”
+IEEE Journal of Selected Topics in Quantum Electronics, vol. 22, no. 2, pp. 100-107, March/April 2016.
+Competitive Grant(s):
+Sl
+Grant
+(Project/
+Consultancy)
+Funding
+Agency
+PI/Co-
+PI
+1
+Next-Generation
+converged
+Broadband
+Access Network (NG-CBAN)
+(Budget:
+10
+Lakhs)
+Faculty
+Initiation
+Grant
+(FIG ABV- IIITM Gwalior (MP)
+PI
+Faculty Development / Management Development / Workshops / Conferences
+SN
+Title
+Period
+Sponsoring Organization
+Venue
+From
+To
+1.
+Track
+Chair
+in
+IATMSI- 2024 Conference
+14/03/2024
+16/03/2024
+Self
+ABV-IIITM
+Gwalior
+2.
+Session
+Chair
+in
+IATMSI- 2024 Conference
+14/03/2024
+16/03/2024
+Self
+ABV-IIITM
+Gwalior
+3
+Session
+Chair
+in
+INSPECT-2024
+Conference
+07/12/2024
+08/12/2024
+Self
+ABV-IIITM
+Gwalior
+4
+Hospitality
+&
+Facility Chair
+INSPECT-
+2024
+Conference
+07/12/2024
+08/12/2024
+Self
+ABV-IIITM
+Gwalior
+5
+FDP
+Coordinator
+for
+“
+IPR
+for
+Academia
+and
+Research”
+25/01/2025
+25/01/2025
+TIIC,
+ABV-
+IIITM
+Gwalior
+ABV-IIITM
+Gwalior
+6
+Track
+Chair
+in
+IATMSI- 2025 Conference
+06/03/2025
+08/03/2025
+Self
+ABV-IIITM
+Gwalior
+7
+Co-coordinator in 6-Day online ATAL FDP on Recent Advances in Quantum
+Technology
+and
+its
+Applications
+24/11/2025
+29/11/2025
+AICTE
+ABV-IIITM
+Gwalior
+(Online)
+8
+Hospitality & Facility Chair, Session Chair in
+INSPECT-2025
+Conference
+07/12/2025
+08/12/2025
+Self
+ABV-IIITM
+Gwalior
+9
+TPC,
+Track
+Chair
+in
+IATMSI-2026
+Conference
+12/03/2026
+14/03/2026
+Self
+ABV-IIITM
+Gwalior
+10
+Coordinator
+in
+FDP
+on
+IPR:
+Perspectives
+for
+Academicians
+and
+Researchers
+20/03/2026
+20/03/2026
+ABV-IIITM
+Gwalior
+ABV-IIITM
+Gwalior
+Search
+Search

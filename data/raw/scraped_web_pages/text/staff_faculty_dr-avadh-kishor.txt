@@ -1,0 +1,123 @@
+IIITM Gwalior
+Dr. Avadh Kishor
+Home
+Faculties
+Dr. Avadh Kishor
+Dr. Avadh Kishor
+Assistant Professor
+Email:
+akishor@iiitm.ac.in
+Experience:
+4 years of Teaching Experience
+Address:
+Room No - 209, Block D, Department of Computer Science and Engineering, ABV-IIITM Gwalior, Gwalior-474015 (M.P.)
+Personal Web Page:
+https://orcid.org/0000-0002-4375-8773
+Biography
+Dr. Avadh Kishor
+is Assistant Professor Department of Computer Science and Engineering ABV- Indian Institute of Information Technology Gwalior Office: Block-V, 209 Email: akishor@iiitm.ac.in Number of PhD Students: 03 (Ongoing), Number of M. Tech. Graduated: 06, Number of Publications: 13 (Journals), 15 (Conferences), h-index: 11, i10 index: 12, Number of Projects: 03, Number of Keynote/Invited Talks Delivered: 07, Number of Committee Memberships: 04
+Area of Specialization:  Algorithmic Game Theory, Multi-Agent Systems, Resource Allocation, Multi-Objective Optimization
+Other Details
+Academic Qualifications
+Research Interests
+Selected Publications
+Research Lab(s)
+Competitive Grant(s)
+Faculty Development / Management Development / Workshops / Conferences
+Other Details
+Number of PhD Students: 04 (Ongoing),     Number of M. Tech. Graduated: 06,
+Number of Publications: 15 (Journals), 17 (Conferences),
+h-index: 12, i10 index: 13, Number of Projects: 03,
+Number of Keynote/Invited Talks Delivered: 07,
+Number of Committee Memberships: 04
+Office: 209, Block-V, ABV-IIITM
+Academic Qualifications
+Degree
+Year
+Subject
+University/Institution
+PhD
+2020
+Computer Science and Engineering
+Indian Institute of Technology Roorkee, India
+M. Tech.
+2015
+Computer Science and Engineering
+ABV-Indian Institute of Information Technology and Management Gwalior, India
+B.Tech.
+2009
+Computer Science and Engineering
+Uttar Pradesh Technical University Lucknow, Uttar Pradesh
+Research Interests
+Algorithmic Game Theory, Resource Allocation, Multi-Objective Optimization, Complex Social Networks
+Selected Publications
+Singh, Shashank Sheshar, Sumit Kumar, Avadh Kishor, and Albert Y. Zomaya. "Advancing Sustainability Through Social Media: A Comprehensive Survey."
+IEEE Transactions on Sustainable Computing
+99 (2025): 1-20
+.
+Mohit Kumar, Avadh Kishor, and Pramod Kumar Singh and K. Dubey, "Deadline-Aware Cost and Energy Efficient Offloading in Mobile Edge Computing," in IEEE Transactions on Sustainable Computing, vol. 9, no. 5, pp. 778-789, Sept.-Oct. 2024
+.Mohit Kumar, Avadh Kishor, Jitendra Kumar Samariya, and Albert Y.Zomaya. An Autonomic Workload Prediction and Resource Allocation Framework for Fog enabled Industrial IoT, In IEEE Internet of Things Journal, 2023, Volume: 10 (11), pp. 9513-9522.
+Kushwah, Sahithi . C, A. Kishor, Singh P.K, “AI-Driven Sub-Type Classification in Ovarian Cancer”, In IEEE International Conference on Intelligent Signal Processing and Effective Communication Technologies (INSPECT), (Accepted)
+S. Kushwah, Bansil . C, A. Kishor, Singh P.K, Kumar. A, “Melspectrogram Based Music Genre Classification System Using Vision Transformer”, In IEEE International Conference on Intelligent Signal Processing and Effective Communication Technologies (INSPECT), (Accepted).
+R. Sigar, Avadh Kishor, P. K. Singh and J. Dhar, "Optimizing Job Scheduling using Deep Reinforcement Learning,"
+2024 IEEE International Conference on Computer Vision and Machine Intelligence (CVMI)
+, Prayagraj, India, 2024, pp. 1-6.
+Avadh Kishor and Rajdeep Niyogi. An Efficient Approach to Resolve Social Dilemma in P2P Networks. The 37th International Conference on Advanced Information Networking and Applications (AINA-2023), pp. 307–318, Federal University of Juiz de Fora, Brazil March 29 to March 31, 2023.
+Ashuosh Kumar, Kaushal Waghela, Amrendra Singh Yadav, Avadh Kishor, Dharmender Singh Kushwaha “Collaborative Artificial Intelligence in a Public Blockchain Network”, IEEE International Conference on Intelligent Signal Processing and Effective Communication Technologies (INSPECT-2024), [accepted]
+Kumar, Mohit, Avadh Kishor, Jitendra Kumar Samariya, and Albert Y. Zomaya. "An autonomic workload prediction and resource allocation framework for fog-enabled industrial IoT."
+IEEE Internet of Things Journal
+10, no. 11 (2023): 9513-9522.
+Avadh Kishor and Pramod Kumar Singh, "Smart battery charging system with safety monitoring, alarm, and automated ejection mechanism," Indian Patent Application No. 202421056187, Published, Final Examination Report (FER) Submitted, India, 2024.
+Research Lab(s)
+Computational Intelligence and Data Mining Lab
+Competitive Grant(s)
+Sl
+Grant (Project/ Consultancy)
+Funding Agency
+PI/Co-PI
+1
+A Techno-Economic System Development for Smart Electric Vehicle Charging Solution
+ABV-IIITM
+PI
+2
+A Scalable Consensus and Energy Efficient Blockchain Enabled Healthcare System
+C3iHUB, IIT Kanpur
+Co-PI
+3
+Unifying Goals in Smart EV Charging through Game Theory and Multi-Objective Optimization
+Ministry of Education, India
+Co-PI
+Faculty Development / Management Development / Workshops / Conferences
+SN
+Title
+Period
+Sponsoring Organization
+Venue
+From
+To
+1.
+Algorithmic game theory and optimization for smart EV charging solutions
+23/09/2024
+29/09/2024
+SPARC
+ABV-IIITM
+2.
+Applications of IoT Technology in Agriculture
+26/05/2023
+27/05/2023
+TIIC
+ABV-IIITM
+3.
+Short-Term Course on Blockchain Technology and its Applications
+12/06/2023
+16/06/2023
+Self
+ABV-IIITM
+4.
+Machine Learning Applications for Medical Imaging
+10/07/2023
+16/07/2023
+SERB
+ABV-IIITM
+Search
+Search

@@ -1,0 +1,97 @@
+IIITM Gwalior
+Dr.Saswata Roy
+Home
+Faculties
+Dr.Saswata Roy
+Dr.Saswata Roy
+Assistant Professor
+Email:
+saswata@iiitm.ac.in
+Address:
+A-216, Department of IT, ABV-IIITM, Gwalior, Morena Link Road, Gwalior-474015 (M.P.), India.
+Other Details
+Academic Qualifications
+Research Interests
+Selected Publications
+Competitive Grant(s)
+Faculty Development / Management Development / Workshops / Conferences
+Other Details
+Number of PhD Students Graduated
+: Ongoing
+Number of M. Tech. Graduated
+: 01
+Number of Publications
+: 5 (Journals), 3 (Conferences), h-index: 4, i10 index: 2
+Number of Projects:
+1
+Number of Keynote/Invited Talks Delivered:
+2
+Number of Committee Memberships:
+1
+Academic Qualifications
+Degree
+Year
+Subject
+University/Institution
+PhD
+2024
+Computer Science and Engineering
+Indian Institute of Technology (IIT) Patna
+M. Tech.
+2014
+Computer Science and Engineering
+IIT (ISM) Dhanbad
+B.Tech
+.
+2010
+Information Technology
+Govt. College of Engineering & Textile Technology, Serampore/ WBUT
+Research Interests
+Machine Learning, Deep Learning, Explainable AI.
+Selected Publications
+Saswata Roy, Manish Bhanu, Shalini Priya,
+Joydeep Chandra, and Sourav Dandapat. “Beyond just saying it’s false: explainable AI for multimodal misinformation detection”, Applied Intelligence, Accepted July 2025, Volume 55, Issue 11.
+Shalini Priya, Manish Bhanu, Saswata Roy,
+Sourav Dandapat, and Joydeep Chandra. "
+Multi-source domain adaptation approach to classify infrastructure damage tweets during crisis
+." International Journal of Data Science and Analytics, Volume 19, Issue 1, Accepted 13 December 2024.
+Saswata Roy, Manish Bhanu, Sourav Dandapat, and Joydeep Chandra. "Towards an orthogonality constraint-based feature partitioning approach to classify veracity and identify stance overlapping of rumors on twitter." Expert Systems with Applications, Volume 208, Issue 1, Pages 118175, Accepted 14 July 2022.
+Saswata Roy, Manish Bhanu, Shruti Saxena, Sourav Dandapat, and Joydeep Chandra. "gDART: Improving rumor verification in social media with Discrete Attention Representations." Information Processing & Management, 2022, Volume 59, Issue 3, Pages 102927, Accepted 6 March 2022.
+Manish Bhanu, Saswata Roy, Shalini Priya, João Mendes Moreira, Joydeep Chandra. "
+An encoder framework for taxi-demand prediction using spatio-temporal function
+approximation.” Engineering Applications of Artificial Intelligence, 2023, Volume 126, Issue Part A, Pages 106760, Accepted 3 July 2023.
+Rahul Kumar, Manish Bhanu, Saswata Roy, João Mendes-Moreira, and Joydeep Chandra. “BTS-Z: A Bootstrap Zero-Shot Learning Approach for City Traffic Forecasting”. In proceedings of the 18th IEEE ANTS, 15-18 December, 2024, IIT Guwahati, India.
+Roy, Saswata, Brijendra Kumar Suman, Joydeep Chandra, and Sourav Kumar Dandapat. "Forecasting the future: leveraging RNN based feature concatenation for tweet outbreak prediction." In Proceedings of the 7th ACM IKDD CoDS and 25th COMAD, pp. 219-223. Indian School of Business, Hyderabad Campus, 2020.
+Bhanu, Manish, Rahul Kumar, Saswata Roy, João Mendes-Moreira, and Joydeep Chandra. "Graph Multi-Head Convolution for Spatio-Temporal Attention in Origin Destination Tensor Prediction." In Advances in Knowledge Discovery and Data Mining: 26th Pacific-Asia Conference, PAKDD 2022, Chengdu, China, May 16–19, 2022, Proceedings, Part I, pp. 459-471. Cham: Springer International Publishing, 2022.
+Competitive Grant(s)
+Sl
+Grant (Project/ Consultancy)
+Funding Agency
+PI/Co-PI
+1
+A Social Media Monitoring App for Multimodal
+Explainable Misinformation Detection System using AI tools
+FIG, ABV-IIITM
+PI
+Faculty Development / Management Development / Workshops / Conferences
+SN
+Title
+Period
+Sponsoring Organization
+Venue
+From
+To
+01
+FDP on “Explainable AI in Computer Vision for Precision Agriculture”
+April 23, 2025
+April 30, 2025
+ABV-IIITM Gwalior & EICT IIITDM Jabalpur
+Department of IT, ABV-IIITM Gwalior
+02
+Workshop on “AI for IoT: Revolutionizing Smart Devices Security”
+May 05, 2025
+May 05, 2025
+TIIC, ABV IIITM Gwalior
+Department of CSE, ABV-IIITM Gwalior
+Search
+Search

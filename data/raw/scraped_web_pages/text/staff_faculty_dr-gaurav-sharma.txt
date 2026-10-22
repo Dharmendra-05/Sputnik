@@ -1,0 +1,177 @@
+IIITM Gwalior
+Dr. Gaurav Sharma
+Home
+Faculties
+Dr. Gaurav Sharma
+Dr. Gaurav Sharma
+Assistant Professor , Department of Electrical and Electronics Engineering
+Email:
+gsharma@iiitm.ac.in
+Experience:
+More Than 5 Years
+Address:
+Block IV, Room No. 215, ABV-IIITM Gwalior, Morena Link Road, Gwalior (M.P.)
+Personal Web Page:
+https://www.iiitm.ac.in/58202800900
+Biography
+Gaurav Sharma (Member, IEEE) received the B.E. degree in electronics and communication from the University of Jammu, Jammu, India, in 2014, the M.Tech. degree in electronics and communication from Shri Mata Vaishno Devi University, Katra, India, in 2018, and the Ph.D. degree from the Department of Electrical Engineering, Indian Institute of Technology Jammu, Jammu, India, in 2022. From December 2017 to March 2018, he was a Project Intern with one of the DRDO Lab, ANURAG, Hyderabad. From May 2022 to July 2023, he was with the Department of Electrical Engineering, Indian Institute of Technology Delhi, as an Institute Postdoctoral Fellow. Since July 2023, he has been an Assistant Professor with the Department of Electrical and Electronics Engineering, ABV-IIITM Gwalior. His research interests include molecular communication, terahertz communication and information-theoretic security.
+International Journals
+Conferences
+Achievements
+Academic Qualifications
+Experience:
+Selected Publications:
+Competitive Grant(s):
+Faculty Development / Management Development / Workshops / Conferences
+International Journals
+G. Sharma, R. K. Mallik, N. Pandey, and A. Singh, “Effect of Interfering Transmitter on the Secrecy of Diffusive Molecular Timing Channels ”, IEEE Transactions on Communications, vol. 72, no. 6, pp. 3323-3337, Jun. 2024.
+G. Sharma, and R. K. Mallik, “Secrecy Performance of TeraHertz communication in Fluctuating Two-Ray Fading ”, IEEE Transactions on Wireless Communications, vol. 23, no. 6, pp. 5600-5615, Jun. 2024.
+G. Sharma and A. Singh, “Secrecy Loss in Diffusive Molecular Timing Channels ”, IEEE Transactions on Molecular, Biological and Multi-Scale Communications, vol. 8, no. 4, pp. 297-304, December 2022.
+G. Sharma, N. Pandey, A. Singh and R. K. Mallik, “Impact of Mutual Influence Between Bob and Eve on the Secrecy of Diffusion Based Molecular Timing Channels ”, IEEE Wireless Communication Letters, vol. 11, no. 11, pp. 2255-2259, November 2022.
+G. Sharma, N. Pandey, A. Singh and R. K. Mallik, “Security in Diffusive Molecular Timing Channels: An Amount of Confusion Level Perspective ”, IEEE Transactions on Molecular, Biological and Multi-Scale Communications, vol. 8, no. 3, pp. 190 - 201, September 2022.
+G. Sharma, N. Pandey, A. Singh and R. K. Mallik, “Secrecy Optimization for Diffusion-Based Molecular Timing Channels”, IEEE Transactions on Molecular, Biological and Multi-Scale Communications, vol. 7, no. 4, pp. 253-261, December 2021.
+G. Sharma and A. Singh, “Secrecy performance of diffusion based molecular timing channels ”, IET Communications, vol. 15, no. 2, pp. 289-304, December 2020.
+G. Sharma, S. Reddy, A. K. Bhardwaj, A. Rehalia, S. Gupta, A. K. Pandit. “Design of Low Power, High Gain Fully Differential Folded Cascode Operational Amplifier for Front End Read Out Circuits ”, International Journal of Recent Technology and Engineering (IJRTE), vol. 8, no. 4, pp. 1802-1808, November 2019.
+F. Buch, A. Bhardwaj, S. Gupta, and G. Sharma, “Comparison and Performance Analysis of Various Low Power Digital design Techniques ”, International Journal of Applied Engineering Research, vol. 13, no. 8, pp. 5845-5857, 2018.
+G. Sharma, A. Bhardwaj, and S. Gupta. “A High Gain & High Stability Operational Amplifier For The Capacitance To Voltage Convertors At 180 nm Technology”, International Journal of Electronics and Communication Engineering & Technology (IJECET), vol. 9, no. 1, pp. 31-41, December 2017.
+Conferences
+Sharma and A. Singh, “On the Optimal Threshold and Error Performance at Fusion Center for Diffusion-Based Molecular Communication System”, 2021 International Conference on Advanced Networks and Telecommunications Systems (ANTS), December 2021.
+Sharma and A. Singh, “On the Distribution of Molecules for Diffusion Based Molecular Communication System”, 2019 10th International Conference on Computing, Communication and Networking Technologies (ICCCNT), July 2019, pp. 1-6, doi: 10.1109/ICCCNT45670.2019.8944756.
+Sharma and A. Singh, “On the Optimal Threshold for Diffusion Based Molecular Communication System ”, 2018 2nd European Conference on Electrical Engineering and Computer Science (EECS), December 2018, pp. 366-370, doi: 10.1109/EECS.2018.00074.
+Achievements
+IEEE Member, IEEE ComSoc Member, Reviewer of IEEE Transactions on Reliability, International Journal of Communication Systems (IJCS), Electronics and Telecommunications Research Institute (ETRI) Journal, IETE Journal of Research.
+Academic Qualifications
+Degree
+Year
+Subject
+University/Institution
+PhD
+2022
+Electrical Engineering
+Indian Institute of Technology Jammu
+M. Tech.
+2018
+Electronics and Communication Engineering
+SMVDU Katra, J&K
+B.E.
+2014
+Electronics and Communication Engineering
+University of Jammu
+Experience:
+Institute Post-Doctoral Fellow at IIT-Delhi from 31
+st
+May 2022 to 10
+th
+July 2023.
+Project Intern at SMVDU Katra, J&K on DRDO Sponsored project on “Active Radar Absorbers Based on Frequency Selective Surfaces: Active Stealth Technology” from 10
+th
+June 2018 to 21
+st
+July 2018.
+Project Intern at Advanced Numerical Research and Analysis Group, DRDO Hyderabad on DRDO’s Mission Mode Project “Development of Read-out circuits for Open Loop MEMS Accelerometers in Agni Missile Systems” from 18
+th
+December 2017 to 23
+rd
+March 2018.
+Project Intern at Advanced Numerical Research and Analysis Group, DRDO Hyderabad on “Design of Amplifier Structures for Capacitance-to-Voltage-Convertor of MEMS Accelerometer” from 22
+nd
+May 2017 to 30
+th
+June 2017.
+Software Developer at Anoraks Technologies from 01
+st
+July 2014 to 31
+st
+May 2016.
+Selected Publications:
+G. Sharma
+, R. K. Mallik, N. Pandey, and A. Singh, “Effect of Interfering Transmitter on the Secrecy of Diffusive Molecular Timing Channels ”, IEEE Transactions on Communications, vol. 72, no. 6, pp.3323-3337, Jun. 2024, doi: 10.1109/TCOMM.2024.3365629.
+G. Sharma
+, and R. K. Mallik, “Secrecy Performance of TeraHertz communication in Fluctuating Two-Ray Fading ”, IEEE Transactions on Wireless Communications, vol. 23, no. 6, pp. 5600-5615, Jun. 2024.
+G. Sharma
+and A. Singh, “Secrecy Loss in Diffusive Molecular Timing Channels”, IEEE Transactions on Molecular, Biological and Multi-Scale Communications, vol. 8, no. 4, pp. 297-304, Dec. 2022.
+G. Sharma,
+N. Pandey, A. Singh and R. K. Mallik, “Impact of Mutual Influence Between Bob and Eve on the Secrecy of Diffusion Based Molecular Timing Channels ”, IEEE Wireless Communication Letters, vol. 11, no. 11, pp. 2255-2259, November 2022.
+G. Sharma,
+N. Pandey, A. Singh and R. K. Mallik, “Security in Diffusive Molecular Timing Channels: An Amount of Confusion Level Perspective ”, IEEE Transactions on Molecular, Biological and Multi-Scale Communications, vol. 8, no. 3, pp. 190 - 201, September 2022.
+G. Sharma
+, N. Pandey, A. Singh and R. K. Mallik, “Secrecy Optimization for Diffusion-Based Molecular Timing Channels”, IEEE Transactions on Molecular, Biological and Multi-Scale Communications, vol. 7, no. 4, pp. 253-261, December 2021.
+G. Sharma
+and A. Singh, “Secrecy performance of diffusion based molecular timing channels”, IET Communications, vol. 15, no. 2, pp. 289-304, December 2020.
+Competitive Grant(s):
+Sl
+Grant (Project/ Consultancy)
+Funding Agency
+PI/Co-PI
+1
+Development of Relayed Terahertz/Free Space Optical Based Communication Systems Over Fading and Turbulent Environment.
+DRDO
+PI
+2
+Development of multi-reference active noise cancellation and bone conduction headset for clearer communication under an extremely noisy environment of fight operation
+DRDO
+Co-PI
+3
+Development of Secure Mixed Terahertz-Underwater Wireless Optical Communication Systems for Naval Applications
+ANRF
+PI
+Faculty Development / Management Development / Workshops / Conferences
+SN
+Title
+Period
+Sponsoring Organization
+Venue
+From
+To
+1.
+Coordinator in Workshop on “Next-Generation Communication and Microelectronics Technologies for Biomedical Applications”
+07/04/2024
+08/04/2024
+TIIC
+ABV-IIITM
+2.
+Co-Coordinator “Chip Design Flow: Behavioral To Layout”
+16/05/2024
+22/05/2024
+Self
+ABV-IIITM
+3.
+Co-Coordinator “
+Hands-On Course in Machine Learning for Audio Signal Processing
+01/07/2024
+7/07/2024
+Self
+ABV-IIITM
+4.
+Coordinator in Workshop on “Challenges and Development in Innovation and Entrepreneurship”
+07/08/2024
+09/08/2024
+ABV-IIITM Gwalior
+ABV-IIITM
+5.
+Finance Chair in IEEE INSPECT-2024
+07/12/2024
+08/12/2024
+Self, IEEE and DRDO
+ABV-IIITM
+6.
+Coordinator in Workshop on “Quantum Leap into the Future:
+Exploring Foundations, Frontiers, and Applications”
+13/05/2025
+14/05/2025
+TIIC TIDE 2.0
+ABV-IIITM
+7.
+Coordinator in DRDO Sponsored Workshop on “AI-Driven Soldier Support and Biosecurity in Next-Generation Communication Technologies”
+25/08/2025
+31/08/2025
+DRDO
+ABV-IIITM
+8.
+Coordinator in CBDE Workshop on “Medical Entrepreneurship: From Clinical Problem to Market-Ready Innovation”
+21/02/2026
+22/02/2026
+CBDE
+ABV-IIITM
+Search
+Search

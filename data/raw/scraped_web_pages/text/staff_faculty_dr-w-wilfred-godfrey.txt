@@ -1,0 +1,163 @@
+IIITM Gwalior
+Dr. W Wilfred Godfrey
+Home
+Faculties
+Dr. W Wilfred Godfrey
+Dr. W Wilfred Godfrey
+Associate Professor
+Email:
+godfrey@iiitm.ac.in
+Experience:
+10 years
+Address:
+D Block -201, ABV-IIITM, Morena Link Road, Gwalior-474015 (M.P.)
+Personal Web Page:
+https://sites.google.com/site/drwilfredgodfrey/
+Biography
+Dr. W. Wilfred Godfrey
+is an Associate Professor in the Department of Computer Science & Engineering, ABV- Indian Institute of Information Technology, Gwalior, Office: Block-D, 201, Email: godfrey@iiitm.ac.in, Number of PhD Students Graduated: 05, Number of M. Tech. Graduated: 50, Number of Publications: 29 (Journals), 47 (Conferences), h-index: 16, i10 index: 20, Number of Projects: 06, Number of Keynote/Invited Talks Delivered: 29, Number of Committee Memberships: 06
+Area of Specialization: Artificial Intelligence, Robotics, Multi Agent systems, Medical Imaging, Machine Learning, Computer Vision
+Other Details
+Academic Qualifications
+Research Interests
+Selected Publications: (Up to 10 Journals/Conferences)
+Research Lab(s)
+Competitive Grant(s)
+Faculty Development / Management Development / Workshops / Conferences
+Other Details
+Number of PhD Students Graduated: 05,
+Number of M. Tech. Graduated: 50, Number of Publications: 29 (Journals), 47 (Conferences),
+h-index: 16, i10 index: 20, Number of Projects: 06,
+Number of Keynote/Invited Talks Delivered: 29,
+Number of Committee Memberships: 06
+Office: 201, Block-V, ABV-IIITM
+Academic Qualifications
+Degree
+Year
+Subject
+University/Institution
+PhD
+2012
+Computer Science and Engineering
+IIT Guwahati
+M. E.
+2004
+Computer Science and Engineering
+Government College of Technology Coimbatore
+B.E.
+2002
+Computer Science and Engineering
+C.S.I Institute of Technology. Thovalai, K.K. District
+Research Interests
+Artificial Intelligence- Robotics, Multi-Agent Systems, Machine Learning, Medical Imaging
+Selected Publications: (Up to 10 Journals/Conferences)
+1.Mishra, P., Godfrey, W.W. and Kumar, N., 2024. FGCF: fault-aware green computing framework in software-defined social internet of vehicle. The Journal of Supercomputing, pp.1-37.(https://doi.org/10.1007/s11227-024-06116-7)
+2.Suji, R.J., Bhadauria, S.S. and Godfrey, W.W., 2023. A survey and taxonomy of 2.5 D approaches for lung segmentation and nodule detection in CT images. Computers in Biology and Medicine, p.107437.(DOI: 10.1016/j.compbiomed.2023.107437)
+3.Suji, R.J., Godfrey, W.W. & Dhar, J. Exploring pretrained encoders for lung nodule segmentation task using LIDC-IDRI dataset. Multimed Tools Appl 83, 9685–9708 (2024). (https://doi.org/10.1007/s11042-023-15871-3)
+4.Suji, R.J., Bhadauria, S.S., Godfrey, W.W. and Dhar, J., 2023. On using a Particle Image Velocimetry based approach for candidate nodule detection. Multimedia Tools and Applications, pp.1-18.(DOI:10.1007/s11042-023-14493-z)
+5.Sharma, P., Wilfred Godfrey, W. and Trivedi, A., 2022. When blockchain meets IoT: a comparisonof the performance of communication protocols in a decentralized identity solution for IoT using blockchain. Cluster Computing, pp.1-16.( https://doi.org/10.1007/s10586-022-03921-8)
+6.Rajoria, S., Trivedi, A. and Godfrey, W.W., 2022. Energy efficiency optimization for MM-NOMA heterogeneous network with wireless backhauling and energy harvesting. AEU-International Journal of Electronics and Communications, p.154477.(https://doi.org/10.1016/j.aeue.2022.154477)
+7.Suji, R.J., Godfrey, W.W. and Dhar, J., 2022. Border to border distance based lung parenchyma segmentation including juxta-pleural nodules. Multimedia Tools and Applications, pp.1-23.(https://doi.org/10.1007/s11042-022-13660-y)
+8.Mishra, P., Kumar, N. and Godfrey, W.W., 2022. An evolutionary computing‐based energy‐efficient solution for IoT‐enabled software‐defined sensor network architecture. International Journal of Communication Systems, 35(8), p.e5111.(https://doi.org/10.1002/dac.5111)
+9.Rajoria, S., Trivedi, A. and Godfrey, W.W., 2021. Energy Efficiency Optimization for Massive MIMO Backhaul Networks with Imperfect CSI and Full Duplex Small Cells. Wireless Personal Communications, pp.1-22. (https://doi.org/10.1007/s11277-021-08231-7)
+10.Suji, R.J., Bhadouria, S.S., Dhar, J. and Godfrey, W.W., 2020. Optical Flow Methods for Lung Nodule Segmentation on LIDC-IDRI Images. Journal of Digital Imaging, 33(5), pp.1306-1324. (doi: 10.1007/s10278-020-00346-w.)
+Research Lab(s)
+Robotics Lab
+Competitive Grant(s)
+Sl
+Grant (Project/ Consultancy)
+Funding Agency
+PI/Co-PI
+1
+Develop an AI/ML model which can access the quality of wood logs, Consultancy project with Treekisan
+Tribmoon Agroforestry Private limited
+PI
+2
+IOT Based Smart Device to Implement Gesture Keyboard in the light of COVID-19 Disease.
+TIIC
+Co-PI
+3
+Agent based spatial modeling of covid-19 pandemic for urban areas
+SERB
+PI
+4
+Industrial and Domestic monitoring and control using a decentralized cyber-physical system
+SERB
+Co-PI
+Faculty Development / Management Development / Workshops / Conferences
+SN
+Title
+Event
+Period
+Sponsoring Organization
+Venue
+From
+To
+1.
+Emerging Technologies and Challenges in Robotics and Autonomous Systems
+Workshop
+24/05/2024
+25/05/2024
+Self
+ABV-IIITM Gwalior
+2.
+Hands-on on Machine Learning and Deep Learning
+FDP
+29/01/2024
+02/05/2024
+Self
+ABV-IIITM Gwalior
+3
+CVMI-2023
+Conference
+TPC-Chair
+10/12/2023
+11/12/2023
+Self
+ABV-IIITM Gwalior
+4
+Machine Learning
+Applications for Medical Imaging
+FDP
+10/07/2023
+16/07/2023
+DST
+ABV-IIITM Gwalior
+5
+AI, IOT and Block Chain
+FDP
+05/12/2022
+16/12/2022
+ATAL AICTE
+ABV-IIITM Gwalior
+6
+CICT-2022
+Conference
+LPC-Chair
+18/11/2022
+20/11/2022
+Self
+ABV-IIITM Gwalior
+7
+Deep Learning
+FDP
+5/7/2021
+9/7/2021
+ATAL AICTE
+ABV-IIITM Gwalior
+8
+Wireless Communication
+FDP
+21/6/2021
+25/6/2021
+ATAL AICTE
+ABV-IIITM Gwalior
+9
+Deep Learning and Applications
+FDP
+9/12/2019
+13/12/2019
+E&ICT Academy
+ABV-IIITM Gwalior
+Search
+Search

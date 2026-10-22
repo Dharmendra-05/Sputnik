@@ -1,0 +1,28 @@
+IIITM Gwalior
+Feedback
+Home
+Feedback
+Fields marked with
+*
+are required.
+First Name
+*
+Last Name
+*
+Email
+*
+Address
+City
+Zip Code
+State
+Mobile
+Country
+Subject
+*
+Comments / Queries
+*
+Captcha
+*
+Send Message
+Search
+Search

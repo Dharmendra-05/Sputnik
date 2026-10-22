@@ -22,14 +22,11 @@ env/
 .env
 *.env
 
-# Data - never commit raw or processed data to git
-data/raw/
-data/interim/
-data/processed/
-data/archive/
-
+# Data - track datasets as requested
 # Models - these are too large for GitHub
-models/
+models/*.bin
+models/*.pt
+models/*.onnx
 
 # OS files
 .DS_Store
@@ -42,7 +39,7 @@ desktop.ini
 *.suo
 *.user
 
-# Results (optional - commit only final ones)
+# Results
 results/experiments/
 results/evaluation/
 
@@ -50,5 +47,5 @@ results/evaluation/
 *.log
 logs/
 
-# Agents
-.agents/
+# Scratch
+tst/

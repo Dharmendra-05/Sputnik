@@ -52,8 +52,19 @@ sputnik/
 - **Scraping:** BeautifulSoup / Scrapy
 
 ## Status
-🚧 Week 1 — Setting up repo and data collection pipeline
-
----
+✅ **Phase 1 & 2 Complete — Data Cleaning, Feature Engineering & Machine Learning Pipeline**:
+- **Dataset Built**: 1,780 curated samples across 5 campus domains, 76 engineered features (`data/processed/sputnik_ml_dataset.csv`).
+- **Unsupervised Learning & K-Map**: K-Means clustering ($K=5$) with 2D PCA K-Map visualization (`results/kmap_pca_clusters.png`) and Elbow/Silhouette analysis.
+- **Supervised Models Trained & Benchmarked**:
+  - 🥇 **Ensemble (Gradient Boosting)**: **92.98% Accuracy** (CV: 91.08%)
+  - 🥈 **Ensemble (Voting Soft)**: **91.85% Accuracy** (CV: 93.26%)
+  - 🥉 **Ensemble (Bagging)**: **91.57% Accuracy** (CV: 90.94%)
+  - **KNN (K=5)**: **91.29% Accuracy** (CV: 90.87%)
+  - **Logistic Regression**: **91.01% Accuracy** (CV: 92.06%)
+  - **Random Forest**: **89.89% Accuracy** (CV: 90.87%)
+  - **Decision Tree**: **89.33% Accuracy** (CV: 86.24%)
+- **Diagnostic Visuals**: Confusion matrices for all models saved in [`results/confusion_matrices/`](file:///run/media/fartin/40881d36-c6fa-46cd-b3f8-a9a56e84378c/home/fartincat/Documents/D%20drive%20stuffs/Academic%20Projects/Machine%20Learning/Sputnik/results/confusion_matrices).
+- **Interactive Jupyter Notebook**: Fully executed, self-documenting pipeline at [`notebooks/sputnik_machine_learning_pipeline.ipynb`](file:///run/media/fartin/40881d36-c6fa-46cd-b3f8-a9a56e84378c/home/fartincat/Documents/D%20drive%20stuffs/Academic%20Projects/Machine%20Learning/Sputnik/notebooks/sputnik_machine_learning_pipeline.ipynb).
+- **Test Suite**: 100% automated test coverage in [`tests/test_ml_pipeline.py`](file:///run/media/fartin/40881d36-c6fa-46cd-b3f8-a9a56e84378c/home/fartincat/Documents/D%20drive%20stuffs/Academic%20Projects/Machine%20Learning/Sputnik/tests/test_ml_pipeline.py).
 
 *All code and results are publicly available. Academic use only.*

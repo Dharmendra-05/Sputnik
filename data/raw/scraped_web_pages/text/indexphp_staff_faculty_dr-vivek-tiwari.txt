@@ -1,0 +1,169 @@
+IIITM Gwalior
+Dr. Vivek Tiwari
+Home
+Faculties
+Dr. Vivek Tiwari
+Dr. Vivek Tiwari
+Associate Professor , COMPUTER SCIENCE & ENGINEERING
+Email:
+vivektiwari@iiitm.ac.in
+Address:
+Block V, Room no. 206, ABV-IIITM Gwalior, Morena Link Road, Gwalior (M.P.)
+Personal Web Page:
+https://orcid.org/0000-0002-7411-5113
+Biography
+Dr. Vivek Tiwari
+is an Associate Professor of the Department of Computer Science and Engineering, ABV- Indian Institute of Information Technology, Gwalior. Office: Block-V, 206, Email: vivektiwari@iiitm.ac.in, Number of PhD Students Graduated: 04, Number of M. Tech. Graduated: 06, Number of Publications: 37 (Journals), 38 (Conferences), h-index: 23, i10 index: 44, Number of Projects: 15, Number of Keynote/Invited Talks Delivered: 100+, Number of Committee Memberships: 10+
+Area of Specialization: Machine Learning, Predictive Analytics, NLP, Activity Recognition, Trustworthy AI
+Other Details
+Academic Qualifications
+Research Interests
+Selected Publications: (Up to 10 Journals)
+Competitive Grant(s): (Up to 08 Projects)
+Faculty Development / Management Development / Workshops / Conferences (up to 05)
+Other Details
+Number of PhD Students Graduated: 04,
+Number of M. Tech. Graduated: 06, Number of Publications: 37 (Journals), 38 (Conferences),
+h-index: 23, i10 index: 44, Number of Projects: 15,
+Number of Keynote/Invited Talks Delivered: 100+,
+Number of Committee Memberships: 5+
+Number of Patents: 04 (Granted) and 02 (Published)
+Office: 206, Block-V, ABV-IIITM
+Academic Qualifications
+Degree
+Year
+Subject
+University/Institution
+PhD
+2015
+Data Mining/Computer Science
+MA-NIT, Bhopal
+M. Tech.
+2008
+Computer Science
+SATI, Vidisha
+B.E.
+2004
+Computer Science
+RGPV, Bhopal
+Research Interests
+Machine Learning, NLP, Deep Learning, Activities Recognition, Surveillance Analytics, Human-Computer Interaction, Computer Vision (Application)
+Selected Publications: (Up to 10 Journals)
+1.Aditi Verma, Vivek Tiwari, Mayank Lavanshi, “SPPNet: Single-person Human Parsing and Pose Estimation in RGB Videos”
+IEEE Journal of Social Computing
+, accepted 2025.
+2.Sagnik de, A. Singh, Vivek Tiwari, H. Patel, G. N. Vivekananda and D. Singh Rajput, “SLiTRANet: An EEG-Based Automated Diagnosis Framework for Major Depressive Disorder Monitoring Using a Novel LGCN and Transformer-Based Hybrid Deep Learning Approach”,
+IEEE Access
+, vol. 12, pp. 173109-173126, 2024, doi: 10.1109/ACCESS.2024.3493140
+3.Mayank Lavanshi, Vivek Tiwari, Rajesh Ingle, Swati Jain. “Fusion of Temporal Transformer and Spatial Graph Convolutional Network for 3D Skeleton Parts based Human Motion Prediction”,
+IEEE Transactions on Human-Machine Systems
+, vol. 54, no. 6, pp. 788-797, Dec. 2024, doi: 10.1109/THMS.2024.3452133
+4.Mayank Lavanshi, Vivek Tiwari, Rajesh Ingle, Swati Jain. “3D Skeleton-based Non-autoregressive Human Motion Prediction using Encoder-Decoder Attention-based Model”,
+IEEE Transactions on Emerging Topics in Computational Intelligence
+,
+vol. 9, no. 1, pp. 271-280, Feb. 2025, doi: 10.1109/TETCI.2024.3418828
+5.Mayank Lavanshi, Vivek Tiwari, Swati Jain. “3D Skeleton-based Human Motion Prediction using Dynamic Multi-scale Spatiotemporal Graph Recurrent Neural Networks”,
+IEEE Transactions on Emerging Topics in Computational Intelligence
+,
+vol. 8, no. 1, pp. 164-174, Feb. 2024, doi: 10.1109/TETCI.2023.3318985
+6.Meenakshi Choudhary, Vivek Tiwari, Venkanna U. “
+Iris Liveness Detection using Fusion of Domain-specific Multiple BSIF and DenseNet Features”,
+IEEE Transactions on Cybernetics (
+IEEE Transactions on Systems, Man, and Cybernetics
+, Part B: Cybernetics),
+vol. 52, no. 4, pp. 2370-2381, April 2022, doi: 10.1109/TCYB.2020.3005089
+7.R. Kumar, V. U. and Vivek Tiwari, “EOMCSR: An Energy Optimized Multi-Constrained Sustainable Routing Model for SDWSN”,
+IEEE Transactions on Network and Service Management,
+vol. 19, no. 2, pp. 1650-1661, June 2022, doi: 10.1109/TNSM.2021.3130661.
+8. R. Kumar, V. U. and Vivek Tiwari, “Opti-PUM: An Optimal Policy Update Mechanism for Link Failure Prevention in Mobile SDWM-IoT Networks”,
+IEEE System Journal,
+vol. 15, no. 3, pp. 3427-3438, Sept. 2021, doi: 10.1109/JSYST.2020.3009325.
+9.R. Kumar, V. U. and Vivek Tiwari, “QuOTE:A Quality of Service aware Optimized Traffic Engineering Approach for Efficient Flow Management in SDWS-IoT Networks”,
+IEEE Communications Letters,
+vol. 25, no. 12, pp. 3863-3867, Dec. 2021, doi: 10.1109/LCOMM.2021.3119549.
+10.Ashish Singh Patel, Giovanni Merlino, Antonio Puliafito, O.P.Vyas, Muneendra Ojha and Vivek Tiwari, “An NLP-guided ontology development and refinement approach to represent and query visual information”,
+Expert Systems with Applications
+, Elsevier,
+Volume 213, Part B,2023, doi.org/10.1016/j.eswa.2022.118998.
+Competitive Grant(s): (Up to 08 Projects)
+SN
+Grant (Project/ Consultancy)
+Funding Agency
+PI/
+Co-PI
+1
+Supply, Commission and Maintenance of Real-Time Data Acquaint and Handling of CAAQMS/CEMS/EQMS data through client-Server System from Industries located across Chhattisgarh State
+Chhattisgarh Environment Conservation Board (CECB)
+PI
+2
+Selection of supply, Installation, Commissioning and providing Operation and Maintenance Services of Continuous Ambient Noise Monitoring Station (CANMS) in Raipur City
+Chhattisgarh Environment Conservation Board (CECB)
+PI
+3
+Real-time monitoring data from CAAQMS, CWQMS etc
+Chhattisgarh Environment Conservation Board (CECB)
+PI
+4
+Extension-
+Selection of supply, Installation, Commissioning and providing Operation and Maintenance Services of Continuous Ambient Noise Monitoring Station (CANMS) in Raipur City-Third Call
+Chhattisgarh Environment Conservation Board (CECB)
+PI
+5
+Smart Agriculture for Tribes using Artificial Intelligence and Big Data
+MeitY (Ministry of Electronics and Information Technology)
+Co-PI
+6
+Crop leaf diseases identification and remedy using Deep Learning Techniques: A real- time lightweight application development and deployment
+CGCOST
+PI
+7
+Deep Vision Based Video for contact-Less Office Attendance and Entry
+CGCOST
+PI
+8
+Real-Time Detection, Classification and Remedy of Invasive Insects in Soybean Crop Through Deep Learning Technique
+NPIU (National Project Implementation Unit), MHRD
+Co-PI
+Faculty Development / Management Development / Workshops / Conferences (up to 05)
+SN
+Title
+Period
+Sponsoring Organization
+Venue
+From
+To
+1.
+Springer International conference on Emerging Trends in Expert Applications and Security (ICE-TEAS 2024), Volume-2
+15 March 2024
+17 March 2024
+Springer  and JECRC, Jaipur
+Jaipur Engineering College & Research Centre (JECRC), Jaipur
+2.
+IEEE International Conference on Blockchain and Distributed Systems Security (ICBDS)
+06 Oct 2023
+08 Oct 2023
+IEEE Pune Section,
+IIIT Naya Raipur
+IIIT Naya Raipur
+3
+4th International Conference on Machine Intelligence and Signal Processing (MISP2022)
+12 March 2022
+14 March 2022
+Springer, India
+NIT Raipur
+NIT Raipur
+4
+8th IEEE International Women in Engineering (WIE) Conference on Electrical and Computer Engineering 2022 (IEEE WIECON-ECE 2022)
+30 Dec 2022
+31 Dec 2022
+IEEE MP Section,  IIIT Naya Raipur, IEEE Bangladesh Section
+IIIT Naya Raipur
+5
+International Conference on Technology, Research, and Innovation for BEtterment of Society (TRIBES – 2021)
+17  Dec 2021
+19 Dec 2021
+IEEE MP Section,  IETE Gwalior
+IIIT Naya Raipur
+IIIT Naya Raipur
+Search
+Search

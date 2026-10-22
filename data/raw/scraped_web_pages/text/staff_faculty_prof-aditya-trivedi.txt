@@ -1,0 +1,133 @@
+IIITM Gwalior
+Prof. Aditya Trivedi
+Home
+Faculties
+Prof. Aditya Trivedi
+Prof. Aditya Trivedi
+Professor
+Email:
+atrivedi@iiitm.ac.in
+Address:
+A - Block Room No. 101, ABV-IIITM, Morena Link Road, Gwalior-474015 (M.P.)
+Biography
+Biography
+BRIEF PROFILE
+Dr. Aditya Trivedi is a Professor in the ICT Department of ABV-Indian Institute of Information Technology and Management, Gwalior, India. He received his bachelor degree (with distinction) in Electronics Engg. from the Jiwaji University. He did his M.Tech. (Communication Systems) from Indian Institute of Technology (IIT), Kanpur. He obtained his doctorate (PhD) from IIT Roorkee in the area of Wireless Communication Engineering. His teaching and research interest include Digital communication, Wireless systems, Signal processing, and Networking. He is a fellow of the Institution of Electronics and Telecommunication Engineers (IETE) and senior member of Institution of Electrical and Electronics Engineers (IEEE), USA. He has published more than 150 papers in various prestigious International/National journals and conferences. In 2007, he was given the IETE’s K.S. Krishnan Memorial Award for best system oriented paper. He visited many countries for presenting his research work. He has handled two research projects and currently doing two more projects. Delivered many keynote/lectures in reputed conferences/institutes.
+Other Details
+Academic Qualifications
+Research Interests
+Selected Publications
+Research Lab(s)
+Competitive Grant(s)
+Faculty Development / Management Development / Workshops / Conferences
+Other Details
+Number of PhD Students Graduated: 14
+Number of M. Tech. Graduated: more than 150
+Number of Publications: 60 (Journals), 115 (Conferences), h-index: 18, i10 index: 32
+Number of Projects: 07
+Number of Keynote/Invited Talks Delivered: >10
+Number of Committee Memberships: 02
+Visiting Faculty Asian Institute of Technology (AIT),  Bangkok, Jan-May 2020
+Academic Qualifications
+Degree
+Year
+Subject
+University/Institution
+PhD
+2004
+PhD in Wireless Systems
+IIT Roorkee
+M. Tech.
+1997
+Communication Systems
+IIT Kanpur
+B.E.
+1987
+Electronics Engineering
+Jiwaji University/MITS
+Research Interests
+Wireless Networks, Machine learning applications in Wireless Systems and in Security.
+Selected Publications
+Shatakshi Singh, Aditya Trivedi, and Divya Saxena , “Channel Estimation for Intelligent Reflecting Surface aided Communication via Graph Transformer," IEEE Transactions on Green Communications and Networking.
+Shatakshi Singh, Aditya Trivedi, and Divya Saxena , “ Generative channel estimation for intelligent reflecting surface-aided wireless communication,” Wireless Networks. 1-13.
+Shatakshi Singh, Aditya Trivedi, Divya Saxena, “Unsupervised LoS/NLoS identification in mmWave communication using two-stage machine learning framework,” Physical Communication, Volume 59, 2023, 102-118, ISSN 1874-4907.
+Prakhar Sharma W. Wilfred Godfrey Aditya Trivedi, “When Blockchain meets IoT : A Comparision of the performance of communication protocols in a decentralized identity solution for IoT using Blockchain,” Springer Nature’s Cluster Computing:The Journal of Networks, Software Tools and Applications, Dec. 2022.
+Shweta Rajoria, Aditya Trivedi, W. Wilfred Godfrey, “Energy efficiency optimization for MM-NOMA heterogeneous network with wireless backhauling and energy harvesting,”
+AEU - International Journal of Electronics and Communications, Volume 159, 2023, 154477, ISSN 1434-8411.
+Pragya Swami , Mukesh Kumar Mishra , Vimal Bhatia , Tharmalingam Ratnarajah , Aditya Trivedi, “Performance Analysis of sub-6 GHz/mmWave NOMA Hybrid-HetNets using Partial CSI,” IEEE Transactions on Vehicular Technology, vol.71, no. 12, Dec. 2022, pp. 12958-12971.
+A. Gupta, A. Trivedi, and B. Prasad, "Multi-UAV deployment for NOMA-enabled wireless networks based on IMOGWO algorithm," AEU-International Journal of Electronics and Communications, vol. 153, August 2022, 154291.
+A. Gupta, A. Trivedi, and B. Prasad, "Deployment and trajectory design of fixed-wing UAVs in NOMA assisted wireless networks," Physical Communication, vol. 54, October 2022, 101789.
+A. Gupta, A. Trivedi, and B. Prasad, "B-GWO based multi-UAV deployment and power allocation in NOMA assisted wireless networks," Wireless Networks, pp. 3199-3211, July, 2022.
+P. Pawar and A. Trivedi, "Joint Uplink-Downlink Resource Allocation for D2D Underlaying Cellular Network," in IEEE Transactions on Communications, vol. 69, no. 12, pp. 8352-8362, Dec. 2021.
+Research Lab(s)
+Wireless Networks Lab, 5G Lab
+Competitive Grant(s)
+Sl
+Grant (Project/ Consultancy)
+Funding Agency
+PI/Co-PI
+1
+Industrial and Domestic monitoring and control using a decentralized cyber-physical system
+SERB-DST
+PI
+2
+Design of Novel Strategies to Improve the Performance of the Next Generation Cellular Networks
+MHRD
+Co-PI
+3
+Malware Analysis Using Machine Learning Techniques for Industrial Control Systems
+DST
+PI
+4
+Design and Analysis of a Semantic Learning-Based Architecture for End-to-End Communication with Resource Management
+TTDF
+PI
+5
+Tackling Channel Estimation in 6G based ISAC System aided by Intelligent Reflecting Surface
+TTDF
+PI
+Faculty Development / Management Development / Workshops / Conferences
+SN
+Title
+Period
+Sponsoring Organization
+Venue
+From
+To
+1.
+General Chair
+IEEE CICT2017, CICT 2018, CICT 2022
+03/11/2017
+26/10/2018
+18/11/2022
+05/11/2017
+28/10/2018
+20/11/2022
+IEEE
+IEEE
+IEEE
+ABV IIITM Gwalior
+PDPM IIITDM Jabalpur
+ABV IIITM Gwalior
+2.
+General Chair
+IEEE ICETA
+21/02/2025
+23/02/2025
+IEEE
+ABV IIITM Gwalior
+3
+Five Day ATAL FDP
+On “Wireless Communication”
+21/06/2021
+25/06/2021
+AICTE
+ABV IIITM Gwalior
+4
+ATAL FDP on “Blockchain, Artificial Intelligence, IoT”
+05/12/2022
+16/12/2022
+AICTE
+ABV-IIITM Gwalior
+Search
+Search
