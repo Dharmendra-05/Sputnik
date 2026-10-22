@@ -1,18 +1,21 @@
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \small
 \caption{Web Scraping Crawl Status Distribution \& Failure Root-Cause Taxonomy}
 \label{tab:scraping_failures}
-\begin{tabularx}{\textwidth}{lccl}
+\begin{tabularx}{\textwidth}{p{4.2cm} c c X}
 \toprule
-\textbf{Crawl Outcome / Category} & \textbf{Count} & \textbf{Percentage} & \textbf{Observed Physical Cause \& Architectural Diagnosis} \\
+\textbf{Crawl Outcome / Category} & \textbf{Count} & \textbf{Percentage} & \textbf{Observed Cause \& Architectural Diagnosis} \\
 \midrule
-\textbf{Successful Page Ingestion} & 1,393 & 59.94\% & Valid HTML response, parsed text extracted ($\ge 50$ chars) \\
-\textbf{Empty Dynamic HTML Shells} & 606   & 26.08\% & Server returned HTTP 200/404 with 0-byte or empty DOM \\
-\textbf{Legacy Server Socket Timeouts} & 218 & 9.38\%  & Offline legacy subdomains (e.g. \texttt{old.iiitm.ac.in}) timed out \\
-\textbf{Binary \& Non-Text Assets}   & 107   & 4.60\%  & Filtered MIME types (unparsed image/zip/redirect endpoints) \\
+\textbf{Successful Page Ingestion} & 1,393 & 59.94\% & Valid HTML response, clean text extracted ($\ge 50$ characters). \\
+\addlinespace
+\textbf{Empty Dynamic HTML Shells} & 606 & 26.08\% & Client-side JavaScript DOM rendering returning HTTP 200/404 with empty root containers (\texttt{<div id="root"></div>}) or 0 text bytes prior to hydration. \\
+\addlinespace
+\textbf{Legacy Host Socket Timeouts} & 218 & 9.38\% & TCP network connection dropouts on decommissioned legacy campus subdomains (e.g., \texttt{old.iiitm.ac.in}). \\
+\addlinespace
+\textbf{Binary / Non-Text Endpoints} & 107 & 4.60\% & Non-textual binary payloads (embedded attachments, images, direct download links) bypassed by parser. \\
 \midrule
-\textbf{Total Crawl Requests Cataloged} & \textbf{2,324} & \textbf{100.0\%} & Breadth-First Search (BFS) frontier queue \\
+\textbf{Total Crawl Requests} & \textbf{2,324} & \textbf{100.0\%} & Breadth-First Search (BFS) crawler frontier. \\
 \bottomrule
 \end{tabularx}
 \end{table}

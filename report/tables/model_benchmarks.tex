@@ -1,9 +1,10 @@
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \small
 \caption{Comprehensive Performance Benchmark of Machine Learning Classifiers on Sputnik Dataset}
 \label{tab:model_benchmarks}
-\begin{tabularx}{\textwidth}{lcccccc}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{lcccccc}
 \toprule
 \textbf{Model Architecture} & \textbf{Accuracy} & \textbf{F1-Macro} & \textbf{F1-Weighted} & \textbf{Precision} & \textbf{Recall} & \textbf{5-Fold CV} \\
 \midrule
@@ -18,5 +19,6 @@
 \textbf{Random Forest (100 Trees)}    & 89.89\%          & 0.6054          & 0.8763          & 0.8703 & 0.5168 & 90.87\% $\pm$ 0.015 \\
 \textbf{Decision Tree (Depth 10)}     & 89.33\%          & 0.6853          & 0.8892          & 0.7125 & 0.6803 & 86.24\% $\pm$ 0.025 \\
 \bottomrule
-\end{tabularx}
+\end{tabular}
+}
 \end{table}

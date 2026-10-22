@@ -1,20 +1,48 @@
-\chapter{Introduction \& Project Charter}
+\chapter{Introduction \& System Overview}
 
-\section{Institutional Context and Problem Formulation}
-Institutional knowledge within university campuses is fundamentally dispersed across heterogenous digital and physical channels. At the Atal Bihari Vajpayee Indian Institute of Information Technology and Management (ABV-IIITM), Gwalior, academic curricula, hostel guidelines, administrative circulars, financial fee structures, and event schedules are distributed across hundreds of static and dynamic web pages, PDF notifications, and bulletin boards. 
+\section{Campus Background \& Motivation}
+Atal Bihari Vajpayee Indian Institute of Information Technology and Management (ABV-IIITM) Gwalior is an institute of national importance established by the Ministry of Education, Government of India. The institute spans a 160-acre campus with residential hostels, academic lecture blocks, specialized research laboratories, computer centers, dining messes, and administrative complexes. 
 
-Students, newly admitted freshers, and visiting researchers frequently struggle with campus information asymmetry. Common queries regarding mess dining schedules, academic registration deadlines, prerequisite courses, and administrative clearances require searching through disconnected portals or relying on informal, potentially inaccurate peer advice. While general large language models (such as commercial chat interfaces) possess broad world knowledge, they exhibit severe hallucinations when prompted on campus-specific parameters, confidently inventing non-existent building coordinates, false fee deadlines, and incorrect hostel regulations.
+Campus information is naturally spread across diverse channels: website subpages, PDF notices, circulars, and departmental announcements. As a result, students, freshers, and visitors frequently struggle with basic campus inquiries, such as:
+\begin{itemize}
+    \item \textit{"What is the B.Tech Computer Science curriculum and examination schedule?"}
+    \item \textit{"Where is the boys hostel dining mess located and what are the dinner timings?"}
+    \item \textit{"What is the cutoff rank and seat matrix for JoSAA/CSAB admission?"}
+    \item \textit{"How do I reach the sports complex from the institute main gate?"}
+\end{itemize}
 
-\section{Research Objectives and Scope}
-This academic project, developed within the curriculum of \textbf{ES514: Machine Learning Techniques}, addresses this challenge through the design, implementation, and empirical evaluation of \textbf{Sputnik}---a grounded machine learning classification and knowledge retrieval pipeline. The primary research objectives are:
+Commercial web search engines and generic conversational models frequently hallucinate or confuse information across different engineering institutes, confidently generating non-existent hostel rules or outdated curriculum links. This academic project, developed as part of \textbf{ES514: Machine Learning Techniques}, addresses this challenge through \textbf{Sputnik}: a deterministic, statistical machine learning pipeline that classifies, clusters, navigates, and retrieves verified facts directly from official ABV-IIITM documentation.
+
+\section{An Intuitive Analogy: The University Reception Desk}
+To understand how Sputnik functions without getting lost in technical abstraction, consider an everyday real-world analogy:
+
+\begin{quote}
+\textit{Imagine stepping into the main lobby of ABV-IIITM Gwalior and meeting an experienced, well-organized campus receptionist. In front of the receptionist are five large, clearly labeled filing cabinets:}
 \begin{enumerate}
-    \item \textbf{Empirical Data Acquisition}: Construct a resilient web crawling pipeline capable of traversing the institutional website (\texttt{www.iiitm.ac.in}), cataloging link topology, downloading full-text HTML and PDF documents, and diagnosing network failure modes.
-    \item \textbf{Data Preprocessing \& Normalization}: Formulate algorithmic noise-reduction techniques to eliminate navigational menus, repeated footers, and institutional boilerplate, while executing hash-based deduplication to isolate substantive content.
-    \item \textbf{Vector Space Feature Engineering}: Design a high-dimensional feature representation combining continuous linguistic metrics, statistical text distributions, five-class domain term densities, and Term Frequency-Inverse Document Frequency (TF-IDF) $n$-grams.
-    \item \textbf{Unsupervised Geometric Clustering \& K-Map}: Perform $K$-Means clustering across hyperparameter ranges $K \in [2, 8]$, validate clustering compactness via Elbow and Silhouette metrics, and construct a two-dimensional \textbf{K-Map} via Principal Component Analysis (PCA) to expose the latent semantic manifold of the campus corpus.
-    \item \textbf{Comparative Supervised Benchmark}: Implement, optimize, and systematically compare ten supervised learning architectures under 5-Fold Stratified Cross-Validation: Multinomial Logistic Regression, Decision Trees, Random Forests, $K$-Nearest Neighbors, Support Vector Machines (Linear and RBF kernels), and Ensemble learners (Voting, Bagging, Gradient Boosting).
-    \item \textbf{Interactive Retrieval Integration}: Deploy the optimal classification models into an interactive campus dialog engine that executes real-time domain routing and TF-IDF cosine-similarity passage retrieval, grounding every response in verified institutional documentation.
+    \item \textbf{Cabinet 0 (Academics):} Course syllabus sheets, exam timetables, semester grading rules.
+    \item \textbf{Cabinet 1 (Admissions):} JEE Main cut-offs, GATE CCMT seat allocations, MBA entrance guidelines.
+    \item \textbf{Cabinet 2 (Administration):} Director and Registrar notices, official circulars, procurement tenders.
+    \item \textbf{Cabinet 3 (Campus Life):} Hostel rules, dining mess hours, sports facilities, cultural fests.
+    \item \textbf{Cabinet 4 (Research):} PhD thesis guidelines, funded research lab grants, patent publications.
+\end{enumerate}
+\textit{When a student walks up and asks: ``What time does the boys hostel mess serve breakfast and where is it located?'', the receptionist does not try to invent an answer from imagination. First, the receptionist quickly identifies the topic: ``Aha, this is about hostel life and dining!'' Next, the receptionist pulls drawer \#3 (Campus Life), pulls out the official institute rules document, highlights the exact paragraph, and hands it over with the verified website reference.}
+\end{quote}
+
+In Sputnik, our \textbf{Supervised Classifiers} (like Gradient Boosting, Logistic Regression, and Support Vector Machines) act as this receptionist, predicting which of the five domains the inquiry belongs to with over $91\%$ to $93\%$ accuracy. Then, our \textbf{Vector Space Retrieval Engine} acts as the filing cabinet search, returning the exact verified text excerpt from the university website.
+
+\section{Project Objectives}
+The core milestones of this project are:
+\begin{enumerate}
+    \item \textbf{Comprehensive Web Scraping \& Crawl Diagnosis:} Harvest real data from \texttt{iiitm.ac.in}, documenting why certain pages fail (dynamic client-side rendering and legacy timeouts).
+    \item \textbf{Text Preprocessing \& Deduplication:} Clean raw HTML boilerplate and deduplicate passages using content hashing.
+    \item \textbf{Multi-Dimensional Feature Engineering:} Extract surface linguistic metrics, domain keyword frequencies, and TF-IDF representations.
+    \item \textbf{Unsupervised Geometric Clustering \& 2D K-Map:} Partition documents into natural topical clusters using $K$-Means and visualize the cluster topology on a 2D PCA K-Map.
+    \item \textbf{Supervised Model Benchmarking:} Implement and compare ten machine learning models (Logistic Regression, Decision Trees, Random Forests, $K$-Nearest Neighbors, Linear and RBF SVMs, and Ensemble methods) with 5-fold cross-validation.
+    \item \textbf{White-Box Interpretability:} Render the fitted Decision Tree hierarchy to visualize splitting criteria and feature boundaries.
+    \item \textbf{Topological Campus Navigation:} Implement a campus graph with physical walking distances and Dijkstra's algorithm for shortest-path route planning.
+    \item \textbf{Campus Chatbot Application:} Assemble the query routing classifier, grounded retriever, and navigation engine into an interactive command-line interface.
 \end{enumerate}
 
-\section{Document Organization}
-The remainder of this monograph is structured as follows: Chapter 2 details the web scraping methodology and crawl failure analysis. Chapter 3 presents text cleaning and segmentation protocols. Chapter 4 delineates the feature engineering framework. Chapter 5 explores unsupervised clustering and PCA K-Map visualization. Chapter 6 formalizes the supervised classification algorithms. Chapter 7 analyzes experimental benchmarks, confusion matrices, and feature importances. Chapter 8 describes the campus chatbot architecture. Finally, Chapter 9 outlines technical limitations and concluding remarks.
+\section{Document Outline}
+The report is organized into the following chapters:
+Chapter 2 covers web scraping and empirical failure analysis. Chapter 3 explains preprocessing and deduplication. Chapter 4 describes mathematical feature extraction. Chapter 5 explores $K$-Means clustering and 2D PCA K-Map analysis. Chapter 6 details the supervised classification algorithms. Chapter 7 presents comparative benchmark tables, confusion matrices, and parameter sweeps. Chapter 8 presents the campus chatbot architecture. Chapter 9 presents topological campus navigation. Chapter 10 concludes the report. Finally, the Appendix provides complete Python source code listings.

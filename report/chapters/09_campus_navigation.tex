@@ -1,0 +1,59 @@
+\chapter{Topological Campus Navigation \& Pathfinding}
+
+\section{Problem Motivation \& Physical Graph Modeling}
+The ABV-IIITM Gwalior campus encompasses approximately 160 acres featuring sprawling arterial roads, dedicated pedestrian walkways, academic complexes, residential hostel clusters, and sports grounds. For incoming first-year students, invited symposium delegates, and visitors, finding the shortest walkable route between facilities (e.g., from the Main Gate to the Sports Complex or from Aravali Hostel to the Central Library) often leads to unnecessary detours.
+
+To address this, Sputnik integrates a deterministic, graph-theoretic campus navigation engine implemented in \texttt{src/sputnik/navigation/}. 
+
+\section{An Intuitive Analogy: The Campus Walking Guide}
+\begin{quote}
+\textit{Imagine having an interactive campus guide standing at every intersection with a pedometer. Instead of guessing which path looks shorter, the guide measures the exact distance in meters along every paved pathway. When you request a route, the guide instantly identifies the sequence of sidewalks that minimizes your total steps and calculates exactly how many minutes you will need to reach your destination.}
+\end{quote}
+
+\section{Mathematical Formulation: Weighted Campus Graph}
+The campus geography is modeled as an undirected weighted topological graph:
+\begin{equation}
+    G = (\mathcal{V}, \mathcal{E}, \mathcal{W})
+\end{equation}
+where:
+\begin{itemize}
+    \item $\mathcal{V} = \{v_1, v_2, \dots, v_{14}\}$ denotes the 14 primary institutional landmarks:
+    Institute Main Gate, Administrative Block, Academic Lecture Block, Central Library, Computer Center, Aravali Boys Hostel (BH-1), Nilgiri Boys Hostel (BH-2), Shivalik Boys Hostel (BH-3), Gangotri Girls Hostel (GH), Central Dining Mess, Campus Cafeteria, Health Center, Sports Complex, and the Management Development Programme (MDP) Center.
+    \item $\mathcal{E} \subset \mathcal{V} \times \mathcal{V}$ denotes the set of 20 walkable road and sidewalk segments connecting adjacent landmarks.
+    \item $\mathcal{W}: \mathcal{E} \to \mathbb{R}^+$ assigns an edge weight $w(u, v)$ equal to the measured walkway distance in meters.
+\end{itemize}
+
+\section{Dijkstra's Shortest Path Algorithm}
+To compute the optimal walking path between any origin landmark $s \in \mathcal{V}$ and destination $t \in \mathcal{V}$, we employ \textbf{Dijkstra's algorithm} using a min-priority queue:
+\begin{equation}
+    d(v) = \min_{u \in \text{Adj}(v)} \left( d(u) + w(u, v) \right)
+\end{equation}
+initialized with:
+\begin{equation}
+    d(s) = 0, \quad d(v) = \infty \quad \forall v \ne s
+\end{equation}
+
+Estimated walking duration $\hat{T}$ is calculated assuming an average adult pedestrian walking velocity:
+\begin{equation}
+    v_{\text{walk}} = 80.0 \text{ meters/minute} \quad (\approx 4.8 \text{ km/h})
+\end{equation}
+\begin{equation}
+    \hat{T} = \frac{d(t)}{v_{\text{walk}}} \quad \text{minutes}
+\end{equation}
+
+\section{Live Navigation Execution Example}
+The navigation router produces human-readable turn-by-turn walking directions:
+\begin{lstlisting}[language=bash]
+>>> from src.sputnik.navigation import CampusRouter
+>>> router = CampusRouter()
+>>> nav = router.find_shortest_path("main_gate", "sports_complex")
+[Origin]      Institute Main Entrance Gate
+[Destination] Sports Complex, Gymnasium & Athletic Grounds
+[Distance]    700 meters (Estimated Walking Time: ~8.8 mins)
+----------------------------------------------------------------------
+Turn-by-Turn Route Guidance:
+  1. Walk 180m from Institute Main Entrance Gate to Institute Health Care Center.
+  2. Walk 240m from Institute Health Care Center to Gangotri Girls Hostel (GH).
+  3. Walk 280m from Gangotri Girls Hostel (GH) to Sports Complex & Grounds.
+\end{lstlisting}
+This deterministic graph formulation guarantees mathematical optimality ($O(|E| + |V| \log |V|)$ complexity) with zero computational latency and zero navigational hallucinations.

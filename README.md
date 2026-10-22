@@ -11,7 +11,7 @@ Developed as a semester project for **ES514 Machine Learning Techniques**.
 - **Investigators:** Dharmendra Pradhan · Ajay Choudhary · Srinjan Sanyal
 - **Mentor:** Dr. Yashwant Singh Patel
 - **Institution:** ABV-IIITM Gwalior | ES514 Machine Learning Techniques
-- **Academic Monograph:** Compiled 28-page LaTeX technical report available at [`report/report.pdf`](report/report.pdf)
+- **Academic Monograph:** Compiled 34-page LaTeX technical report with official ABV-IIITM emblem available at [`report/report.pdf`](report/report.pdf)
 
 ---
 
@@ -136,11 +136,12 @@ sputnik/
 ├── notebooks/
 │   └── sputnik_machine_learning_pipeline.ipynb # Pre-rendered, executed 24-cell pipeline
 ├── report/
-│   ├── main.tex                   # Master academic LaTeX monograph (28 pages)
-│   ├── report.pdf                 # Compiled high-resolution PDF monograph
-│   ├── frontmatter/               # Title page, abstract, table of contents
-│   ├── chapters/                  # 9 modular chapters (Intro, Crawling, Models, Results...)
-│   └── tables/                    # LaTeX benchmark & failure analysis tables
+│   ├── main.tex                   # Master academic LaTeX monograph (34 pages)
+│   ├── report.pdf                 # Compiled high-resolution PDF monograph (34 pages)
+│   ├── frontmatter/               # Title page with IIITM emblem, abstract, TOC
+│   ├── chapters/                  # 10 modular chapters (Intro, Crawling, Models, Navigation...)
+│   ├── appendices/                # Python code listings appendix
+│   └── tables/                    # Fixed-width LaTeX benchmark & failure analysis tables
 ├── results/
 │   ├── model_benchmark_comparison.csv # Comprehensive test and 5-fold CV metrics
 │   ├── decision_tree_visualization.png # Interpretable decision hierarchy tree
@@ -152,11 +153,13 @@ sputnik/
 │   └── confusion_matrices/        # Normalized confusion matrix heatmaps
 ├── src/sputnik/
 │   ├── chatbot/                   # Chatbot engine, query classifier, retriever, CLI
+│   ├── navigation/                # 160-acre campus graph & Dijkstra shortest path routing
+│   ├── rag/                       # Vector space document store & grounded answer pipeline
 │   ├── ml/                        # Supervised training & K-Means clustering scripts
 │   ├── preprocessing/             # HTML cleaner, deduplicator & feature extractor
 │   └── scraper/                   # Crawl orchestration scripts
 └── tests/
-    └── test_ml_pipeline.py        # 100% automated pytest suite
+    └── test_ml_pipeline.py        # 100% automated pytest suite (9 passed)
 ```
 
 ---

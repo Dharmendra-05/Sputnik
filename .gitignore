@@ -47,8 +47,12 @@ results/evaluation/
 *.log
 logs/
 
-# Scratch
+# Scratch & Reference PDFs
 tst/
+/Characterisation of Gamma ray spectroscopy.pdf
+/*.pdf
+!report/*.pdf
+
 
 # LaTeX build artifacts
 *.aux

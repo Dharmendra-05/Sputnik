@@ -1,0 +1,135 @@
+\chapter*{Appendix: Core Python Source Code Listings}
+\addcontentsline{toc}{chapter}{Appendix: Core Python Source Code Listings}
+
+This appendix provides key Python implementations developed for the Sputnik machine learning, retrieval, and navigation pipelines.
+
+\section*{A. Feature Engineering Pipeline}
+\begin{lstlisting}[language=Python, caption={Feature Extraction and Vector Construction (feature-extractor.py)}]
+import numpy as np
+import pandas as pd
+from sklearn.feature_extraction.text import TfidfVectorizer
+
+def compute_linguistic_metrics(text: str) -> dict[str, float]:
+    """Computes 8 structural and continuous surface text features."""
+    chars = len(text)
+    words = text.split()
+    w_count = max(len(words), 1)
+    
+    uppercase_count = sum(1 for c in text if c.isupper())
+    digit_count = sum(1 for c in text if c.isdigit())
+    unique_stems = len(set(w.lower() for w in words))
+    
+    return {
+        "char_count": float(chars),
+        "word_count": float(w_count),
+        "avg_word_length": chars / w_count,
+        "uppercase_ratio": uppercase_count / max(chars, 1),
+        "digit_density": digit_count / max(chars, 1),
+        "type_token_ratio": unique_stems / w_count,
+    }
+
+def compute_keyword_densities(text: str, domain_ontologies: dict) -> dict[str, float]:
+    """Computes domain keyword frequencies for the 5 campus classes."""
+    lowered = text.lower()
+    w_count = max(len(lowered.split()), 1)
+    densities = {}
+    for domain, keywords in domain_ontologies.items():
+        hits = sum(lowered.count(kw) for kw in keywords)
+        densities[f"kw_{domain}"] = (hits / w_count) * 100.0
+    return densities
+\end{lstlisting}
+
+\section*{B. Supervised Model Training and Evaluation}
+\begin{lstlisting}[language=Python, caption={Model Training and Cross-Validation (train-models.py)}]
+from sklearn.linear_model import LogisticRegression
+from sklearn.ensemble import GradientBoostingClassifier, RandomForestClassifier, VotingClassifier
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.svm import LinearSVC, SVC
+from sklearn.calibration import CalibratedClassifierCV
+from sklearn.model_selection import StratifiedKFold, cross_val_score
+from sklearn.metrics import accuracy_score, f1_score
+
+def train_campus_classifiers(X_train, y_train, X_test, y_test):
+    """Trains and benchmarks 10 supervised classification algorithms."""
+    models = {
+        "Gradient Boosting": GradientBoostingClassifier(n_estimators=80, max_depth=4),
+        "Soft Voting": VotingClassifier(
+            estimators=[('lr', LogisticRegression()), ('rf', RandomForestClassifier()), ('knn', KNeighborsClassifier(5))],
+            voting='soft'
+        ),
+        "Logistic Regression": LogisticRegression(max_iter=1000, C=1.0),
+        "KNN (K=5)": KNeighborsClassifier(n_neighbors=5, weights='distance'),
+        "Linear SVM": CalibratedClassifierCV(LinearSVC(C=1.0, max_iter=2000)),
+        "RBF SVM": SVC(kernel='rbf', C=2.0, probability=True),
+        "Random Forest": RandomForestClassifier(n_estimators=100, max_depth=14),
+    }
+    
+    cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+    benchmark_results = []
+    
+    for name, clf in models.items():
+        clf.fit(X_train, y_train)
+        preds = clf.predict(X_test)
+        acc = accuracy_score(y_test, preds)
+        f1 = f1_score(y_test, preds, average='macro')
+        cv_scores = cross_val_score(clf, X_train, y_train, cv=cv, scoring='accuracy')
+        benchmark_results.append({
+            "Model": name, "Accuracy": acc, "F1": f1, "CV_Mean": cv_scores.mean()
+        })
+    return pd.DataFrame(benchmark_results).sort_values("Accuracy", ascending=False)
+\end{lstlisting}
+
+\section*{C. Grounded Vector Space RAG Retriever}
+\begin{lstlisting}[language=Python, caption={Vector Space Cosine Grounding (retriever.py)}]
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
+
+class CampusRAGRetriever:
+    """Calculates TF-IDF cosine similarity against indexed campus documents."""
+    def __init__(self, documents: list[dict]):
+        self.documents = documents
+        self.vectorizer = TfidfVectorizer(ngram_range=(1, 2), max_features=5000)
+        self.matrix = self.vectorizer.fit_transform([d['clean_text'] for d in documents])
+
+    def retrieve(self, query: str, predicted_category: str, top_k: int = 3):
+        q_vec = self.vectorizer.transform([query])
+        similarities = cosine_similarity(q_vec, self.matrix)[0]
+        
+        # Apply domain congruence boost
+        for idx, doc in enumerate(self.documents):
+            if doc.get('category') == predicted_category:
+                similarities[idx] *= 1.25
+                
+        ranked_idx = np.argsort(similarities)[::-1][:top_k]
+        return [{
+            "text": self.documents[i]['clean_text'],
+            "score": float(similarities[i]),
+            "url": self.documents[i].get('url', 'https://www.iiitm.ac.in')
+        } for i in ranked_idx]
+\end{lstlisting}
+
+\section*{D. Campus Topological Dijkstra Router}
+\begin{lstlisting}[language=Python, caption={Dijkstra Shortest Path Navigation (router.py)}]
+import heapq
+
+def find_shortest_campus_path(graph: dict, origin: str, destination: str):
+    """Computes shortest walking distance and step-by-step guidance."""
+    distances = {node: float("inf") for node in graph}
+    distances[origin] = 0.0
+    pq = [(0.0, origin, [origin])]
+    
+    while pq:
+        curr_dist, curr_node, path = heapq.heappop(pq)
+        if curr_dist > distances[curr_node]:
+            continue
+        if curr_node == destination:
+            walking_minutes = round(curr_dist / 80.0, 1)  # 80 m/min speed
+            return {"distance": curr_dist, "time_mins": walking_minutes, "path": path}
+            
+        for neighbor, weight in graph[curr_node]:
+            dist = curr_dist + weight
+            if dist < distances[neighbor]:
+                distances[neighbor] = dist
+                heapq.heappush(pq, (dist, neighbor, path + [neighbor]))
+    return None
+\end{lstlisting}

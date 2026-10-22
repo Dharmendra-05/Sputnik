@@ -105,6 +105,24 @@ def test_chatbot_engine():
     assert response["confidence"] >= 0.0, "Confidence must be non-negative"
 
 
+def test_rag_pipeline():
+    from src.sputnik.rag import CampusRAGPipeline
+    rag = CampusRAGPipeline()
+    res = rag.answer_query("Where is the hostel mess?")
+    assert "answer" in res
+    assert "citations" in res
+    assert len(res["citations"]) > 0
+
+
+def test_campus_navigation_router():
+    from src.sputnik.navigation import CampusRouter
+    router = CampusRouter()
+    nav = router.find_shortest_path("main_gate", "sports_complex")
+    assert nav["distance_meters"] > 0
+    assert len(nav["path_nodes"]) >= 2
+    assert len(nav["instructions"]) >= 1
+
+
 def test_latex_report_pdf():
     pdf_path = Path("report/report.pdf")
     assert pdf_path.exists(), "Compiled LaTeX report PDF must exist at report/report.pdf"

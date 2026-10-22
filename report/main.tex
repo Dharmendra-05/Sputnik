@@ -10,6 +10,7 @@
 \usepackage{microtype}
 \usepackage{caption}
 \usepackage{float}
+\usepackage{parskip}
 \usepackage{hyperref}
 
 % Typography Polish
@@ -21,7 +22,7 @@
     linkcolor=black!85!blue,
     citecolor=black!75!blue,
     urlcolor=black!75!blue,
-    pdftitle={Sputnik: Statistical Machine Learning Pipeline & Knowledge Retrieval System for Campus Domain Intelligence},
+    pdftitle={Sputnik: Campus Domain Intelligence & Knowledge Retrieval System},
     pdfauthor={Dharmendra Pradhan, Ajay Choudhary, Srinjan Sanyal},
     pdfsubject={ES514 Machine Learning Techniques Semester Project Report},
     pdfkeywords={Machine Learning, K-Means, K-Map, PCA, Random Forest, KNN, Logistic Regression, SVM, Ensemble, Information Retrieval}
@@ -36,7 +37,7 @@
 \lstdefinestyle{mystyle}{
     backgroundcolor=\color{backcolour},
     commentstyle=\color{codegreen},
-    keywordstyle=\color{magenta},
+    keywordstyle=\color{blue}\bfseries,
     numberstyle=\tiny\color{codegray},
     stringstyle=\color{codepurple},
     basicstyle=\ttfamily\footnotesize,
@@ -49,7 +50,9 @@
     showspaces=false,
     showstringspaces=false,
     showtabs=false,
-    tabsize=2
+    tabsize=2,
+    frame=single,
+    rulecolor=\color{gray!30}
 }
 \lstset{style=mystyle}
 
@@ -57,13 +60,21 @@
 
 % Frontmatter
 \input{frontmatter/titlepage.tex}
+
+\pagenumbering{roman}
+\setcounter{page}{2}
 \input{frontmatter/abstract.tex}
 
+\clearpage
 \tableofcontents
+\clearpage
 \listoffigures
+\clearpage
 \listoftables
 
 \clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
 
 % Core Chapters
 \input{chapters/01_introduction.tex}
@@ -74,6 +85,12 @@
 \input{chapters/06_supervised_classification.tex}
 \input{chapters/07_experimental_results.tex}
 \input{chapters/08_chatbot_architecture.tex}
+\input{chapters/09_campus_navigation.tex}
 \input{chapters/09_limitations_conclusion.tex}
+
+% Appendices
+\clearpage
+\appendix
+\input{appendices/code_listings.tex}
 
 \end{document}

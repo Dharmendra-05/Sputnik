@@ -100,6 +100,8 @@ from sklearn.metrics import (
 # Supervised Classifiers & Ensembles
 from sklearn.linear_model import LogisticRegression
 from sklearn.tree import DecisionTreeClassifier, plot_tree
+from sklearn.svm import LinearSVC, SVC
+from sklearn.calibration import CalibratedClassifierCV
 from sklearn.ensemble import (
     RandomForestClassifier, VotingClassifier, BaggingClassifier, GradientBoostingClassifier
 )
@@ -342,11 +344,15 @@ We now train and compare multiple supervised learning algorithms covering linear
    - **Gradient Boosting Classifier**: Sequential boosting minimizing multi-class cross-entropy loss via gradient descent.
 """))
 
-    cells.append(nbf.v4.new_code_cell("""# Define Base and Ensemble Models
+    cells.append(nbf.v4.new_code_cell("""# Define Base, SVM, and Ensemble Models
 lr = LogisticRegression(max_iter=1000, solver='lbfgs', C=1.0, random_state=42)
 dt = DecisionTreeClassifier(criterion='gini', max_depth=10, min_samples_split=4, random_state=42)
 rf = RandomForestClassifier(n_estimators=100, max_depth=14, min_samples_split=3, random_state=42, n_jobs=-1)
 knn = KNeighborsClassifier(n_neighbors=5, weights='distance', metric='euclidean')
+
+# Support Vector Machines (Linear & RBF with probability calibration)
+svm_lin = CalibratedClassifierCV(LinearSVC(C=1.0, random_state=42, max_iter=2000))
+svm_rbf = SVC(kernel='rbf', C=2.0, gamma='scale', probability=True, random_state=42)
 
 voting_soft = VotingClassifier(estimators=[('lr', lr), ('rf', rf), ('knn', knn)], voting='soft')
 voting_hard = VotingClassifier(estimators=[('lr', lr), ('rf', rf), ('knn', knn)], voting='hard')
@@ -358,6 +364,8 @@ model_dict = {
     "Decision Tree": (dt, X_train, X_test),
     "Random Forest": (rf, X_train, X_test),
     "K-Nearest Neighbors (KNN)": (knn, X_train_scaled, X_test_scaled),
+    "Support Vector Machine (Linear SVM)": (svm_lin, X_train_scaled, X_test_scaled),
+    "Support Vector Machine (RBF SVM)": (svm_rbf, X_train_scaled, X_test_scaled),
     "Ensemble (Voting Soft)": (voting_soft, X_train_scaled, X_test_scaled),
     "Ensemble (Voting Hard)": (voting_hard, X_train_scaled, X_test_scaled),
     "Ensemble (Bagging)": (bagging, X_train, X_test),
@@ -400,6 +408,29 @@ try:
     display(styled)
 except Exception:
     display(comparison_df)
+"""))
+
+    # Decision Tree White-Box Architecture Plot
+    cells.append(nbf.v4.new_markdown_cell("""### 🌳 Decision Tree White-Box Architecture
+Decision trees offer complete white-box transparency. Below, we visualize the top 3 levels of the fitted decision tree, showing feature thresholds, Gini impurity values, and sample proportions per campus class:
+"""))
+
+    cells.append(nbf.v4.new_code_cell("""# Visualize Decision Tree Hierarchy (Top 3 Levels)
+fig, ax = plt.subplots(figsize=(24, 11), dpi=200)
+plot_tree(
+    dt,
+    max_depth=3,
+    feature_names=feature_cols,
+    class_names=category_names,
+    filled=True,
+    rounded=True,
+    fontsize=8,
+    ax=ax,
+    precision=2
+)
+plt.title("Sputnik Decision Tree Architecture (Top 3 Decision Hierarchy Levels)", fontsize=16, pad=15)
+plt.tight_layout()
+plt.show()
 """))
 
     # Section 6: Confusion Matrix
@@ -540,6 +571,50 @@ test_queries = [
 demo_results = [predict_campus_query(q) for q in test_queries]
 demo_df = pd.DataFrame(demo_results)[['Query', 'Predicted Category', 'Confidence Score']]
 demo_df
+"""))
+
+    # Section 8.2: Grounded RAG & Navigation Systems
+    cells.append(nbf.v4.new_markdown_cell("""### 8.2 Grounded Vector Space Knowledge Retrieval (RAG) & Campus Navigation
+
+To prevent hallucination, Sputnik pairs the statistical classifier with:
+1. **Classical TF-IDF Vector Space Retriever**: Queries are matched against verified `iiitm.ac.in` documents with direct URL citations.
+2. **Topological Campus Navigation**: Uses Dijkstra's algorithm over the physical IIITM campus graph to calculate walking distances and turn-by-turn guidance.
+"""))
+
+    cells.append(nbf.v4.new_code_cell("""# 1. Classical Grounded RAG Knowledge Retrieval Demo
+from src.sputnik.rag import CampusRAGPipeline
+
+rag_engine = CampusRAGPipeline()
+rag_engine.initialize()
+
+test_query = "What are the hostel dining mess facilities and timings?"
+rag_res = rag_engine.answer_query(test_query)
+
+print("=" * 70)
+print(f"QUERY: {rag_res['query']}")
+print(f"IDENTIFIED DOMAIN: {rag_res['top_category']} (Score: {rag_res['confidence']:.4f})")
+print("=" * 70)
+print(rag_res['answer'])
+print("-" * 70)
+print("VERIFIED CITATIONS:")
+for cite in rag_res['citations']:
+    print(f"- {cite}")
+print("=" * 70)
+"""))
+
+    cells.append(nbf.v4.new_code_cell("""# 2. Campus Topological Navigation Graph & Dijkstra Pathfinding
+from src.sputnik.navigation import CampusRouter
+
+router = CampusRouter()
+nav = router.find_shortest_path("main_gate", "sports_complex")
+
+print(f"📍 Route from: {nav['origin_name']}")
+print(f"🏁 Route to:   {nav['destination_name']}")
+print(f"🚶 Total Distance: {nav['distance_meters']} meters (Estimated Walking Time: ~{nav['estimated_minutes']} mins)")
+print("-" * 70)
+print("Turn-by-Turn Route Guidance:")
+for idx, instruction in enumerate(nav['instructions'], 1):
+    print(f"  {idx}. {instruction}")
 """))
 
     # Section 9: Academic Summary
