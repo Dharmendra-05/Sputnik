@@ -1,6 +1,6 @@
 """
 Sputnik Data Cleaning & Deduplication Engine
-Phase 1 - Data Preprocessing & Noise Reduction for IIITM Campus Knowledge
+Phase 1 - Data Preprocessing, Text Sanitization & Noise Reduction
 
 Reads raw scraped web pages, strips navigation headers, footers, and redundant
 boilerplate, deduplicates text chunks, assigns domain categories, and writes

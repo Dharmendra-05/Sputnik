@@ -1,6 +1,6 @@
 """
 Sputnik Feature Extraction & Transformation Pipeline
-Phase 1 - Structured ML Feature Matrix Builder
+Phase 2 - 76-Dimensional Structured ML Feature Matrix Builder
 
 Transforms cleaned campus text into a tabular dataset combining:
 1. Statistical & linguistic features (word counts, punctuation, uppercase ratio, lexical diversity)
