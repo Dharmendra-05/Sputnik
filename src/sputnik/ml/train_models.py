@@ -59,7 +59,7 @@ from sklearn.metrics import (
 from sklearn.model_selection import StratifiedKFold, cross_val_score, train_test_split
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.preprocessing import StandardScaler
-from sklearn.tree import DecisionTreeClassifier
+from sklearn.tree import DecisionTreeClassifier, plot_tree
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger("sputnik.ml")
@@ -374,6 +374,35 @@ def train_and_evaluate_all_models(
     knn_sweep_path = results_dir / "knn_k_sweep.png"
     plt.savefig(knn_sweep_path, dpi=250)
     plt.close()
+
+    # Plot 6: Decision Tree Visualization
+    logger.info("Generating interpretable Decision Tree visualization...")
+    dt_fitted = models["Decision Tree"][0]
+    fig, ax = plt.subplots(figsize=(24, 11), dpi=300)
+    class_labels = [str(c) for c in categories]
+    plot_tree(
+        dt_fitted,
+        max_depth=3,
+        feature_names=feature_cols,
+        class_names=class_labels,
+        filled=True,
+        rounded=True,
+        fontsize=8,
+        ax=ax,
+        precision=2,
+    )
+    plt.title("Sputnik Decision Tree Architecture (Top 3 Decision Hierarchy Levels)", fontsize=16, pad=15)
+    plt.tight_layout()
+    dt_viz_path = results_dir / "decision_tree_visualization.png"
+    plt.savefig(dt_viz_path, dpi=300, bbox_inches="tight")
+    plt.close()
+
+    # Copy to report assets if available
+    report_assets = Path("report/assets")
+    if report_assets.exists():
+        import shutil
+        shutil.copy(dt_viz_path, report_assets / "decision_tree_visualization.png")
+
 
     # Summary payload
     summary_output = {

@@ -74,6 +74,7 @@ All models were evaluated on a stratified 80/20 train/test split with 5-fold cro
 | **Decision Tree (CART, Gini)** | **89.33%** | 86.24% | 0.893 | 6 ms |
 
 ### Visual Diagnostic Artifacts
+- **Decision Tree Architecture Visualization:** [`results/decision_tree_visualization.png`](results/decision_tree_visualization.png)
 - **2D PCA K-Map:** [`results/kmap_pca_clusters.png`](results/kmap_pca_clusters.png)
 - **Elbow & Silhouette Analysis:** [`results/kmeans_elbow_silhouette.png`](results/kmeans_elbow_silhouette.png)
 - **Model Comparison Bar Chart:** [`results/model_comparison_barchart.png`](results/model_comparison_barchart.png)
@@ -142,6 +143,7 @@ sputnik/
 │   └── tables/                    # LaTeX benchmark & failure analysis tables
 ├── results/
 │   ├── model_benchmark_comparison.csv # Comprehensive test and 5-fold CV metrics
+│   ├── decision_tree_visualization.png # Interpretable decision hierarchy tree
 │   ├── kmap_pca_clusters.png      # 2D PCA K-Map visualization
 │   ├── kmeans_elbow_silhouette.png # Cluster validation metrics
 │   ├── model_comparison_barchart.png

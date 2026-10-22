@@ -75,6 +75,10 @@ def test_visual_artifacts_and_kmap():
     cm_files = list(cm_dir.glob("*.png"))
     assert len(cm_files) >= 5, f"Expected >= 5 confusion matrix plots, found {len(cm_files)}"
 
+    dt_fig = Path("results/decision_tree_visualization.png")
+    assert dt_fig.exists() and dt_fig.stat().st_size > 10000, "Decision Tree visualization plot missing or empty"
+
+
 
 def test_jupyter_notebook_completeness():
     nb_path = Path("notebooks/sputnik_machine_learning_pipeline.ipynb")

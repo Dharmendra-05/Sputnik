@@ -24,6 +24,16 @@ Decision trees construct a hierarchical partition of the feature space through r
 \end{equation}
 To prevent catastrophic overfitting on small text fragments, tree growth was regularized by constraining maximum tree depth ($\text{max\_depth} = 10$) and minimum sample split thresholds ($\text{min\_samples\_split} = 4$).
 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{assets/decision_tree_visualization.png}
+    \caption{Interpretable Decision Tree Hierarchy (Top 3 Levels) for Campus Query Classification. Each node displays the chosen feature split condition, Gini impurity, sample count, class distribution, and dominant predicted campus domain.}
+    \label{fig:decision_tree_viz}
+\end{figure}
+
+Figure~\ref{fig:decision_tree_viz} illustrates the trained decision hierarchy across the top three levels. The root split leverages high-signal campus life keyword density ($\text{kw\_campus\_life} \le \theta$), cleanly isolating residential, hostel, and sports inquiries from academic and administrative domains. Subsequent branch levels evaluate admission terminology density ($\text{kw\_admissions}$) and key TF-IDF unigram frequencies, demonstrating how the recursive tree structure achieves $89.33\%$ test accuracy while providing direct white-box interpretability for each classification path.
+
+
 \section{Random Forest Classifier}
 Random Forests mitigate the high variance of individual decision trees by constructing an ensemble of $B=100$ de-correlated trees $\{\mathcal{T}_b\}_{b=1}^B$. Each tree is trained on an independent bootstrap sample $\mathcal{D}_b$ drawn with replacement from the training set. At each split, a random subset of features $m = \sqrt{D} \approx 8$ is evaluated. Final class predictions are aggregated via majority voting:
 \begin{equation}
