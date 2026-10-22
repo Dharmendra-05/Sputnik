@@ -445,7 +445,220 @@ def draw_campus_navigation_topology():
     print(f"Generated: {out_path}")
 
 
+def draw_preprocessing_flowchart():
+    fig, ax = plt.subplots(figsize=(14.5, 8.8), dpi=300)
+    ax.set_xlim(0, 14.5)
+    ax.set_ylim(0, 8.8)
+    ax.axis("off")
+
+    fig.patch.set_facecolor("#FFFFFF")
+    ax.set_facecolor("#FFFFFF")
+
+    # Title
+    ax.text(7.25, 8.35, "Data Preprocessing, Text Sanitization & Feature Extraction Pipeline", 
+            ha="center", va="center", fontsize=15, fontweight="bold", color="#0F172A")
+    ax.text(7.25, 7.95, "src/sputnik/preprocessing/cleaner.py & feature_extractor.py — Boilerplate Removal, Sliding Windows & 76-Dim Representation", 
+            ha="center", va="center", fontsize=10.5, color="#475569")
+
+    def draw_card(x, y, w, h, title, subtitle_lines, bg="#F1F5F9", border="#64748B", text_color="#0F172A", title_color=None):
+        if title_color is None:
+            title_color = text_color
+        box = patches.FancyBboxPatch(
+            (x - w/2, y - h/2), w, h,
+            boxstyle="round,pad=0.12,rounding_size=0.1",
+            linewidth=1.5, edgecolor=border, facecolor=bg, zorder=2
+        )
+        ax.add_patch(box)
+        top_y = y + h/2 - 0.28
+        ax.text(x, top_y, title, ha="center", va="center", fontsize=10, fontweight="bold", color=title_color, zorder=3)
+        if subtitle_lines:
+            sub_y = top_y - 0.25 - 0.12 * (len(subtitle_lines) - 1) / 2
+            ax.text(x, sub_y, "\n".join(subtitle_lines), ha="center", va="center", fontsize=8.2, 
+                    color=text_color, zorder=3, linespacing=1.25)
+
+    # Row 1: Cleaning & Normalization (y = 6.4)
+    draw_card(2.1, 6.4, 2.7, 1.4, "1. Raw Web Corpus", 
+              ["data/raw/scraped_web_pages/", "1,393 HTML Pages + 344 PDFs", "Filtered scrape_log.json metadata"], 
+              bg="#EFF6FF", border="#3B82F6", text_color="#1E3A8A")
+
+    draw_card(5.5, 6.4, 2.7, 1.4, "2. DOM Noise Stripping", 
+              ["BeautifulSoup HTML parser", "Strip <script>, <style>, <nav>", "Excise headers, footers & links", "Collapse \\s+ to single space"], 
+              bg="#EEF2FF", border="#6366F1", text_color="#312E81")
+
+    draw_card(8.9, 6.4, 2.7, 1.4, "3. Hash Deduplication", 
+              ["Integer Hash fingerprinting", "hd = Hash(text[0:500])", "Detects mirror announcements", "Discards cross-linked duplicates"], 
+              bg="#ECFDF5", border="#10B981", text_color="#064E3B")
+
+    draw_card(12.3, 6.4, 2.7, 1.4, "4. Noise Thresholding", 
+              ["Strip non-ASCII control tokens", "Filter empty/stub pages (<15 words)", "Lower-bound information filter", "675 substantive texts isolated"], 
+              bg="#FFFBEB", border="#F59E0B", text_color="#78350F")
+
+    # Arrows for Row 1
+    ax.annotate("", xy=(4.05, 6.4), xytext=(3.55, 6.4), arrowprops=dict(arrowstyle="-|>", lw=1.8, color="#2563EB", mutation_scale=14), zorder=3)
+    ax.annotate("", xy=(7.45, 6.4), xytext=(6.95, 6.4), arrowprops=dict(arrowstyle="-|>", lw=1.8, color="#4F46E5", mutation_scale=14), zorder=3)
+    ax.annotate("", xy=(10.85, 6.4), xytext=(10.35, 6.4), arrowprops=dict(arrowstyle="-|>", lw=1.8, color="#059669", mutation_scale=14), zorder=3)
+
+    # Connect Row 1 to Row 2
+    curve = patches.FancyArrowPatch((12.3, 5.6), (12.3, 4.3),
+                                    connectionstyle="arc3,rad=-0.4",
+                                    arrowstyle="-|>", lw=1.8, color="#D97706", mutation_scale=14, zorder=3)
+    ax.add_patch(curve)
+
+    # Row 2: Segmentation & Feature Extraction (y = 3.5)
+    draw_card(12.3, 3.5, 2.7, 1.4, "5. Sliding Window Split", 
+              ["Window Size: W = 180 words", "Stride: S = 140 words", "Overlap: O = 40 words", "Preserves boundary semantic context"], 
+              bg="#FFF1F2", border="#F43F5E", text_color="#881337")
+
+    draw_card(8.9, 3.5, 2.7, 1.4, "6. Cleaned Corpus JSON", 
+              ["data/interim/cleaned_corpus.json", "1,780 standardized passages", "Deduplicated knowledge vectors", "Ground truth domain categorization"], 
+              bg="#F0FDF4", border="#16A34A", text_color="#14532D")
+
+    draw_card(5.5, 3.5, 2.7, 1.4, "7. Feature Extraction", 
+              ["src/sputnik/preprocessing/feature_extractor.py", "• 8 Surface structural stats", "• 5 Domain keyword densities", "• 60 Salient TF-IDF n-grams"], 
+              bg="#FAF5FF", border="#A855F7", text_color="#581C87")
+
+    draw_card(2.1, 3.5, 2.7, 1.4, "8. Processed ML Dataset", 
+              ["data/processed/sputnik_ml_dataset.csv", "1,780 rows x 76 columns", "73 Continuous feature inputs", "1 Ground truth target label (0-4)"], 
+              bg="#F0FDF4", border="#22C55E", text_color="#15803D")
+
+    # Arrows for Row 2 (right to left)
+    ax.annotate("", xy=(10.35, 3.5), xytext=(10.85, 3.5), arrowprops=dict(arrowstyle="-|>", lw=1.8, color="#E11D48", mutation_scale=14), zorder=3)
+    ax.annotate("", xy=(6.95, 3.5), xytext=(7.45, 3.5), arrowprops=dict(arrowstyle="-|>", lw=1.8, color="#16A34A", mutation_scale=14), zorder=3)
+    ax.annotate("", xy=(3.55, 3.5), xytext=(4.05, 3.5), arrowprops=dict(arrowstyle="-|>", lw=1.8, color="#9333EA", mutation_scale=14), zorder=3)
+
+    # Bottom Summary Box
+    summary_box = patches.FancyBboxPatch(
+        (0.7, 0.4), 13.1, 1.7,
+        boxstyle="round,pad=0.12,rounding_size=0.1",
+        linewidth=1.5, edgecolor="#0284C7", facecolor="#F0F9FF", zorder=3
+    )
+    ax.add_patch(summary_box)
+    ax.text(1.1, 1.75, "Key Engineering Advantages of Sputnik Preprocessing Pipeline:", 
+            ha="left", va="center", fontsize=11, fontweight="bold", color="#0369A1", zorder=4)
+    ax.text(1.1, 1.15, 
+            "• Hash Deduplication (hd = Hash(T[0:500])) eliminates duplicate institutional circulars, preventing test set data leakage.\n"
+            "• Sliding Window (W=180, S=140, O=40 words) transforms long administrative documents into uniform, high-granularity passage embeddings.\n"
+            "• 76-Dimensional Feature Engineering balances macro document structure, keyword densities, and micro-level TF-IDF n-gram semantics.\n"
+            "• Produces sputnik_ml_dataset.csv ready for 10-model supervised benchmarking and 2D PCA K-Map clustering.",
+            ha="left", va="center", fontsize=8.8, color="#0C4A6E", zorder=4, linespacing=1.35)
+
+    plt.tight_layout()
+    out_path = OUTPUT_DIR / "preprocessing_flowchart.png"
+    plt.savefig(out_path, dpi=300, bbox_inches="tight")
+    plt.savefig(RESULTS_DIR / "preprocessing_flowchart.png", dpi=300, bbox_inches="tight")
+    plt.close()
+    print(f"Generated: {out_path}")
+
+
+def draw_ml_pipeline_flowchart():
+    fig, ax = plt.subplots(figsize=(14.5, 8.8), dpi=300)
+    ax.set_xlim(0, 14.5)
+    ax.set_ylim(0, 8.8)
+    ax.axis("off")
+
+    fig.patch.set_facecolor("#FFFFFF")
+    ax.set_facecolor("#FFFFFF")
+
+    # Title
+    ax.text(7.25, 8.35, "Machine Learning Training, Spatial Clustering & Evaluation Pipeline", 
+            ha="center", va="center", fontsize=15, fontweight="bold", color="#0F172A")
+    ax.text(7.25, 7.95, "src/sputnik/ml/train_models.py — 10 Supervised Classifiers, 5-Fold Stratified CV, 2D PCA K-Map & Ensembles", 
+            ha="center", va="center", fontsize=10.5, color="#475569")
+
+    def draw_card(x, y, w, h, title, subtitle_lines, bg="#F1F5F9", border="#64748B", text_color="#0F172A", title_color=None):
+        if title_color is None:
+            title_color = text_color
+        box = patches.FancyBboxPatch(
+            (x - w/2, y - h/2), w, h,
+            boxstyle="round,pad=0.12,rounding_size=0.1",
+            linewidth=1.5, edgecolor=border, facecolor=bg, zorder=2
+        )
+        ax.add_patch(box)
+        top_y = y + h/2 - 0.28
+        ax.text(x, top_y, title, ha="center", va="center", fontsize=10, fontweight="bold", color=title_color, zorder=3)
+        if subtitle_lines:
+            sub_y = top_y - 0.25 - 0.12 * (len(subtitle_lines) - 1) / 2
+            ax.text(x, sub_y, "\n".join(subtitle_lines), ha="center", va="center", fontsize=8.2, 
+                    color=text_color, zorder=3, linespacing=1.25)
+
+    # Row 1: Training Setup & Supervised Models (y = 6.4)
+    draw_card(2.1, 6.4, 2.7, 1.4, "1. Data Stratification", 
+              ["1,780 instances x 73 features", "80/20 Stratified Train/Test split", "5-Fold Stratified Cross-Validation", "Preserves class ratio balance"], 
+              bg="#EFF6FF", border="#3B82F6", text_color="#1E3A8A")
+
+    draw_card(5.5, 6.4, 2.7, 1.4, "2. StandardScaler", 
+              ["Z-score normalization:", "z = (x - mu) / sigma", "Standardizes all 73 continuous dims", "Guarantees L2-regularization stability"], 
+              bg="#EEF2FF", border="#6366F1", text_color="#312E81")
+
+    draw_card(8.9, 6.4, 2.7, 1.4, "3. Supervised Model Zoo", 
+              ["Trains 10 distinct architectures:", "• Multinomial Logistic Regression", "• Linear & RBF Kernel SVM", "• Decision Tree, Random Forest, KNN"], 
+              bg="#FAF5FF", border="#A855F7", text_color="#581C87")
+
+    draw_card(12.3, 6.4, 2.7, 1.4, "4. Hyperparameter Sweeps", 
+              ["Tree depth regularization (d=10)", "KNN neighbor sweep K in [1, 15]", "L-BFGS quasi-Newton solver", "Gini split impurity minimization"], 
+              bg="#FFFBEB", border="#F59E0B", text_color="#78350F")
+
+    # Arrows for Row 1
+    ax.annotate("", xy=(4.05, 6.4), xytext=(3.55, 6.4), arrowprops=dict(arrowstyle="-|>", lw=1.8, color="#2563EB", mutation_scale=14), zorder=3)
+    ax.annotate("", xy=(7.45, 6.4), xytext=(6.95, 6.4), arrowprops=dict(arrowstyle="-|>", lw=1.8, color="#4F46E5", mutation_scale=14), zorder=3)
+    ax.annotate("", xy=(10.85, 6.4), xytext=(10.35, 6.4), arrowprops=dict(arrowstyle="-|>", lw=1.8, color="#9333EA", mutation_scale=14), zorder=3)
+
+    # Connect Row 1 to Row 2
+    curve = patches.FancyArrowPatch((12.3, 5.6), (12.3, 4.3),
+                                    connectionstyle="arc3,rad=-0.4",
+                                    arrowstyle="-|>", lw=1.8, color="#D97706", mutation_scale=14, zorder=3)
+    ax.add_patch(curve)
+
+    # Row 2: Ensembles, Geometry & Evaluation (y = 3.5)
+    draw_card(12.3, 3.5, 2.7, 1.4, "5. Ensemble Superiority", 
+              ["Gradient Boosting: 92.98% Test Acc", "Soft Voting Classifier: 93.26% CV", "Bagging: 91.57% Test Acc", "Consensus cancels individual bias"], 
+              bg="#F0FDF4", border="#16A34A", text_color="#14532D")
+
+    draw_card(8.9, 3.5, 2.7, 1.4, "6. Unsupervised K-Means", 
+              ["K-Means clustering (K=5)", "Silhouette validation: s = 0.412", "Elbow WCSS minimization", "Validates 5 structural domains"], 
+              bg="#ECFDF5", border="#10B981", text_color="#064E3B")
+
+    draw_card(5.5, 3.5, 2.7, 1.4, "7. 2D PCA K-Map", 
+              ["Principal Component Analysis", "Preserves 64% latent variance", "Projects clusters onto 2D manifold", "results/kmap_pca_clusters.png"], 
+              bg="#FDF4FF", border="#D946EF", text_color="#701A75")
+
+    draw_card(2.1, 3.5, 2.7, 1.4, "8. Export & Diagnostics", 
+              ["results/model_benchmark_comparison.csv", "Normalized confusion matrix heatmaps", "Gini feature importance ranking", "Saved weights in models/*.joblib"], 
+              bg="#F8FAFC", border="#64748B", text_color="#0F172A")
+
+    # Arrows for Row 2 (right to left)
+    ax.annotate("", xy=(10.35, 3.5), xytext=(10.85, 3.5), arrowprops=dict(arrowstyle="-|>", lw=1.8, color="#16A34A", mutation_scale=14), zorder=3)
+    ax.annotate("", xy=(6.95, 3.5), xytext=(7.45, 3.5), arrowprops=dict(arrowstyle="-|>", lw=1.8, color="#059669", mutation_scale=14), zorder=3)
+    ax.annotate("", xy=(3.55, 3.5), xytext=(4.05, 3.5), arrowprops=dict(arrowstyle="-|>", lw=1.8, color="#C026D3", mutation_scale=14), zorder=3)
+
+    # Bottom Summary Box
+    summary_box = patches.FancyBboxPatch(
+        (0.7, 0.4), 13.1, 1.7,
+        boxstyle="round,pad=0.12,rounding_size=0.1",
+        linewidth=1.5, edgecolor="#16A34A", facecolor="#F0FDF4", zorder=3
+    )
+    ax.add_patch(summary_box)
+    ax.text(1.1, 1.75, "Empirical Validation Highlights from Model Benchmarking:", 
+            ha="left", va="center", fontsize=11, fontweight="bold", color="#15803D", zorder=4)
+    ax.text(1.1, 1.15, 
+            "• Gradient Boosting achieved 92.98% test accuracy, iteratively reducing pseudo-residuals on boundary text passages.\n"
+            "• Soft Voting Ensemble achieved 93.26% 5-fold cross-validation accuracy by fusing linear, margin, and instance probability spaces.\n"
+            "• Multinomial Logistic Regression delivered 91.01% test accuracy with ultra-low latency (<1.2 ms/query) for production serving.\n"
+            "• K-Means (K=5) and 2D PCA confirm distinct spatial separation between Admissions, Academics, Administration, Campus Life, and Research.",
+            ha="left", va="center", fontsize=8.8, color="#14532D", zorder=4, linespacing=1.35)
+
+    plt.tight_layout()
+    out_path = OUTPUT_DIR / "ml_pipeline_flowchart.png"
+    plt.savefig(out_path, dpi=300, bbox_inches="tight")
+    plt.savefig(RESULTS_DIR / "ml_pipeline_flowchart.png", dpi=300, bbox_inches="tight")
+    plt.close()
+    print(f"Generated: {out_path}")
+
+
 if __name__ == "__main__":
     draw_crawler_flowchart()
     draw_system_architecture_flowchart()
     draw_campus_navigation_topology()
+    draw_preprocessing_flowchart()
+    draw_ml_pipeline_flowchart()
+

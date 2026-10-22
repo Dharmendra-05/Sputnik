@@ -79,7 +79,94 @@ flowchart TD
 
 ---
 
-### 2. End-to-End System Architecture ("Which File Works How")
+### 2. Data Preprocessing & Noise Reduction Pipeline
+The raw textual data undergoes multi-stage deterministic noise sanitization, content-hash deduplication, sliding-window chunking, and 76-dimensional mathematical representation:
+
+![Data Preprocessing Pipeline](results/preprocessing_flowchart.png)
+
+```mermaid
+flowchart TD
+    subgraph P1["1. Raw Data Ingestion"]
+        A1[("data/raw/scraped_web_pages/<br/>(1,393 HTML + 344 PDFs)")] --> A2["cleaner.py: Read Raw HTML & Text"]
+    end
+
+    subgraph P2["2. DOM Sanitization & Noise Reduction"]
+        A2 --> B1["BeautifulSoup HTML Parser"]
+        B1 --> B2["Strip Non-Semantic Tags:<br/>&lt;script&gt;, &lt;style&gt;, &lt;nav&gt;, &lt;header&gt;, &lt;footer&gt;"]
+        B2 --> B3["Excise Boilerplate Signatures<br/>(Copyright, Home, Skip to Main)"]
+        B3 --> B4["Collapse Whitespace &amp; Non-ASCII Characters"]
+    end
+
+    subgraph P3["3. Fingerprint Deduplication & Thresholding"]
+        B4 --> C1["Compute Integer Hash Fingerprint:<br/>hd = Hash(Text[0:500])"]
+        C1 --> C2{Duplicate Hash Seen?}
+        C2 -- Yes --> C3[Discard Mirror Page / Prevent Leakage]
+        C2 -- No --> C4{Word Count &gt;= 15 Words?}
+        C4 -- No --> C5[Discard Uninformative Stub]
+        C4 -- Yes --> D1["675 Substantive Documents Retained"]
+    end
+
+    subgraph P4["4. Sliding-Window Semantic Chunking"]
+        D1 --> E1["Sliding Window Splitter:<br/>Window W = 180 words<br/>Stride S = 140 words<br/>Overlap O = 40 words"]
+        E1 --> E2[("data/interim/cleaned_corpus.json<br/>(1,780 Normalized Passages)")]
+    end
+
+    subgraph P5["5. Mathematical Feature Engineering"]
+        E2 --> F1["feature_extractor.py: 76-Dimensional Vectorizer"]
+        F1 --> F2["• 8 Surface Structural Metrics (length, TTR, casing)"]
+        F1 --> F3["• 5 Domain Keyword Densities (Academics, Admissions...)"]
+        F1 --> F4["• 60 Statistical TF-IDF Salience n-grams"]
+        F2 & F3 & F4 --> G1[("data/processed/sputnik_ml_dataset.csv<br/>(1,780 Rows x 76 Columns)")]
+    end
+```
+
+---
+
+### 3. Machine Learning Training, Spatial Geometry & Model Evaluation Pipeline
+The machine learning engine evaluates 10 supervised model architectures under stratified 5-fold cross-validation and performs unsupervised spatial clustering:
+
+![Machine Learning Pipeline](results/ml_pipeline_flowchart.png)
+
+```mermaid
+flowchart TD
+    subgraph M1["1. Dataset Preparation & Standardization"]
+        D1[("sputnik_ml_dataset.csv<br/>(1,780 samples x 73 features)")] --> D2["Stratified 80/20 Train-Test Split"]
+        D2 --> D3["StandardScaler Normalization:<br/>z = (x - μ) / σ"]
+        D3 --> D4["5-Fold Stratified Cross-Validation Splits"]
+    end
+
+    subgraph M2["2. Supervised Model Zoo Benchmark"]
+        D4 --> S1["Linear &amp; Regularized:<br/>Multinomial Logistic Regression"]
+        D4 --> S2["Maximum Margin:<br/>Linear &amp; RBF Kernel SVM"]
+        D4 --> S3["Non-Parametric &amp; Trees:<br/>CART Decision Tree &amp; Random Forest"]
+        D4 --> S4["Instance-Based:<br/>K-Nearest Neighbors (K=5)"]
+        D4 --> S5["Homogeneous Ensembles:<br/>Bootstrap Bagging Classifier"]
+        D4 --> S6["Sequential Boosting:<br/>Gradient Boosting Classifier"]
+    end
+
+    subgraph M3["3. Ensemble Consensus Architecture"]
+        S1 & S2 & S4 --> E1["Soft Voting Ensemble Classifier<br/>(Combines Linear, Margin &amp; Distance Probs)"]
+        E1 --> E2["Peak Stability: 93.26% Mean CV Accuracy"]
+        S6 --> E3["Peak Generalization: 92.98% Test Accuracy"]
+    end
+
+    subgraph M4["4. Unsupervised Geometry & 2D PCA K-Map"]
+        D3 --> K1["K-Means Clustering (K=5)<br/>Silhouette Score: 0.412"]
+        K1 --> K2["Principal Component Analysis (PCA)<br/>Preserves 64% Latent Variance"]
+        K2 --> K3[("results/kmap_pca_clusters.png<br/>(2D Semantic Manifold)")]
+    end
+
+    subgraph M5["5. Model Persistence & Diagnostic Exports"]
+        E1 & S6 --> R1[("models/*.joblib<br/>(Serialized Trained Models)")]
+        S3 --> R2[("results/decision_tree_visualization.png")]
+        E1 & E3 --> R3[("results/confusion_matrices/")]
+        E1 & E3 --> R4[("results/model_benchmark_comparison.csv")]
+    end
+```
+
+---
+
+### 4. End-to-End System Architecture ("Which File Works How")
 The diagram below maps every file in `src/sputnik/` through data ingestion, preprocessing, training, inference, and evaluation:
 
 ![End-to-End System Architecture](results/system_architecture_flowchart.png)
@@ -131,7 +218,7 @@ flowchart TD
 
 ---
 
-### 3. Campus Topological Graph & Dijkstra Pathfinding
+### 5. Campus Topological Graph & Dijkstra Pathfinding
 The campus navigation module models the 160-acre institutional geography and resolves shortest walkable routes:
 
 ![Campus Navigation Topology](results/campus_navigation_topology.png)

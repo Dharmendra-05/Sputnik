@@ -31,3 +31,12 @@ Lengthy institutional rulebooks and departmental descriptions often span multipl
     \text{Chunk Size} = 120 \text{ words}, \quad \text{Stride} = 95 \text{ words}, \quad \text{Overlap} = 25 \text{ words}
 \end{equation}
 This segmentation protocol ensures that semantic concepts spanning boundary breaks remain contiguous. The preprocessing phase transformed the 675 raw documents into a balanced, deduplicated corpus of \textbf{1,780 curated knowledge passages} persisted in \texttt{data/interim/cleaned\_corpus.json}.
+
+Figure~\ref{fig:preprocessing_flowchart} illustrates the entire sequence of preprocessing transformations, tracking raw HTML/PDF ingestion, boilerplate DOM stripping, hash deduplication, sliding-window chunking, and final 76-feature extraction.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{assets/preprocessing_flowchart.png}
+    \caption{Data Preprocessing, Text Sanitization, Content-Hash Deduplication, and Feature Extraction Pipeline.}
+    \label{fig:preprocessing_flowchart}
+\end{figure}

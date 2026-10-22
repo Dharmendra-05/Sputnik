@@ -3,6 +3,15 @@
 \section{Overview of Model Selection}
 To classify student and faculty queries into the five target campus domains, we evaluated ten distinct supervised learning algorithms spanning linear models, non-parametric tree ensembles, instance-based classifiers, margin-based separators, and multi-model consensus ensembles.
 
+Figure~\ref{fig:ml_pipeline_flowchart} illustrates the complete machine learning engineering pipeline, illustrating dataset stratification, feature normalization, multi-model benchmarking, ensemble aggregation, and unsupervised PCA K-Map clustering.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{assets/ml_pipeline_flowchart.png}
+    \caption{Supervised Model Benchmarking, Ensemble Aggregation, and 2D PCA K-Map Clustering Pipeline.}
+    \label{fig:ml_pipeline_flowchart}
+\end{figure}
+
 \section{Multinomial Logistic Regression}
 Multinomial Logistic Regression generalizes binary logistic regression to $K=5$ classes using the normalized exponential (softmax) link function:
 \begin{equation}
