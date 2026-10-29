@@ -65,3 +65,7 @@ tst/
 *.lof
 *.lot
 *.out
+
+# Agents and docs
+/docs
+/.agents
