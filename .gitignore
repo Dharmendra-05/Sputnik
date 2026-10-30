@@ -24,6 +24,10 @@ env/
 
 # Data
 data/raw/
+data/interim/
+data/processed/
+data/archive/
+data/models/
 # Models - these are too large for GitHub
 models/*.bin
 models/*.pt
