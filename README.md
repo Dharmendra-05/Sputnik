@@ -32,91 +32,99 @@ Developed as a semester project for **ES514 Machine Learning Techniques**.
 ## 🗺️ Architectural Flowcharts & Pipeline Schematics
 
 ### 1. Breadth-First Search (BFS) Web Crawler Lifecycle
-The data collection engine operates a queue-based traversal with polite rate limiting and automated error triage:
+The data collection engine operates an ethically bounded, resumable FIFO traversal with URL normalization, domain fencing, duplicate resolution, and automated failure taxonomy diagnostics:
 
 ![BFS Web Crawler Architecture](results/crawler_bfs_flowchart.png)
 
 ```mermaid
 flowchart TD
-    subgraph S1["1. Initialization & Scheduling"]
-        A[Seed URL: iiitm.ac.in] --> B[FIFO Crawl Frontier Queue]
+    subgraph S1["1. Initialization & Frontier Queue"]
+        A[Seed URL: https://www.iiitm.ac.in] --> B[FIFO Frontier Queue: collections.deque]
         B --> C{Frontier Empty?}
         C -- Yes --> END([Crawl Finished])
         C -- No --> D[Pop Next URL]
     end
 
-    subgraph S2["2. Ethics & Fetch Engine"]
-        D --> E{In Visited Set?}
+    subgraph S2["2. Ethics, Rate Limiting & Fetch"]
+        D --> E{Already Crawled or Queued?}
         E -- Yes --> B
-        E -- No --> F[Check robots.txt Compliance]
+        E -- No --> F[robots.txt Permission Check]
         F --> G["Polite Delay: U(1.0, 3.0)s"]
-        G --> H[HTTP GET with Exponential Backoff]
+        G --> H[requests.Session with Exponential Backoff]
     end
 
-    subgraph S3["3. Triage & Extraction"]
+    subgraph S3["3. Response Triage & Extraction"]
         H --> I{HTTP Status == 200?}
-        I -- No (4xx / 5xx / Timeout) --> FAIL[Log Socket / HTTP Failure]
-        I -- Yes --> J{Check Response Body}
-        J -- Empty DOM / JS Shell --> FAIL2[Log Empty DOM Failure]
-        J -- Binary (PDF / Media) --> PDF[Stream Scraped PDF to Disk]
-        J -- Substantive HTML --> K[BeautifulSoup DOM Cleaning]
+        I -- No (4xx / 5xx / Timeout) --> FAIL[Log HTTP / Socket Failure in scrape_log.json]
+        I -- Yes --> J{Inspect Content-Type & Payload}
+        J -- Empty DOM / Unhydrated JS Shell --> FAIL2[Log Empty DOM Failure]
+        J -- Non-HTML Binary (Images / Audio / Archives) --> DISCARD1[Filter Binary Asset]
+        J -- Application / PDF --> PDFCHECK{Duplicate Filename / Alias?}
+        PDFCHECK -- Yes --> SKIPPED[Skip Redundant Download]
+        PDFCHECK -- No --> PDF[Stream PDF to Disk: data/raw/scraped_pdfs/]
+        J -- Substantive HTML Web Page --> K[BeautifulSoup DOM Parser]
         K --> L[Strip Nav, Scripts, Styles & Footers]
-        L --> M[Save Raw HTML & Extracted Text]
+        L --> M[Save Raw HTML & Extracted Substantive Text]
     end
 
-    subgraph S4["4. Frontier Expansion"]
-        L --> N[Extract All Hyperlinks href]
-        N --> O[Normalize & Strip Query / #fragments]
-        O --> P{Domain Whitelist: *.iiitm.ac.in?}
-        P -- No --> DISCARD[Discard External URL]
-        P -- Yes --> B
+    subgraph S4["4. Normalization & Expansion"]
+        L --> N[Extract All &lt;a href=...&gt;]
+        N --> O["normalize_url: Strip /index.php, Collapse //, Strip Fragments"]
+        O --> P{Host Validation}
+        P -- Blocked Subdomain (old.iiitm.ac.in) --> DISCARD2[Discard Dead Subdomain]
+        P -- Relative Scopus / ORCID Token --> DISCARD3[Discard Non-Page Identifier]
+        P -- Domain Whitelist (*.iiitm.ac.in) --> B
     end
 
-    FAIL --> LOG[(scrape_log.json)]
+    FAIL --> LOG[(data/raw/scrape_log.json)]
     FAIL2 --> LOG
     M --> LOG
+    PDF --> LOG
+    SKIPPED --> LOG
 ```
 
 ---
 
-### 2. Data Preprocessing & Noise Reduction Pipeline
-The raw textual data undergoes multi-stage deterministic noise sanitization, content-hash deduplication, sliding-window chunking, and 76-dimensional mathematical representation:
+### 2. Data Preprocessing, PDF Renaming & Document Extraction Pipeline
+The data ingestion engine converts raw HTML and heterogeneous institutional PDF circulars into standardized, machine-readable datasets through semantic slug renaming, tabular extraction, sliding-window chunking, and 76-dimensional mathematical representation:
 
 ![Data Preprocessing Pipeline](results/preprocessing_flowchart.png)
 
 ```mermaid
 flowchart TD
-    subgraph P1["1. Raw Data Ingestion"]
-        A1[("data/raw/scraped_web_pages/<br/>(1,393 HTML + 344 PDFs)")] --> A2["cleaner.py: Read Raw HTML & Text"]
+    subgraph P1["1. Raw Document Acquisition"]
+        A1[("data/raw/scraped_web_pages/<br/>(1,393 HTML Pages)")]
+        A2[("data/raw/scraped_pdfs/<br/>(344 Administrative PDFs)")]
     end
 
-    subgraph P2["2. DOM Sanitization & Noise Reduction"]
-        A2 --> B1["BeautifulSoup HTML Parser"]
-        B1 --> B2["Strip Non-Semantic Tags:<br/>&lt;script&gt;, &lt;style&gt;, &lt;nav&gt;, &lt;header&gt;, &lt;footer&gt;"]
-        B2 --> B3["Excise Boilerplate Signatures<br/>(Copyright, Home, Skip to Main)"]
-        B3 --> B4["Collapse Whitespace &amp; Non-ASCII Characters"]
+    subgraph P2["2. PDF Slug Normalization & Tabular Extraction"]
+        A2 --> B1["rename_pdfs_and_clean_text.py:<br/>Convert Cryptic Timestamps/Hashes to Clean Slugs"]
+        B1 --> B2[("data/raw/pdf_rename_manifest.json<br/>(344 Standardized Filename Mappings)")]
+        B1 --> B3["extract_pdf_texts_and_tables.py:<br/>Multi-Threaded pdfplumber &amp; pypdf Extractor"]
+        B3 --> B4[("data/raw/pdf_texts/<br/>(Extracted Substantive Body Text)")]
+        B3 --> B5[("data/raw/pdf_tables/<br/>(Extracted Structured CSV Tables)")]
     end
 
-    subgraph P3["3. Fingerprint Deduplication & Thresholding"]
-        B4 --> C1["Compute Integer Hash Fingerprint:<br/>hd = Hash(Text[0:500])"]
-        C1 --> C2{Duplicate Hash Seen?}
-        C2 -- Yes --> C3[Discard Mirror Page / Prevent Leakage]
-        C2 -- No --> C4{Word Count &gt;= 15 Words?}
-        C4 -- No --> C5[Discard Uninformative Stub]
-        C4 -- Yes --> D1["675 Substantive Documents Retained"]
+    subgraph P3["3. Text Sanitization & Boilerplate Purging"]
+        A1 & B4 --> C1["cleaner.py: Enhanced Text Cleaner"]
+        C1 --> C2["Strip DOM Chrome &amp; Navigation Elements"]
+        C2 --> C3["Excise Empty-State Stubs ('Data Not Found', 'No Data Available')"]
+        C3 --> C4["Purge Call-to-Action Noise ('Click Here', 'Know More', 'View All')"]
+        C4 --> C5["Content-Hash Deduplication: hd = Hash(Text[0:500])"]
+        C5 --> C6["Threshold Filter: Word Count &gt;= 15 Words"]
     end
 
     subgraph P4["4. Sliding-Window Semantic Chunking"]
-        D1 --> E1["Sliding Window Splitter:<br/>Window W = 180 words<br/>Stride S = 140 words<br/>Overlap O = 40 words"]
-        E1 --> E2[("data/interim/cleaned_corpus.json<br/>(1,780 Normalized Passages)")]
+        C6 --> D1["Sliding Window Splitter:<br/>Window W = 180 words | Stride S = 140 words | Overlap O = 40 words"]
+        D1 --> D2[("data/interim/cleaned_corpus.json<br/>(1,780 Normalized Passages)")]
     end
 
     subgraph P5["5. Mathematical Feature Engineering"]
-        E2 --> F1["feature_extractor.py: 76-Dimensional Vectorizer"]
-        F1 --> F2["• 8 Surface Structural Metrics (length, TTR, casing)"]
-        F1 --> F3["• 5 Domain Keyword Densities (Academics, Admissions...)"]
-        F1 --> F4["• 60 Statistical TF-IDF Salience n-grams"]
-        F2 & F3 & F4 --> G1[("data/processed/sputnik_ml_dataset.csv<br/>(1,780 Rows x 76 Columns)")]
+        D2 --> E1["feature_extractor.py: 76-Dimensional Vectorizer"]
+        E1 --> E2["• 8 Surface Structural Metrics (length, TTR, casing, punctuation)"]
+        E1 --> E3["• 5 Domain Keyword Densities (Academics, Admissions, Admin, Life, Research)"]
+        E1 --> E4["• 60 Statistical TF-IDF Salience n-grams"]
+        E2 & E3 & E4 --> F1[("data/processed/sputnik_ml_dataset.csv<br/>(1,780 Rows x 76 Columns)")]
     end
 ```
 
@@ -167,54 +175,65 @@ flowchart TD
 ---
 
 ### 4. End-to-End System Architecture ("Which File Works How")
-The diagram below maps every file in `src/sputnik/` through data ingestion, preprocessing, training, inference, and evaluation:
+The diagram below maps every component across data acquisition, document extraction, preprocessing, training, inference, and the FastAPI microservice:
 
 ![End-to-End System Architecture](results/system_architecture_flowchart.png)
 
 ```mermaid
 flowchart TD
-    subgraph DataCollection["1. Data Acquisition (crawler.py)"]
-        A1["src/sputnik/scraper/crawler.py<br/>(BFS Crawler, Rate Limiter)"] --> B1[("data/raw/scraped_web_pages/<br/>(HTML & Text Corpora)")]
-        A1 --> B2[("data/raw/scrape_log.json<br/>(2,324 Crawl Records)")]
-        A1 --> B3[("data/raw/scraped_pdfs/<br/>(344 PDF Circulars)")]
+    subgraph DataCollection["1. Data Acquisition & Normalization"]
+        A1["src/sputnik/scraper/crawler.py<br/>(Polite BFS Crawler &amp; Rate Limiter)"] --> B1[("data/raw/scraped_web_pages/<br/>(HTML &amp; Text Corpora)")]
+        A1 --> B2[("data/raw/scrape_log.json<br/>(Crawl Records &amp; Status Codes)")]
+        A1 --> B3[("data/raw/scraped_pdfs/<br/>(344 Administrative Circulars)")]
+        B3 --> A2["scripts/rename_pdfs_and_clean_text.py<br/>(Converts Cryptic Hashes to Clean Slugs)"]
+        A2 --> B4[("data/raw/pdf_rename_manifest.json")]
+        A2 --> A3["scripts/extract_pdf_texts_and_tables.py<br/>(pdfplumber &amp; pypdf Extractor)"]
+        A3 --> B5[("data/raw/pdf_texts/ &amp; pdf_tables/")]
     end
 
     subgraph Preprocessing["2. Preprocessing & Feature Extraction"]
-        B1 --> C1["src/sputnik/preprocessing/cleaner.py<br/>(HTML Noise Stripper & Sliding Window)"]
+        B1 & B5 --> C1["src/sputnik/preprocessing/cleaner.py<br/>(DOM Noise, Empty-State &amp; CTA Purging)"]
         C1 --> C2[("data/interim/cleaned_corpus.json<br/>(1,780 Normalized Passages)")]
         C2 --> D1["src/sputnik/preprocessing/feature_extractor.py<br/>(76-Dimensional Feature Extractor)"]
         D1 --> D2[("data/processed/sputnik_ml_dataset.csv<br/>(1,780 Rows x 76 Features)")]
     end
 
     subgraph ModelTraining["3. Machine Learning & Unsupervised Geometry"]
-        D2 --> E1["src/sputnik/ml/train_models.py<br/>(10 Classifiers, 5-Fold CV)"]
-        D2 --> E2["notebooks/sputnik_machine_learning_pipeline.ipynb<br/>(Interactive Notebook Evaluation)"]
-        E1 --> F1[("models/*.joblib<br/>(Trained Weights & Scalers)")]
+        D2 --> E1["src/sputnik/ml/train_models.py<br/>(10 Classifiers, 5-Fold Stratified CV)"]
+        D2 --> E2["notebooks/sputnik_machine_learning_pipeline.ipynb<br/>(Reproducible Interactive Notebook)"]
+        E1 --> F1[("models/*.joblib<br/>(Trained Weights &amp; Scalers)")]
         E1 --> F2[("results/kmap_pca_clusters.png<br/>(2D PCA K-Map Clustering)")]
         E1 --> F3[("results/decision_tree_visualization.png<br/>(Gini Decision Hierarchy)")]
     end
 
-    subgraph RuntimeInference["4. Grounded Chatbot & Navigation Runtime"]
+    subgraph RuntimeInference["4. Grounded Chatbot, Navigation & REST API"]
         F1 --> G1["src/sputnik/chatbot/query_classifier.py<br/>(Predicts 5 Domains + Confidence)"]
         C2 --> G2["src/sputnik/rag/document_store.py<br/>(TF-IDF Vector Space Index)"]
         G1 & G2 --> H1["src/sputnik/chatbot/engine.py<br/>(Cluster-Boosted RAG Engine)"]
         I1["src/sputnik/navigation/campus_graph.py<br/>(160-Acre Campus Topography)"] --> I2["src/sputnik/navigation/router.py<br/>(Dijkstra Shortest Path Engine)"]
         H1 & I2 --> J1["src/sputnik/chatbot/cli.py<br/>(Interactive Terminal Assistant)"]
+        H1 & I2 --> J2["api.py / start_api.sh<br/>(FastAPI RESTful Service on Port 8000)"]
     end
 ```
 
 | Source File | Primary Operational Responsibility | Input Artifacts | Output Artifacts |
 |:---|:---|:---|:---|
-| [`crawler.py`](file:///run/media/fartin/40881d36-c6fa-46cd-b3f8-a9a56e84378c/home/fartincat/Documents/D%20drive%20stuffs/Academic%20Projects/Machine%20Learning/Sputnik/src/sputnik/scraper/crawler.py) | Polite BFS crawl engine with queue frontier & error triage | Seed URL (`iiitm.ac.in`) | `data/raw/`, `scrape_log.json` |
-| [`cleaner.py`](file:///run/media/fartin/40881d36-c6fa-46cd-b3f8-a9a56e84378c/home/fartincat/Documents/D%20drive%20stuffs/Academic%20Projects/Machine%20Learning/Sputnik/src/sputnik/preprocessing/cleaner.py) | DOM boilerplate removal, content-hash deduplication, sliding-window chunking | `data/raw/` HTML/Text | `cleaned_corpus.json` (1,780 passages) |
-| [`feature_extractor.py`](file:///run/media/fartin/40881d36-c6fa-46cd-b3f8-a9a56e84378c/home/fartincat/Documents/D%20drive%20stuffs/Academic%20Projects/Machine%20Learning/Sputnik/src/sputnik/preprocessing/feature_extractor.py) | Mathematical 76-feature vectorization (structural, keyword, TF-IDF) | `cleaned_corpus.json` | `sputnik_ml_dataset.csv` |
-| [`train_models.py`](file:///run/media/fartin/40881d36-c6fa-46cd-b3f8-a9a56e84378c/home/fartincat/Documents/D%20drive%20stuffs/Academic%20Projects/Machine%20Learning/Sputnik/src/sputnik/ml/train_models.py) | Trains 10 supervised models, runs 5-fold CV, builds 2D PCA K-Map | `sputnik_ml_dataset.csv` | `models/*.joblib`, `results/*.png` |
-| [`query_classifier.py`](file:///run/media/fartin/40881d36-c6fa-46cd-b3f8-a9a56e84378c/home/fartincat/Documents/D%20drive%20stuffs/Academic%20Projects/Machine%20Learning/Sputnik/src/sputnik/chatbot/query_classifier.py) | Extracts query features and predicts domain class with calibrated confidence | User query string | Domain label & confidence score |
-| [`document_store.py`](file:///run/media/fartin/40881d36-c6fa-46cd-b3f8-a9a56e84378c/home/fartincat/Documents/D%20drive%20stuffs/Academic%20Projects/Machine%20Learning/Sputnik/src/sputnik/rag/document_store.py) | Manages TF-IDF vector space matrix and cosine similarity search | `cleaned_corpus.json` | Ranked relevant passages with URLs |
-| [`campus_graph.py`](file:///run/media/fartin/40881d36-c6fa-46cd-b3f8-a9a56e84378c/home/fartincat/Documents/D%20drive%20stuffs/Academic%20Projects/Machine%20Learning/Sputnik/src/sputnik/navigation/campus_graph.py) | Encodes 14 landmark vertices and 20 weighted pedestrian pathways | Physical campus map | Undirected weighted graph $G=(V, E, W)$ |
-| [`router.py`](file:///run/media/fartin/40881d36-c6fa-46cd-b3f8-a9a56e84378c/home/fartincat/Documents/D%20drive%20stuffs/Academic%20Projects/Machine%20Learning/Sputnik/src/sputnik/navigation/router.py) | Dijkstra shortest path solver and turn-by-turn guidance formatter | Origin & Destination | Optimal path distance & walking minutes |
-| [`engine.py`](file:///run/media/fartin/40881d36-c6fa-46cd-b3f8-a9a56e84378c/home/fartincat/Documents/D%20drive%20stuffs/Academic%20Projects/Machine%20Learning/Sputnik/src/sputnik/chatbot/engine.py) | Integrates intent routing, cluster-boosted retrieval, and answer synthesis | Query string | Grounded response with citations |
-| [`cli.py`](file:///run/media/fartin/40881d36-c6fa-46cd-b3f8-a9a56e84378c/home/fartincat/Documents/D%20drive%20stuffs/Academic%20Projects/Machine%20Learning/Sputnik/src/sputnik/chatbot/cli.py) | Interactive terminal session with colorized prompts & fallback handlers | Keyboard inputs | Formatted terminal output |
+| [`crawler.py`](src/sputnik/scraper/crawler.py) | Polite BFS crawl engine with queue frontier, rate limiting, and HTTP error triage | Seed URL (`https://www.iiitm.ac.in`) | `data/raw/`, `scrape_log.json` |
+| [`utils.py`](src/sputnik/scraper/utils.py) | URL normalization, consecutive slash collapse, `/index.php` stripping, dead host filtering | Raw URL strings | Normalized clean URLs |
+| [`config.py`](src/sputnik/scraper/config.py) | Scraper parameters, rate limits, `BLOCKED_DOMAINS`, and `IGNORED_EXTENSIONS` | Configuration settings | Crawl constraints |
+| [`rename_pdfs_and_clean_text.py`](scripts/rename_pdfs_and_clean_text.py) | Normalizes cryptic timestamp/hash PDF names to semantic slugs and strips text noise | `data/raw/scraped_pdfs/` | `pdf_rename_manifest.json` |
+| [`extract_pdf_texts_and_tables.py`](scripts/extract_pdf_texts_and_tables.py) | Multi-threaded extraction of clean plain text and tabular CSVs from PDFs | Renamed PDFs | `pdf_texts/*.txt`, `pdf_tables/*.csv` |
+| [`cleaner.py`](src/sputnik/preprocessing/cleaner.py) | DOM boilerplate removal, empty-state stripping, hash deduplication, sliding-window chunking | Scraped HTML & extracted text | `cleaned_corpus.json` (1,780 passages) |
+| [`feature_extractor.py`](src/sputnik/preprocessing/feature_extractor.py) | Mathematical 76-feature vectorization (structural stats, keyword densities, TF-IDF n-grams) | `cleaned_corpus.json` | `sputnik_ml_dataset.csv` |
+| [`train_models.py`](src/sputnik/ml/train_models.py) | Trains 10 supervised models, runs 5-fold CV, generates 2D PCA K-Map and confusion heatmaps | `sputnik_ml_dataset.csv` | `models/*.joblib`, `results/*.png` |
+| [`query_classifier.py`](src/sputnik/chatbot/query_classifier.py) | Extracts query features and predicts domain class with calibrated confidence | User query string | Domain label & confidence score |
+| [`document_store.py`](src/sputnik/rag/document_store.py) | Manages TF-IDF vector space matrix and cosine similarity search | `cleaned_corpus.json` | Ranked relevant passages with URLs |
+| [`campus_graph.py`](src/sputnik/navigation/campus_graph.py) | Encodes 14 landmark vertices and 20 weighted pedestrian pathways | Physical campus map | Undirected weighted graph $G=(V, E, W)$ |
+| [`router.py`](src/sputnik/navigation/router.py) | Dijkstra shortest path solver and turn-by-turn guidance formatter | Origin & Destination | Optimal path distance & walking minutes |
+| [`engine.py`](src/sputnik/chatbot/engine.py) | Integrates intent routing, cluster-boosted retrieval, and answer synthesis | Query string | Grounded response with citations |
+| [`cli.py`](src/sputnik/chatbot/cli.py) | Interactive terminal session with colorized prompts & fallback handlers | Keyboard inputs | Formatted terminal output |
+| [`api.py`](api.py) | FastAPI REST API backend with CORS support and OpenAPI interactive docs | HTTP requests | JSON intent, RAG & route responses |
+| [`start_api.sh`](start_api.sh) | Portable launcher script with virtualenv detection and host binding | Shell command | Running daemon at `http://0.0.0.0:8000` |
 
 ---
 
@@ -362,10 +381,12 @@ Verified Sources:
 
 ```text
 sputnik/
-├── data/
-│   ├── raw/                        # Scraped HTML raw payloads and crawl logs
-│   ├── interim/cleaned_corpus.json  # 1,780 cleaned, deduplicated document passages
-│   └── processed/sputnik_ml_dataset.csv # 1,780 rows x 76 features tabular dataset
+├── api.py                          # FastAPI RESTful microservice backend
+├── start_api.sh                    # Automated backend launcher script with environment detection
+├── data/                           # Data directory (managed locally and gitignored for repo efficiency)
+│   ├── raw/                        # Scraped HTML raw payloads, PDFs, and extraction manifests
+│   ├── interim/                    # Normalized interim document passages
+│   └── processed/                  # Formatted tabular feature matrices
 ├── notebooks/
 │   └── sputnik_machine_learning_pipeline.ipynb # Executed interactive 24-cell pipeline
 ├── report/
@@ -380,23 +401,30 @@ sputnik/
 │   ├── crawler_bfs_flowchart.png   # High-resolution BFS crawler architecture flowchart
 │   ├── system_architecture_flowchart.png # High-resolution file-by-file system flowchart
 │   ├── campus_navigation_topology.png # 14-vertex campus topological graph
+│   ├── preprocessing_flowchart.png # High-resolution preprocessing & extraction flowchart
+│   ├── ml_pipeline_flowchart.png   # High-resolution ML training & clustering flowchart
 │   ├── model_benchmark_comparison.csv # Comprehensive test and 5-fold CV metrics
 │   ├── decision_tree_visualization.png # Interpretable decision hierarchy tree
 │   ├── kmap_pca_clusters.png       # 2D PCA K-Map visualization
-│   ├── kmeans_elbow_silhouette.png  # Cluster validation metrics
+│   ├── kmeans_elbow_silhouette.png # Cluster validation metrics
 │   ├── model_comparison_barchart.png
 │   ├── feature_importance.png
 │   ├── knn_k_sweep.png
 │   └── confusion_matrices/         # Normalized confusion matrix heatmaps
+├── scripts/
+│   ├── rename_pdfs_and_clean_text.py # PDF slug renaming & text noise stripper
+│   └── extract_pdf_texts_and_tables.py # Multi-threaded PDF body text & tabular CSV extractor
 ├── src/sputnik/
 │   ├── chatbot/                    # Chatbot engine, query classifier, retriever, CLI
 │   ├── navigation/                 # 160-acre campus graph & Dijkstra shortest path routing
 │   ├── rag/                        # Vector space document store & grounded answer pipeline
-│   ├── ml/                         # Supervised training & K-Means clustering scripts
+│   ├── ml/                         # Supervised training, K-Means clustering, flowchart scripts
 │   ├── preprocessing/              # HTML cleaner, deduplicator & feature extractor
-│   └── scraper/                    # Crawl orchestration scripts
+│   └── scraper/                    # Polite crawler, URL normalizer & domain config
 └── tests/
-    └── test_ml_pipeline.py         # 100% automated pytest suite (9 passed)
+    ├── test_ml_pipeline.py         # 9 automated tests for ML pipeline, router, and RAG
+    ├── test_scraper.py             # 10 automated tests for URL normalization & crawler safety
+    └── test_text_and_pdf_cleaning.py # 6 automated tests for text cleaning & PDF manifest
 ```
 
 ---
@@ -417,24 +445,35 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 2. Run the Automated Pipeline
+### 2. Run Data Processing & Document Extraction
 ```bash
-# Step 1: Clean raw scraped data
-python src/sputnik/preprocessing/cleaner.py
+# Step 1: Normalize cryptic PDF filenames and strip raw text noise
+python scripts/rename_pdfs_and_clean_text.py
 
-# Step 2: Extract linguistic, keyword, and TF-IDF features
+# Step 2: Multi-threaded text and structured table extraction from PDFs
+python scripts/extract_pdf_texts_and_tables.py
+
+# Step 3: Run HTML boilerplate cleaner & feature extractor
+python src/sputnik/preprocessing/cleaner.py
 python src/sputnik/preprocessing/feature_extractor.py
 
-# Step 3: Train all 10 models, compute PCA K-Map, and generate plots
+# Step 4: Train all 10 models, compute PCA K-Map, and generate plots
 python src/sputnik/ml/train_models.py
 ```
 
 ### 3. Run the Test Suite
 ```bash
-pytest tests/test_ml_pipeline.py -v
+# Run the complete test suite (25 unit tests, 100% pass rate):
+pytest tests/ -v
 ```
 
-### 4. Compile the Academic Report
+### 4. Launch the FastAPI REST Service
+```bash
+# Start backend at http://0.0.0.0:8000
+./start_api.sh
+```
+
+### 5. Compile the Academic Report
 ```bash
 # Using tectonic:
 tectonic report/main.tex --outdir report

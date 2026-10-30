@@ -28,6 +28,8 @@ data/interim/
 data/processed/
 data/archive/
 data/models/
+data/scraped_pdfs
+
 # Models - these are too large for GitHub
 models/*.bin
 models/*.pt

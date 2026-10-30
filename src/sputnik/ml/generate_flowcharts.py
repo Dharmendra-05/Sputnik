@@ -137,20 +137,21 @@ def draw_crawler_flowchart():
     ax.text(5.6, 3.75, "Find <a href>", ha="center", va="center", fontsize=8, fontweight="bold", color="#CA8A04",
             bbox=dict(boxstyle="square,pad=0.1", facecolor="#FFFFFF", edgecolor="none"))
 
-    draw_card(5.6, 2.4, 2.8, 1.4, "5. Hyperlink Discovery", 
-              ["Extract all <a href=...>", 
-               "Resolve relative URIs against base", 
-               "Strip fragment identifiers (#section)"], 
+    draw_card(5.6, 2.4, 2.8, 1.4, "5. URL Normalization & Triage", 
+              ["Collapse // and strip /index.php", 
+               "Reject legacy .php & dead subdomains", 
+               "Filter Scopus/ORCID & binary media"], 
               bg="#FEF9C3", border="#CA8A04", text_color="#713F12")
 
     # To Domain & Visited Filter
     ax.annotate("", xy=(3.8, 2.4), xytext=(4.2, 2.4),
                 arrowprops=dict(arrowstyle="->,head_width=0.35,head_length=0.45", lw=1.6, color="#475569"), zorder=1)
 
-    draw_card(2.3, 2.4, 2.8, 1.4, "Domain & Visited Filter", 
+    draw_card(2.3, 2.4, 2.8, 1.4, "Domain & Duplicate Guard", 
               ["Whitelist: *.iiitm.ac.in", 
                "Deduplicate against visited set", 
-               "PDFs: Stream if size <= 25MB"], 
+               "PDF duplicate alias detection", 
+               "Stream if size <= 25MB"], 
               bg="#F1F5F9", border="#475569", text_color="#1E293B")
 
     # Clean Loopback Path: From (0.9, 2.4) -> (0.4, 2.4) -> (0.4, 7.5) -> (5.6, 7.5) -> (5.6, 7.25) into Queue
@@ -214,37 +215,40 @@ def draw_system_architecture_flowchart():
     ax.text(7.5, 8.1, "Stage 2: Machine Learning & Modeling", ha="center", va="center", fontsize=11, fontweight="bold", color="#1E293B")
     ax.text(12.5, 8.1, "Stage 3: Grounded Inference & Router", ha="center", va="center", fontsize=11, fontweight="bold", color="#1E293B")
 
-    # Column 1: Scraper & Preprocessing
-    draw_card(2.5, 7.1, 4.0, 1.1, "src/sputnik/scraper/crawler.py", 
-              ["BFS Frontier Queue over iiitm.ac.in", "Outputs: data/raw/ & scrape_log.json"], 
+    # Column 1: Scraper & Preprocessing (4 cards)
+    draw_card(2.5, 7.3, 4.0, 0.95, "src/sputnik/scraper/crawler.py", 
+              ["Polite BFS crawler over iiitm.ac.in", "URL normalization, alias & duplicate guard"], 
               bg="#EFF6FF", border="#3B82F6", text_color="#1E3A8A")
 
-    ax.annotate("", xy=(2.5, 5.85), xytext=(2.5, 6.55),
-                arrowprops=dict(arrowstyle="->,head_width=0.35,head_length=0.45", lw=1.6, color="#475569"), zorder=1)
-    ax.text(2.5, 6.2, "Raw HTML & Text", ha="center", va="center", fontsize=7.5, fontweight="bold", color="#475569",
-            bbox=dict(boxstyle="square,pad=0.1", facecolor="#FFFFFF", edgecolor="none"))
+    ax.annotate("", xy=(2.5, 6.55), xytext=(2.5, 6.8),
+                arrowprops=dict(arrowstyle="->,head_width=0.35,head_length=0.45", lw=1.5, color="#475569"), zorder=1)
 
-    draw_card(2.5, 5.3, 4.0, 1.1, "src/sputnik/preprocessing/cleaner.py", 
-              ["Noise stripping, boilerplate purge, deduplication", "Outputs: data/interim/cleaned_corpus.json (1,780 items)"], 
+    draw_card(2.5, 6.05, 4.0, 0.95, "scripts/rename_pdfs & extract_tables", 
+              ["Rename hashed PDFs to clean semantic slugs", "pdfplumber & pypdf: extract pdf_texts & pdf_tables"], 
+              bg="#F5F3FF", border="#8B5CF6", text_color="#4C1D95")
+
+    ax.annotate("", xy=(2.5, 5.35), xytext=(2.5, 5.55),
+                arrowprops=dict(arrowstyle="->,head_width=0.35,head_length=0.45", lw=1.5, color="#475569"), zorder=1)
+
+    draw_card(2.5, 4.85, 4.0, 0.95, "src/sputnik/preprocessing/cleaner.py", 
+              ["Boilerplate & empty-state purge, hash dedup", "Outputs: cleaned_corpus.json (1,780 items)"], 
               bg="#F0FDF4", border="#16A34A", text_color="#14532D")
 
-    ax.annotate("", xy=(2.5, 4.05), xytext=(2.5, 4.75),
-                arrowprops=dict(arrowstyle="->,head_width=0.35,head_length=0.45", lw=1.6, color="#475569"), zorder=1)
-    ax.text(2.5, 4.4, "1,780 Passages", ha="center", va="center", fontsize=7.5, fontweight="bold", color="#475569",
-            bbox=dict(boxstyle="square,pad=0.1", facecolor="#FFFFFF", edgecolor="none"))
+    ax.annotate("", xy=(2.5, 4.15), xytext=(2.5, 4.35),
+                arrowprops=dict(arrowstyle="->,head_width=0.35,head_length=0.45", lw=1.5, color="#475569"), zorder=1)
 
-    draw_card(2.5, 3.5, 4.0, 1.1, "src/sputnik/preprocessing/feature_extractor.py", 
-              ["8 structural metrics + 5 keyword densities + 60 TF-IDF", "Outputs: data/processed/sputnik_ml_dataset.csv (76 cols)"], 
+    draw_card(2.5, 3.65, 4.0, 0.95, "src/sputnik/preprocessing/feature_extractor.py", 
+              ["8 structural metrics + 5 keyword densities + 60 TF-IDF", "Outputs: sputnik_ml_dataset.csv (76 cols)"], 
               bg="#FEF3C7", border="#D97706", text_color="#78350F")
 
     # Column 2: Machine Learning Models & Topology
-    draw_card(7.5, 7.1, 4.6, 1.1, "src/sputnik/ml/train_models.py", 
+    draw_card(7.5, 7.0, 4.6, 1.1, "src/sputnik/ml/train_models.py", 
               ["10 ML Models Benchmarked (Gradient Boosting 92.98%)", "5-Fold Stratified CV, Metrics & Confusion Heatmaps"], 
               bg="#EDE9FE", border="#7C3AED", text_color="#4C1D95")
 
     # Arrow from feature extractor to train_models
-    ax.plot([4.5, 5.1, 5.1], [3.5, 3.5, 7.1], color="#7C3AED", lw=1.6, ls="-", zorder=1)
-    ax.annotate("", xy=(5.2, 7.1), xytext=(5.1, 7.1),
+    ax.plot([4.5, 5.1, 5.1], [3.65, 3.65, 7.0], color="#7C3AED", lw=1.6, ls="-", zorder=1)
+    ax.annotate("", xy=(5.2, 7.0), xytext=(5.1, 7.0),
                 arrowprops=dict(arrowstyle="->,head_width=0.35,head_length=0.45", lw=1.6, color="#7C3AED"), zorder=1)
     ax.text(5.1, 5.3, "76 Features\nMatrix", ha="center", va="center", fontsize=7.5, fontweight="bold", color="#7C3AED",
             bbox=dict(boxstyle="round,pad=0.15", facecolor="#EDE9FE", edgecolor="#7C3AED", lw=0.8), zorder=4)
@@ -253,53 +257,59 @@ def draw_system_architecture_flowchart():
               ["K-Means (K=5) clustering, Inertia Elbow, Silhouette score", "Outputs: results/kmap_pca_clusters.png"], 
               bg="#FCE7F3", border="#DB2777", text_color="#831843")
     
-    ax.annotate("", xy=(7.5, 5.85), xytext=(7.5, 6.55),
+    ax.annotate("", xy=(7.5, 5.85), xytext=(7.5, 6.45),
                 arrowprops=dict(arrowstyle="->,head_width=0.35,head_length=0.45", lw=1.6, color="#475569"), zorder=1)
 
-    draw_card(7.5, 3.5, 4.4, 1.1, "notebooks/sputnik_machine_learning_pipeline.ipynb", 
+    draw_card(7.5, 3.65, 4.4, 1.1, "notebooks/sputnik_machine_learning_pipeline.ipynb", 
               ["Executed 24-cell reproducible research notebook (2.1 MB)", "End-to-end interactive evaluation suite"], 
               bg="#E0F2FE", border="#0284C7", text_color="#0369A1")
     
-    ax.annotate("", xy=(7.5, 4.05), xytext=(7.5, 4.75),
+    ax.annotate("", xy=(7.5, 4.2), xytext=(7.5, 4.75),
                 arrowprops=dict(arrowstyle="->,head_width=0.35,head_length=0.45", lw=1.6, color="#475569"), zorder=1)
 
-    # Column 3: Inference, RAG & Navigation
-    draw_card(12.5, 7.1, 4.2, 1.1, "src/sputnik/rag/document_store.py", 
+    # Column 3: Inference, RAG & Navigation (4 cards)
+    draw_card(12.5, 7.25, 4.2, 0.95, "src/sputnik/rag/document_store.py", 
               ["TF-IDF Inverted Vector Index", "Grounding & Top-k Passages with Citation URLs"], 
               bg="#ECFDF5", border="#059669", text_color="#065F46")
     
     # Path from cleaner.py to document_store (routing above train_models box)
-    ax.plot([4.5, 4.8, 4.8, 10.3], [5.3, 5.3, 7.85, 7.85], color="#059669", lw=1.5, ls="--", zorder=1)
+    ax.plot([4.5, 4.8, 4.8, 10.3], [4.85, 4.85, 7.85, 7.85], color="#059669", lw=1.5, ls="--", zorder=1)
     ax.annotate("", xy=(10.4, 7.85), xytext=(10.2, 7.85),
                 arrowprops=dict(arrowstyle="->,head_width=0.35,head_length=0.45", lw=1.5, color="#059669"), zorder=1)
     ax.text(7.5, 7.85, "cleaned_corpus.json -> Inverted Document Store", ha="center", va="center", fontsize=7.5, fontweight="bold", color="#059669",
             bbox=dict(boxstyle="round,pad=0.15", facecolor="#ECFDF5", edgecolor="#059669", lw=0.8), zorder=4)
 
-    draw_card(12.5, 5.3, 4.2, 1.1, "src/sputnik/navigation/router.py", 
+    draw_card(12.5, 6.05, 4.2, 0.95, "src/sputnik/navigation/router.py", 
               ["CampusGraph (14 landmarks, 20 pathways)", "Dijkstra Shortest Path Routing & Walking Duration"], 
               bg="#FFF7ED", border="#EA580C", text_color="#7C2D12")
 
-    draw_card(12.5, 3.5, 4.2, 1.1, "src/sputnik/chatbot/engine.py & cli.py", 
+    draw_card(12.5, 4.85, 4.2, 0.95, "src/sputnik/chatbot/engine.py & cli.py", 
               ["Query Intent Routing (SVM / Logistic Regression)", "Dual Dispatch: Campus Navigation OR Grounded RAG"], 
               bg="#F3E8FF", border="#9333EA", text_color="#581C87")
 
-    # Clean non-overlapping bypass arrow from document_store to chatbot engine on the left
-    ax.plot([10.4, 10.1, 10.1, 10.4], [6.8, 6.8, 3.5, 3.5], color="#059669", lw=1.5, ls="-", zorder=1)
-    ax.annotate("", xy=(10.4, 3.5), xytext=(10.2, 3.5),
-                arrowprops=dict(arrowstyle="->,head_width=0.35,head_length=0.45", lw=1.5, color="#059669"), zorder=1)
-    ax.text(10.1, 5.3, "RAG Grounding", ha="center", va="center", fontsize=7.5, fontweight="bold", color="#059669",
-            bbox=dict(boxstyle="round,pad=0.15", facecolor="#ECFDF5", edgecolor="#059669", lw=0.8), zorder=4)
+    draw_card(12.5, 3.65, 4.2, 0.95, "api.py & start_api.sh (FastAPI)", 
+              ["RESTful Microservice with CORS on port 8000", "Endpoints: /health, /api/classify, /api/route"], 
+              bg="#EFF6FF", border="#2563EB", text_color="#1D4ED8")
 
-    # Direct downward arrow from router to chatbot engine
-    ax.annotate("", xy=(12.5, 4.05), xytext=(12.5, 4.75),
+    # Bypass arrow from document_store to chatbot engine
+    ax.plot([10.4, 10.1, 10.1, 10.4], [7.0, 7.0, 4.85, 4.85], color="#059669", lw=1.5, ls="-", zorder=1)
+    ax.annotate("", xy=(10.4, 4.85), xytext=(10.2, 4.85),
+                arrowprops=dict(arrowstyle="->,head_width=0.35,head_length=0.45", lw=1.5, color="#059669"), zorder=1)
+    ax.text(10.1, 5.9, "RAG\nGround", ha="center", va="center", fontsize=7.0, fontweight="bold", color="#059669",
+            bbox=dict(boxstyle="round,pad=0.12", facecolor="#ECFDF5", edgecolor="#059669", lw=0.8), zorder=4)
+
+    # Downward arrow from router to chatbot engine
+    ax.annotate("", xy=(12.5, 5.35), xytext=(12.5, 5.55),
                 arrowprops=dict(arrowstyle="->,head_width=0.35,head_length=0.45", lw=1.6, color="#EA580C"), zorder=1)
-    ax.text(12.5, 4.4, "Turn Guidance", ha="center", va="center", fontsize=7.5, fontweight="bold", color="#EA580C",
-            bbox=dict(boxstyle="square,pad=0.1", facecolor="#FFFFFF", edgecolor="none"))
+
+    # Downward arrow from chatbot engine to api.py
+    ax.annotate("", xy=(12.5, 4.15), xytext=(12.5, 4.35),
+                arrowprops=dict(arrowstyle="->,head_width=0.35,head_length=0.45", lw=1.6, color="#2563EB"), zorder=1)
 
     # Bottom Delivery & Verification Banner
     draw_card(7.5, 1.6, 13.6, 1.4, "Automated Verification Suite & Academic Monograph Deliverables", 
-              ["• tests/test_ml_pipeline.py: 100% Passing Automated Suite (Feature extractor, classification models, campus router, RAG document store)", 
-               "• report/report.pdf: 34-page compiled LaTeX monograph with official ABV-IIITM emblem, failure taxonomy, mathematical formulations & code appendix", 
+              ["• tests/: 25/25 Passing Tests across Scraper (URL Normalization, Aliases), Cleaning & ML Pipelines", 
+               "• report/report.pdf: 35-page compiled LaTeX monograph with official ABV-IIITM emblem, failure taxonomy, mathematical formulations & code appendix", 
                "• results/: Model benchmark comparison CSV, CART decision tree hierarchy, feature importance ranking, 2D PCA K-Map, and confusion heatmaps"], 
               bg="#F8FAFC", border="#475569", text_color="#0F172A")
 
@@ -481,16 +491,16 @@ def draw_preprocessing_flowchart():
               ["data/raw/scraped_web_pages/", "1,393 HTML Pages + 344 PDFs", "Filtered scrape_log.json metadata"], 
               bg="#EFF6FF", border="#3B82F6", text_color="#1E3A8A")
 
-    draw_card(5.5, 6.4, 2.7, 1.4, "2. DOM Noise Stripping", 
-              ["BeautifulSoup HTML parser", "Strip <script>, <style>, <nav>", "Excise headers, footers & links", "Collapse \\s+ to single space"], 
+    draw_card(5.5, 6.4, 2.7, 1.4, "2. PDF Slug Renaming", 
+              ["scripts/rename_pdfs_and_clean_text.py", "Timestamp/hash -> clean slugs", "Generates pdf_rename_manifest.json", "Synchronizes scrape_log.json"], 
+              bg="#F5F3FF", border="#8B5CF6", text_color="#4C1D95")
+
+    draw_card(8.9, 6.4, 2.7, 1.4, "3. Text & Table Extraction", 
+              ["scripts/extract_pdf_texts_and_tables.py", "pdfplumber & pypdf parser", "Outputs: data/raw/pdf_texts/", "Outputs: data/raw/pdf_tables/ CSVs"], 
               bg="#EEF2FF", border="#6366F1", text_color="#312E81")
 
-    draw_card(8.9, 6.4, 2.7, 1.4, "3. Hash Deduplication", 
-              ["Integer Hash fingerprinting", "hd = Hash(text[0:500])", "Detects mirror announcements", "Discards cross-linked duplicates"], 
-              bg="#ECFDF5", border="#10B981", text_color="#064E3B")
-
-    draw_card(12.3, 6.4, 2.7, 1.4, "4. Noise Thresholding", 
-              ["Strip non-ASCII control tokens", "Filter empty/stub pages (<15 words)", "Lower-bound information filter", "675 substantive texts isolated"], 
+    draw_card(12.3, 6.4, 2.7, 1.4, "4. Noise & DOM Stripping", 
+              ["cleaner.py: strip boilerplate & chrome", "Purge empty states ('Data Not Found')", "Excise CTAs ('Know More', 'Click Here')", "Filter stubs (< 15 words) & dedup hash"], 
               bg="#FFFBEB", border="#F59E0B", text_color="#78350F")
 
     # Arrows for Row 1
@@ -510,7 +520,7 @@ def draw_preprocessing_flowchart():
               bg="#FFF1F2", border="#F43F5E", text_color="#881337")
 
     draw_card(8.9, 3.5, 2.7, 1.4, "6. Cleaned Corpus JSON", 
-              ["data/interim/cleaned_corpus.json", "1,780 standardized passages", "Deduplicated knowledge vectors", "Ground truth domain categorization"], 
+              ["data/interim/cleaned_corpus.json", "Standardized knowledge passages", "Deduplicated knowledge vectors", "Ground truth domain categorization"], 
               bg="#F0FDF4", border="#16A34A", text_color="#14532D")
 
     draw_card(5.5, 3.5, 2.7, 1.4, "7. Feature Extraction", 
@@ -518,7 +528,7 @@ def draw_preprocessing_flowchart():
               bg="#FAF5FF", border="#A855F7", text_color="#581C87")
 
     draw_card(2.1, 3.5, 2.7, 1.4, "8. Processed ML Dataset", 
-              ["data/processed/sputnik_ml_dataset.csv", "1,780 rows x 76 columns", "73 Continuous feature inputs", "1 Ground truth target label (0-4)"], 
+              ["data/processed/sputnik_ml_dataset.csv", "Normalized feature columns", "73 Continuous feature inputs", "1 Ground truth target label (0-4)"], 
               bg="#F0FDF4", border="#22C55E", text_color="#15803D")
 
     # Arrows for Row 2 (right to left)
@@ -536,11 +546,12 @@ def draw_preprocessing_flowchart():
     ax.text(1.1, 1.75, "Key Engineering Advantages of Sputnik Preprocessing Pipeline:", 
             ha="left", va="center", fontsize=11, fontweight="bold", color="#0369A1", zorder=4)
     ax.text(1.1, 1.15, 
+            "• PDF Renaming & Tabular Extraction transforms unreadable timestamp/hash filenames into semantic slugs, text, and CSV tables.\n"
+            "• Advanced Boilerplate & Empty State Purge strips video fallbacks, framework shells ('Data Not Found'), and UI navigation chrome.\n"
             "• Hash Deduplication (hd = Hash(T[0:500])) eliminates duplicate institutional circulars, preventing test set data leakage.\n"
             "• Sliding Window (W=180, S=140, O=40 words) transforms long administrative documents into uniform, high-granularity passage embeddings.\n"
-            "• 76-Dimensional Feature Engineering balances macro document structure, keyword densities, and micro-level TF-IDF n-gram semantics.\n"
-            "• Produces sputnik_ml_dataset.csv ready for 10-model supervised benchmarking and 2D PCA K-Map clustering.",
-            ha="left", va="center", fontsize=8.8, color="#0C4A6E", zorder=4, linespacing=1.35)
+            "• 76-Dimensional Feature Engineering balances macro document structure, keyword densities, and micro-level TF-IDF n-gram semantics.",
+            ha="left", va="center", fontsize=8.6, color="#0C4A6E", zorder=4, linespacing=1.3)
 
     plt.tight_layout()
     out_path = OUTPUT_DIR / "preprocessing_flowchart.png"
