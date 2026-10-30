@@ -8,6 +8,7 @@ Crawls www.iiitm.ac.in using BFS, saves raw HTML + plain text,
 downloads PDFs, and logs everything to scrape_log.json.
 """
 import json
+import re
 import time
 import random
 import logging
@@ -34,11 +35,13 @@ from src.sputnik.scraper.config import (
     SCRAPE_LOG_PATH,
     MAX_PAGES,
     MAX_PDF_SIZE_MB,
+    PROJECT_ROOT,
 )
 from src.sputnik.scraper.utils import (
     normalize_url,
     is_allowed_domain,
     is_pdf_url,
+    is_crawlable_html_url,
     url_to_filename,
 )
 
@@ -112,28 +115,49 @@ def check_robots_txt(root_url: str, user_agent: str) -> robotparser.RobotFilePar
 # HTTP fetching
 # ---------------------------------------------------------------------------
 
-def fetch_page(url: str, session: requests.Session) -> requests.Response | None:
-    """Fetch a URL with retries and error handling."""
+def fetch_page(
+    url: str, session: requests.Session
+) -> tuple[requests.Response | None, str | None, int | None]:
+    """Fetch a URL with retries, accurate HTTP status tracking, and error classification.
+
+    Returns:
+        tuple of (Response | None, error_message | None, http_status_code | None)
+    """
+    last_error: str | None = None
+    last_status: int | None = None
+
     for attempt in range(1, MAX_RETRIES + 1):
         try:
             response = session.get(url, timeout=REQUEST_TIMEOUT_SECONDS)
-            response.raise_for_status()
-            return response
-        except requests.exceptions.HTTPError:
-            if response.status_code == 429:
+            if response.status_code == 200:
+                return response, None, 200
+            elif response.status_code == 429:
                 wait = 2 ** attempt * 5
                 logger.warning(f"Rate limited (429) on {url}. Waiting {wait}s...")
                 time.sleep(wait)
+                last_error = "HTTP 429 Rate Limited"
+                last_status = 429
             else:
                 logger.error(f"HTTP {response.status_code} for {url}")
-                return None
-        except requests.exceptions.RequestException as e:
-            logger.error(
-                f"Request failed for {url} (attempt {attempt}/{MAX_RETRIES}): {e}"
-            )
+                return None, f"HTTP {response.status_code}", response.status_code
+        except requests.exceptions.Timeout as e:
+            last_error = f"Timeout: {type(e).__name__}"
+            logger.warning(f"Timeout on {url} (attempt {attempt}/{MAX_RETRIES})")
             if attempt < MAX_RETRIES:
                 time.sleep(2 ** attempt)
-    return None
+        except requests.exceptions.ConnectionError as e:
+            last_error = f"ConnectionError: {type(e).__name__}"
+            logger.warning(f"Connection failed for {url} (attempt {attempt}/{MAX_RETRIES})")
+            if attempt < MAX_RETRIES:
+                time.sleep(2 ** attempt)
+        except requests.exceptions.RequestException as e:
+            last_error = f"RequestException: {type(e).__name__}"
+            logger.warning(f"Request failed for {url} (attempt {attempt}/{MAX_RETRIES}): {e}")
+            if attempt < MAX_RETRIES:
+                time.sleep(2 ** attempt)
+
+    return None, last_error or "Request failed after retries", last_status
+
 
 
 # ---------------------------------------------------------------------------
@@ -141,29 +165,114 @@ def fetch_page(url: str, session: requests.Session) -> requests.Response | None:
 # ---------------------------------------------------------------------------
 
 def extract_text(html: str) -> str:
-    """Extract readable text from HTML, removing nav/script/style noise.
-
-    NOTE: This is intentionally rough. The real cleaning pipeline lives in
-    src/sputnik/preprocessing/ and runs in Phase 2.
-    """
+    """Extract readable text from HTML, removing nav/script/style/header/modal noise."""
     soup = BeautifulSoup(html, "html.parser")
+
+    # Remove head completely to avoid title and meta tag noise
+    if soup.head:
+        soup.head.decompose()
 
     # Remove non-content elements
     for tag in soup(
-        ["script", "style", "nav", "footer", "header", "noscript", "iframe"]
+        ["script", "style", "nav", "footer", "header", "noscript", "iframe", "svg", "canvas", "video", "audio"]
     ):
         tag.decompose()
 
-    # Remove elements with common non-content classes specific to iiitm.ac.in
-    for selector in [".top-header", ".main-header", ".offcanvas"]:
+    # Remove elements with common non-content classes/selectors specific to iiitm.ac.in
+    noise_selectors = [
+        ".top-header", ".main-header", ".offcanvas",
+        ".bread_crumbs", ".breadcrumbs", ".breadcrumb", "ol.breadcrumb",
+        ".page__bannerInner", ".page__bannerContent", ".page-banner",
+        ".search-modal", "#searchModal",
+        ".gallery-modal", ".modal",
+        "#scroll-top", ".scroll-top",
+        ".accessibility-controls", ".font-resizer",
+        ".iitm-footer", ".footer",
+        ".swiper-button-next", ".swiper-button-prev",
+        ".owl-nav", ".owl-dots",
+        ".nav-tabs", ".nav-pills", "[role=\"tablist\"]",
+        ".social-top", ".social-links",
+        ".pagination"
+    ]
+    for selector in noise_selectors:
         for el in soup.select(selector):
             el.decompose()
 
+    noise_line_patterns = [
+        r"^IIITM\s+Gwalior\s*$",
+        r"^Home\s*$",
+        r"^Search\s*$",
+        r"^[×✕❮❯‹›+−●•▲▼*#]$",
+        r"^[.,;:!?\-–—_/\\]+$",
+        r"^Your browser does not support the video tag\.$",
+        r"^©\s*\d{4}.*$",
+        r"^Copyright\s*©.*$",
+        r"^All\s+Rights\s+Reserved.*$",
+        r"^Follow\s+Us\s+On.*$",
+        r"^Designed\s+and\s+Developed\s+by.*$",
+        r"^Skip\s+to\s+main\s+content\s*$",
+        r"^Navigation\s*$",
+        r"^Menu\s*$",
+        r"^Know\s+More\s*$",
+        r"^Read\s+More\s*$",
+        r"^Click\s+Here.*$",
+        r"^View\s+More\s*$",
+        r"^View\s+All\s*$",
+        r"^View\s+Details\s*$",
+        r"^View\s*/\s*Download.*$",
+        r"^Download.*$",
+        r"^Apply\s+Now\s*$",
+        r"^Meet\s+the\s+Team\s*$",
+        r"^Data\s+Not\s+Found\s*$",
+        r"^Team\s+Data\s+Not\s+Found\s*$",
+        r"^No\s+Data\s+Available\s*$",
+        r"^Not\s+Available\s*$",
+        r"^Map\s+Location\s*$",
+        r"^Attachment\s*$",
+        r"^Status\s*$",
+        r"^Active\s*$",
+    ]
+
+    # Remove empty state blocks (sections containing only Data Not Found or empty tables)
+    for el in list(soup.find_all(True)):
+        txt = el.get_text(strip=True).lower()
+        if txt in {"data not found", "team data not found", "no data available", "not available"}:
+            parent = el.find_parent(["section", "div", "li"])
+            if parent and len(parent.get_text(strip=True).split()) < 6:
+                parent.decompose()
+            else:
+                el.decompose()
+
+    # Consolidate table rows
+    for tr in soup.find_all("tr"):
+        cells = [td.get_text(separator=" ", strip=True) for td in tr.find_all(["th", "td"])]
+        cells = [c for c in cells if c and not any(re.match(p, c, re.IGNORECASE) for p in noise_line_patterns)]
+        if cells:
+            row_line = " | ".join(cells)
+            tr.replace_with(soup.new_string(row_line + "\n"))
+
+    # Convert block tags with clean space separation for inline children
+    for tag in soup.find_all(["p", "h1", "h2", "h3", "h4", "h5", "h6", "li", "blockquote"]):
+        txt = tag.get_text(separator=" ", strip=True)
+        tag.replace_with(soup.new_string(txt + "\n"))
+
     text = soup.get_text(separator="\n", strip=True)
 
-    # Collapse multiple blank lines
-    text = "\n".join(line for line in text.splitlines() if line.strip())
-    return text
+    cleaned_lines: list[str] = []
+    last_line = ""
+    for line in text.splitlines():
+        line_s = re.sub(r"\s+", " ", line).strip()
+        if not line_s:
+            continue
+        if any(re.match(pat, line_s, re.IGNORECASE) for pat in noise_line_patterns):
+            continue
+        if line_s.lower() == last_line.lower():
+            continue
+        cleaned_lines.append(line_s)
+        last_line = line_s
+
+    return "\n".join(cleaned_lines)
+
 
 
 def extract_links(html: str, base_url: str) -> list[str]:
@@ -196,17 +305,25 @@ def save_text(text: str, filename: str) -> Path:
     return filepath
 
 
-def download_pdf(url: str, session: requests.Session) -> Path | None:
-    """Download a PDF file. Returns the save path or None on failure."""
+def download_pdf(
+    url: str, session: requests.Session
+) -> tuple[Path | None, str | None, int | None]:
+    """Download a PDF file.
+
+    Returns:
+        tuple of (save_path | None, error_message | None, http_status_code | None)
+    """
     try:
         response = session.get(url, timeout=REQUEST_TIMEOUT_SECONDS, stream=True)
-        response.raise_for_status()
+        if response.status_code != 200:
+            logger.error(f"HTTP {response.status_code} for PDF: {url}")
+            return None, f"HTTP {response.status_code}", response.status_code
 
         # Check file size
         content_length = response.headers.get("Content-Length")
         if content_length and int(content_length) > MAX_PDF_SIZE_MB * 1024 * 1024:
             logger.warning(f"Skipping large PDF ({content_length} bytes): {url}")
-            return None
+            return None, f"Exceeded MAX_PDF_SIZE_MB ({MAX_PDF_SIZE_MB}MB)", 200
 
         # Extract filename from URL (unquoting any %20 spaces)
         from urllib.parse import unquote
@@ -222,10 +339,13 @@ def download_pdf(url: str, session: requests.Session) -> Path | None:
                 f.write(chunk)
 
         logger.info(f"  → PDF saved: {filepath.name}")
-        return filepath
-    except Exception as e:
+        return filepath, None, 200
+    except requests.exceptions.RequestException as e:
         logger.error(f"Failed to download PDF {url}: {e}")
-        return None
+        return None, f"NetworkError: {type(e).__name__}", None
+    except Exception as e:
+        logger.error(f"Unexpected error downloading PDF {url}: {e}")
+        return None, str(e), None
 
 
 # ---------------------------------------------------------------------------
@@ -267,7 +387,7 @@ def crawl() -> None:
                         for link in discovered:
                             if is_pdf_url(link):
                                 pdf_urls.add(link)
-                            elif link not in visited and is_allowed_domain(link, ALLOWED_DOMAINS):
+                            elif link not in visited and is_crawlable_html_url(link, ALLOWED_DOMAINS):
                                 queue.append(link)
                                 visited.add(link)
                     except Exception as e:
@@ -298,9 +418,9 @@ def crawl() -> None:
 
         logger.info(f"[{pages_scraped + 1}] Scraping: {url}")
 
-        # Fetch the page
+        # Fetch the page with error tracking
         start_time = time.time()
-        response = fetch_page(url, session)
+        response, fetch_err, status_code = fetch_page(url, session)
         elapsed_ms = int((time.time() - start_time) * 1000)
 
         if response is None:
@@ -308,7 +428,8 @@ def crawl() -> None:
                 {
                     "url": url,
                     "status": "failed",
-                    "error": "Request failed after retries",
+                    "http_status": status_code,
+                    "error": fetch_err or "Request failed after retries",
                     "scraped_at": datetime.now(timezone.utc).isoformat(),
                     "response_time_ms": elapsed_ms,
                 }
@@ -338,19 +459,19 @@ def crawl() -> None:
         for link in links:
             if is_pdf_url(link) and is_allowed_domain(link, ALLOWED_DOMAINS):
                 pdf_urls.add(link)
-            elif is_allowed_domain(link, ALLOWED_DOMAINS) and link not in visited:
+            elif is_crawlable_html_url(link, ALLOWED_DOMAINS) and link not in visited:
                 visited.add(link)
                 queue.append(link)
                 new_links += 1
 
-        # Log the result
+        # Log the result using cross-platform POSIX relative paths (.as_posix())
         scrape_log.append(
             {
                 "url": url,
                 "status": "success",
                 "http_status": response.status_code,
-                "html_file": str(html_path.relative_to(HTML_OUTPUT_DIR.parents[2])),
-                "text_file": str(text_path.relative_to(TEXT_OUTPUT_DIR.parents[2])),
+                "html_file": html_path.relative_to(HTML_OUTPUT_DIR.parents[2]).as_posix(),
+                "text_file": text_path.relative_to(TEXT_OUTPUT_DIR.parents[2]).as_posix(),
                 "content_type": content_type.split(";")[0].strip(),
                 "content_length_bytes": len(html.encode("utf-8")),
                 "links_found": len(links),
@@ -372,22 +493,50 @@ def crawl() -> None:
         time.sleep(delay)
 
     # ------------------------------------------------------------------
-    # Phase 2: Download collected PDF links
+    # Phase 2: Download collected PDF links (with deduplication)
     # ------------------------------------------------------------------
     if pdf_urls:
         logger.info(f"\n{'=' * 50}")
         logger.info(f"Downloading {len(pdf_urls)} PDFs...")
 
+        downloaded_names: set[str] = set()
         for i, pdf_url in enumerate(pdf_urls, 1):
             logger.info(f"[PDF {i}/{len(pdf_urls)}] {pdf_url}")
-            pdf_path = download_pdf(pdf_url, session)
+
+            # Extract filename to prevent re-downloading duplicate copies
+            from urllib.parse import unquote
+            expected_fn = unquote(pdf_url.split("/")[-1])
+            if not expected_fn.lower().endswith(".pdf"):
+                expected_fn += ".pdf"
+
+            if expected_fn in downloaded_names or (PDF_OUTPUT_DIR / expected_fn).exists():
+                logger.info(f"  → Skipping duplicate download for existing file: {expected_fn}")
+                downloaded_names.add(expected_fn)
+                scrape_log.append(
+                    {
+                        "url": pdf_url,
+                        "status": "success",
+                        "content_type": "application/pdf",
+                        "file_path": (PDF_OUTPUT_DIR / expected_fn).relative_to(PROJECT_ROOT).as_posix(),
+                        "scraped_at": datetime.now(timezone.utc).isoformat(),
+                        "is_duplicate_alias": True,
+                    }
+                )
+                save_scrape_log(scrape_log)
+                continue
+
+            pdf_path, pdf_err, pdf_status = download_pdf(pdf_url, session)
+            if pdf_path:
+                downloaded_names.add(pdf_path.name)
 
             scrape_log.append(
                 {
                     "url": pdf_url,
                     "status": "success" if pdf_path else "failed",
+                    "http_status": pdf_status,
+                    "error": pdf_err,
                     "content_type": "application/pdf",
-                    "file_path": str(pdf_path) if pdf_path else None,
+                    "file_path": pdf_path.relative_to(PROJECT_ROOT).as_posix() if pdf_path else None,
                     "scraped_at": datetime.now(timezone.utc).isoformat(),
                 }
             )

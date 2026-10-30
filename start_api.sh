@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 set -e
 cd "$(dirname "$0")"
-export PYTHONPATH=".venv/lib/python3.14/site-packages:."
+if [ -f ".venv/bin/python" ]; then
+    PYTHON_BIN=".venv/bin/python"
+else
+    PYTHON_BIN="python3"
+fi
 echo "Starting Sputnik Campus Companion FastAPI service on http://0.0.0.0:8000 ..."
-python3 api.py
+$PYTHON_BIN api.py

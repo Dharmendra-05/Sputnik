@@ -4,6 +4,16 @@ from pathlib import Path
 # === Target ===
 ROOT_URL = "https://www.iiitm.ac.in"
 ALLOWED_DOMAINS = ["www.iiitm.ac.in", "iiitm.ac.in"]
+BLOCKED_DOMAINS = ["old.iiitm.ac.in"]
+
+# Non-HTML binary extensions and asset formats that must not be queued as web pages
+IGNORED_EXTENSIONS = {
+    ".doc", ".docx", ".xls", ".xlsx", ".ppt", ".pptx",
+    ".jpg", ".jpeg", ".png", ".gif", ".svg", ".webp", ".ico",
+    ".zip", ".tar", ".gz", ".rar", ".7z",
+    ".mp3", ".mp4", ".avi", ".mov",
+    ".kvarya",
+}
 
 # === Rate Limiting ===
 MIN_DELAY_SECONDS = 2.0

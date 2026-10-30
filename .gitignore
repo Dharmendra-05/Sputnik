@@ -22,7 +22,8 @@ env/
 .env
 *.env
 
-# Data - track datasets as requested
+# Data
+data/raw/
 # Models - these are too large for GitHub
 models/*.bin
 models/*.pt

@@ -61,17 +61,40 @@ CATEGORY_RULES: dict[str, list[str]] = {
 BOILERPLATE_PATTERNS = [
     r"^IIITM\s+Gwalior\s*$",
     r"^Home\s*$",
+    r"^Search\s*$",
+    r"^[×✕❮❯‹›+−●•▲▼*#]$",
+    r"^[.,;:!?\-–—_/\\]+$",
+    r"^Your browser does not support the video tag\.$",
     r"^Skip\s+to\s+main\s+content\s*$",
     r"^Navigation\s*$",
     r"^Menu\s*$",
     r"^Contact\s+Us\s*$",
     r"^Quick\s+Links\s*$",
     r"^Copyright\s*©.*$",
+    r"^©\s*\d{4}.*$",
     r"^All\s+Rights\s+Reserved.*$",
     r"^Phone:\s*\+?[\d\s-]+$",
     r"^Email:\s*[\w\.-]+@[\w\.-]+$",
     r"^Designed\s+and\s+Developed\s+by.*$",
     r"^Follow\s+Us\s+On.*$",
+    r"^Know\s+More\s*$",
+    r"^Read\s+More\s*$",
+    r"^Click\s+Here.*$",
+    r"^View\s+More\s*$",
+    r"^View\s+All\s*$",
+    r"^View\s+Details\s*$",
+    r"^View\s*/\s*Download.*$",
+    r"^Download.*$",
+    r"^Apply\s+Now\s*$",
+    r"^Meet\s+the\s+Team\s*$",
+    r"^Data\s+Not\s+Found\s*$",
+    r"^Team\s+Data\s+Not\s+Found\s*$",
+    r"^No\s+Data\s+Available\s*$",
+    r"^Not\s+Available\s*$",
+    r"^Map\s+Location\s*$",
+    r"^Attachment\s*$",
+    r"^Status\s*$",
+    r"^Active\s*$",
 ]
 
 
@@ -137,7 +160,7 @@ def clean_scraped_corpus(
                 for entry in log_data:
                     txt_path = entry.get("text_file", "")
                     if txt_path:
-                        fname = Path(txt_path).name
+                        fname = txt_path.replace("\\", "/").split("/")[-1]
                         url_map[fname] = entry.get("url", "")
         except Exception as e:
             logger.warning(f"Could not parse scrape log: {e}")
