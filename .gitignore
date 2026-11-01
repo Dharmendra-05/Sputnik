@@ -22,13 +22,16 @@ env/
 .env
 *.env
 
-# Data
-data/raw/
-data/interim/
-data/processed/
-data/archive/
-data/resources/
-!data/resources/iiitm_campus_clean.geojson
+# Data lifecycle
+# Raw crawl dumps & archive backups: preserve folder structure via .gitkeep only
+data/raw/**
+!data/raw/**/
+!data/raw/**/.gitkeep
+
+data/archive/**
+!data/archive/**/
+!data/archive/**/.gitkeep
+
 data/scraped_pdfs
 
 # Models - these are too large for GitHub
