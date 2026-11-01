@@ -66,12 +66,27 @@ def create_app() -> FastAPI:
 
     app.include_router(router)
 
+    from fastapi.staticfiles import StaticFiles
+    from fastapi.responses import HTMLResponse, FileResponse
+
+    static_dir = Path(__file__).resolve().parent / "static"
+    if static_dir.exists():
+        app.mount("/static", StaticFiles(directory=str(static_dir)), name="static")
+
+    @app.get("/map", response_class=HTMLResponse, tags=["Navigation"])
+    def campus_map_page():
+        """Serves the interactive Leaflet satellite campus map."""
+        map_file = static_dir / "campus_map.html"
+        if map_file.exists():
+            return FileResponse(map_file)
+        return HTMLResponse("<h1>Campus map file not found.</h1>", status_code=404)
+
     @app.get("/", tags=["Root"])
     def root():
         return {
             "name": "Sputnik ABV-IIITM Gwalior Campus Companion API",
             "status": "online",
-            "endpoints": ["/api/health", "/api/chat", "/api/navigate", "/api/landmarks"],
+            "endpoints": ["/api/health", "/api/chat", "/api/navigate", "/api/landmarks", "/map", "/api/map/geojson"],
             "docs": "/docs",
         }
 
