@@ -1,10 +1,11 @@
-\chapter{Web Data Harvesting and Crawler Engine (Chapter 2)}
+\chapter[Web Data Harvesting Engine]{}
 \label{app:crawler}
 
 The web data harvesting subsystem implements an ethically compliant, resumable Breadth-First Search (BFS) crawler equipped with TCP timeout protection, dead subdomain gating, and multi-threaded PDF streaming.
 
-\section{Listing A.1: Scraper Configuration and Domain Blacklisting (\texttt{config.py})}
-\begin{lstlisting}[language=Python, caption={Scraper Configuration and Domain Blacklist (src/sputnik/scraper/config.py)}]
+\section{- \texttt{config.py}}
+\label{sec:code_config}
+\begin{lstlisting}[language=Python, caption={\texttt{src/sputnik/scraper/config.py}}]
 """Scraper configuration constants and domain isolation fences."""
 from pathlib import Path
 
@@ -53,8 +54,10 @@ MAX_PAGES = 2500
 MAX_PDF_SIZE_MB = 50
 \end{lstlisting}
 
-\section{Listing A.2: Resumable BFS Crawler Core and HTTP Ingestion (\texttt{crawler.py})}
-\begin{lstlisting}[language=Python, caption={Resumable BFS Crawler Loop and Error Triage (src/sputnik/scraper/crawler.py)}]
+\clearpage
+\section{- \texttt{crawler.py}}
+\label{sec:code_crawler}
+\begin{lstlisting}[language=Python, caption={\texttt{src/sputnik/scraper/crawler.py}}]
 """Sputnik Web Scraper -- Resumable BFS Academic Crawler."""
 import json, time, random, logging, requests
 from collections import deque
@@ -141,8 +144,9 @@ def crawl_bfs(start_url=ROOT_URL, max_pages=MAX_PAGES):
         time.sleep(delay)
 \end{lstlisting}
 
-\section{Listing A.3: URL Normalization and Domain Gating Utilities (\texttt{utils.py})}
-\begin{lstlisting}[language=Python, caption={URL Normalization and Domain Whitelist/Blacklist Utilities (src/sputnik/scraper/utils.py)}]
+\section{- \texttt{utils.py}}
+\label{sec:code_utils}
+\begin{lstlisting}[language=Python, caption={\texttt{src/sputnik/scraper/utils.py}}]
 """URL normalization and domain validation utilities."""
 import re, hashlib
 from urllib.parse import urljoin, urlparse
@@ -150,48 +154,37 @@ from src.sputnik.scraper.config import BLOCKED_DOMAINS, IGNORED_EXTENSIONS
 
 def normalize_url(url: str, base_url: str = "") -> str:
     """Canonicalize URLs, reject blocked hosts, and strip query fragments."""
-    if not url or not isinstance(url, str):
-        return ""
+    if not url or not isinstance(url, str): return ""
     url = url.strip().strip("'\"")
-    if base_url:
-        url = urljoin(base_url, url)
+    if base_url: url = urljoin(base_url, url)
     parsed = urlparse(url)
-    if parsed.scheme not in ("http", "https"):
-        return ""
+    if parsed.scheme not in ("http", "https"): return ""
     host = parsed.hostname.lower() if parsed.hostname else ""
-    if host == "iiitm.ac.in":
-        host = "www.iiitm.ac.in"
-    # Proactively reject dead legacy subdomains
-    if host in BLOCKED_DOMAINS or host.startswith("old."):
-        return ""
-    path = parsed.path.strip()
-    path = re.sub(r"/+", "/", path)  # Collapse consecutive slashes
-    if path.startswith("/index.php/"):
-        path = path[len("/index.php"):]
-    elif path == "/index.php":
-        path = "/"
+    if host == "iiitm.ac.in": host = "www.iiitm.ac.in"
+    if host in BLOCKED_DOMAINS or host.startswith("old."): return ""
+    path = re.sub(r"/+", "/", parsed.path.strip())
+    if path.startswith("/index.php/"): path = path[len("/index.php"):]
+    elif path == "/index.php": path = "/"
     ext = "." + path.rsplit(".", 1)[-1].lower() if "." in path else ""
-    if ext in IGNORED_EXTENSIONS:
-        return ""
+    if ext in IGNORED_EXTENSIONS: return ""
     return f"https://{host}{path}"
 
 def url_to_filename(url: str) -> str:
     """Generate deterministic, collision-free filename using URL hash."""
     url_hash = hashlib.md5(url.encode("utf-8")).hexdigest()[:8]
-    slug = re.sub(
-        r"[^\w\-]", "_",
-        url.replace("https://", "").replace("http://", "")
-    )[:80]
+    slug = re.sub(r"[^\w\-]", "_", url.replace("https://", "").replace("http://", ""))[:80]
     return f"{slug}_{url_hash}"
 \end{lstlisting}
 
-\chapter{Data Preprocessing and Cleaning Engine (Chapter 3)}
+\clearpage
+\chapter[Data Preprocessing and Cleaning Engine]{}
 \label{app:preprocessing}
 
 The data preprocessing subsystem handles DOM noise excision, multi-section page decomposition, multimodal PDF extraction with Tesseract OCR fallback, table verbalization, and cryptographic SHA-256 deduplication.
 
-\section{Listing B.1: DOM Boilerplate Purge and Section Segregation (\texttt{segregate\_html\_sections.py})}
-\begin{lstlisting}[language=Python, caption={DOM Boilerplate Removal and Topic Section Decomposition (scripts/segregate\_html\_sections.py)}]
+\section{- \texttt{segregate\_html\_sections.py}}
+\label{sec:code_segregate}
+\begin{lstlisting}[language=Python, caption={\texttt{scripts/segregate\_html\_sections.py}}]
 """DOM Boilerplate Purge & Multi-Section Web Page Segregation."""
 import re
 from pathlib import Path
@@ -233,8 +226,10 @@ def clean_html_document(html_content: str) -> str:
     return "\n".join(cleaned_lines)
 \end{lstlisting}
 
-\section{Listing B.2: Multimodal PDF Text and Tabular Extraction with OCR Fallback (\texttt{extract\_pdf\_texts\_and\_tables.py})}
-\begin{lstlisting}[language=Python, caption={Multimodal PDF Text, Scanned Page OCR, and Table Extraction (scripts/extract\_pdf\_texts\_and\_tables.py)}]
+\clearpage
+\section{- \texttt{extract\_pdf\_texts\_and\_tables.py}}
+\label{sec:code_extract_pdf}
+\begin{lstlisting}[language=Python, caption={\texttt{scripts/extract\_pdf\_texts\_and\_tables.py}}]
 """Multimodal PDF Text & Tabular Extraction with OCR Fallback."""
 import subprocess, tempfile, os, re
 from pathlib import Path
@@ -276,8 +271,9 @@ def extract_pdf_page_text(pdf_path: Path, page_num: int) -> str:
 \end{lstlisting}
 
 \clearpage
-\section{Listing B.3: Corpus Aggregation, SHA-256 Deduplication, and Table Verbalization (\texttt{build\_interim\_datasets.py})}
-\begin{lstlisting}[language=Python, caption={Corpus Synthesis, SHA-256 Deduplication, and Table Verbalization (scripts/build\_interim\_datasets.py)}]
+\section{- \texttt{build\_interim\_datasets.py}}
+\label{sec:code_build_interim}
+\begin{lstlisting}[language=Python, caption={\texttt{scripts/build\_interim\_datasets.py}}]
 """Corpus Synthesis, SHA-256 Deduplication & Dual Table Verbalization."""
 import hashlib, json, re, unicodedata, csv
 from pathlib import Path
@@ -325,11 +321,15 @@ def deduplicate_and_chunk(text: str, seen_hashes: set,
     return chunks
 \end{lstlisting}
 
-\chapter{Mathematical Feature Extraction Engine (Chapter 4)}
+\clearpage
+\chapter[Mathematical Feature Extraction Engine]{}
 \label{app:features}
 
-\section{Listing C.1: Continuous Linguistic Metrics and Feature Extraction (\texttt{feature\_extractor.py})}
-\begin{lstlisting}[language=Python, caption={Continuous Linguistic Metrics and Domain Keyword Extraction (src/sputnik/preprocessing/feature\_extractor.py)}]
+The mathematical feature extraction engine transforms natural language passages into 73-dimensional continuous feature vectors combining linguistic measurements, domain keyword densities, and sublinear TF-IDF weights.
+
+\section{- \texttt{feature\_extractor.py}}
+\label{sec:code_feature_extractor}
+\begin{lstlisting}[language=Python, caption={\texttt{src/sputnik/preprocessing/feature\_extractor.py}}]
 import numpy as np
 import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -363,11 +363,15 @@ def compute_keyword_densities(text: str, domain_ontologies: dict) -> dict:
     return densities
 \end{lstlisting}
 
-\chapter{Supervised Model Training and Evaluation Suite (Chapters 6--7)}
+\clearpage
+\chapter[Supervised Model Training and Evaluation Suite]{}
 \label{app:models}
 
-\section{Listing D.1: Supervised Model Benchmarking and 5-Fold Cross-Validation (\texttt{train\_models.py})}
-\begin{lstlisting}[language=Python, caption={Supervised Model Benchmarking and 5-Fold Stratified Cross-Validation (src/sputnik/ml/train\_models.py)}]
+The supervised model training suite benchmarks ten machine learning algorithms using Stratified 5-Fold Cross-Validation, evaluating accuracy, precision, recall, and macro F1 metrics.
+
+\section{- \texttt{train\_models.py}}
+\label{sec:code_train_models}
+\begin{lstlisting}[language=Python, caption={\texttt{src/sputnik/ml/train\_models.py}}]
 from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import (
     GradientBoostingClassifier, RandomForestClassifier, VotingClassifier
@@ -414,11 +418,15 @@ def train_campus_classifiers(X_train, y_train, X_test, y_test):
     return pd.DataFrame(benchmark_results).sort_values("Accuracy", ascending=False)
 \end{lstlisting}
 
-\chapter{Campus Topological Dijkstra Router (Chapter 9)}
+\clearpage
+\chapter[Campus Topological Dijkstra Router]{}
 \label{app:navigation}
 
-\section{Listing E.1: Campus Topological Graph and Dijkstra Shortest Path Navigation (\texttt{router.py})}
-\begin{lstlisting}[language=Python, caption={Campus Topological Graph and Dijkstra Shortest Path Navigation (src/sputnik/navigation/router.py)}]
+The campus navigation engine models the physical campus as a weighted topological graph and executes Dijkstra's shortest-path algorithm to generate optimal pedestrian routes and walking times.
+
+\section{- \texttt{router.py}}
+\label{sec:code_router}
+\begin{lstlisting}[language=Python, caption={\texttt{src/sputnik/navigation/router.py}}]
 import heapq
 
 def find_shortest_campus_path(graph: dict, origin: str, destination: str):

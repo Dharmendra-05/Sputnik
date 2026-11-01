@@ -141,6 +141,16 @@
 % Appendices
 \clearpage
 \appendix
+\renewcommand{\thesection}{\thechapter\arabic{section}}
+\renewcommand{\thelstlisting}{\thechapter\arabic{lstlisting}}
+\titleformat{\chapter}[block]
+  {\normalfont\huge\bfseries\raggedright}{\chaptertitlename\ \thechapter}{0pt}{}
+\titlespacing*{\chapter}{0pt}{0pt}{14pt}
+
+\titleformat{\section}
+  {\normalfont\large\bfseries\raggedright}{\thesection}{0.5em}{}
+\titlespacing*{\section}{0pt}{14pt}{8pt}
+
 \input{appendices/code_listings.tex}
 
 % Literature References & Bibliography
