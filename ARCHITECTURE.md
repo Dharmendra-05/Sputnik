@@ -55,17 +55,17 @@ Sputnik/
 ├── README.md                 # Primary project overview, setup & benchmark guide
 │
 ├── data/                     # Multimodal data lifecycle stages
-│   ├── raw/                  # Crawled HTML, extracted texts, renamed PDFs, tables
-│   ├── interim/              # Normalized, segregated & verbalized interim datasets
+│   ├── raw/                  # Crawled HTML, texts, PDFs & tables (structure tracked via .gitkeep)
+│   ├── interim/              # Normalized, segregated & verbalized interim datasets (tracked)
 │   │   ├── web_sections.json        # 1,453 segregated web sections
 │   │   ├── pdf_documents.json       # 15,552 cleaned PDF document passages
 │   │   ├── extracted_tables.json    # 3,458 dual Markdown + verbalized tables
 │   │   └── cleaned_corpus.json      # 20,463 unified master corpus passages
-│   ├── processed/            # Tabular ML feature matrix (gitignored)
+│   ├── processed/            # Tabular ML feature matrix (tracked)
 │   │   ├── sputnik_ml_dataset.csv   # 20,463 rows × 76 columns, 0 nulls
 │   │   └── label_mapping.json       # Mapping of target classes {0..4}
-│   ├── resources/            # Fixed runtime dependencies (e.g. tessdata OCR)
-│   └── archive/              # Historical raw crawl backups
+│   ├── resources/            # Fixed runtime dependencies & vector maps (tracked)
+│   └── archive/              # Historical raw crawl backups (structure tracked via .gitkeep)
 │
 ├── models/                   # Serialized production ML models (*.joblib)
 ├── notebooks/                # Comprehensive student ML pipeline notebook (.ipynb)
