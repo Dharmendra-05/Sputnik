@@ -1,92 +1,163 @@
 \chapter{Supervised Classification \& Ensemble Architectures}
+\label{chap:supervised_classification}
 
 \section{Overview of Model Selection}
-To classify student and faculty queries into the five target campus domains, we evaluated ten distinct supervised learning algorithms spanning linear models, non-parametric tree ensembles, instance-based classifiers, margin-based separators, and multi-model consensus ensembles.
+\label{sec:model_selection}
 
-Figure~\ref{fig:ml_pipeline_flowchart} illustrates the complete machine learning engineering pipeline, illustrating dataset stratification, feature normalization, multi-model benchmarking, ensemble aggregation, and unsupervised PCA K-Map clustering.
+While unsupervised clustering in Chapter~5 revealed the broad structural shape of our dataset, operational query routing requires precise, reliable category assignments. In this chapter, we evaluate ten supervised learning models spanning linear classifiers, decision trees, nearest neighbors, maximum-margin hyperplanes, and multi-model ensemble architectures.
 
-\begin{figure}[H]
+Each model is trained to classify incoming campus text passages into one of the five canonical operational categories: \textit{Academics \& Curriculum}, \textit{Administration \& Governance}, \textit{Admissions \& Careers}, \textit{Campus Facilities \& Hostels}, and \textit{Events \& Notices}.
+
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=\textwidth]{assets/ml_pipeline_flowchart.png}
-    \caption{Supervised Model Benchmarking, Ensemble Aggregation, and 2D PCA K-Map Clustering Pipeline.}
+    \caption{Supervised classification and benchmarking pipeline: the 20,463 passages are divided into stratified training (80\%) and holdout test (20\%) splits, transformed into 73-dimensional standardized vectors, and evaluated across ten distinct model architectures.}
     \label{fig:ml_pipeline_flowchart}
 \end{figure}
 
+%% ── §6.2 Multinomial Logistic Regression ──────────────────────────────────────
+
 \section{Multinomial Logistic Regression}
-Multinomial Logistic Regression generalizes binary logistic regression to $K=5$ classes using the normalized exponential (softmax) link function:
+\label{sec:logistic_regression}
+
+Multinomial Logistic Regression is a linear probabilistic model that generalizes binary logistic regression to five classes. For an input feature vector $\vec{x} \in \mathbb{R}^{73}$, the model calculates a linear score for each class $k \in \{1, \dots, 5\}$:
 \begin{equation}
-    P(y = k \mid \vec{x}) = \frac{\exp(\vec{w}_k^\top \vec{x} + b_k)}{\sum_{j=1}^K \exp(\vec{w}_j^\top \vec{x} + b_j)}
+    z_k = \vec{w}_k^\top \vec{x} + b_k
 \end{equation}
-The model weights are learned by minimizing the regularized negative log-likelihood (cross-entropy loss) with an $L_2$ Tikhonov penalty:
+where $\vec{w}_k$ is the weight vector and $b_k$ is the bias term for class $k$. These raw scores are then converted into calibrated probabilities using the \hyperlink{glo:softmax}{\textbf{Softmax function}}:
 \begin{equation}
-    \mathcal{L}(\mathbf{W}) = -\sum_{i=1}^N \sum_{k=1}^K \mathbb{I}(y_i = k) \log P(y_i = k \mid \vec{x}_i) + \frac{1}{2C} \sum_{k=1}^K ||\vec{w}_k||_2^2
+    P(y = k \mid \vec{x}) = \frac{\exp(\vec{w}_k^\top \vec{x} + b_k)}{\sum_{j=1}^5 \exp(\vec{w}_j^\top \vec{x} + b_j)}
 \end{equation}
-Optimization was executed using the quasi-Newton Broyden-Fletcher-Goldfarb-Shanno (L-BFGS) solver with maximum iterations set to $1000$.
+
+To determine the weights, the model minimizes the multi-class cross-entropy loss augmented with an $L_2$ regularization penalty (ridge penalty) parameterized by $C=1.0$:
+\begin{equation}
+    \mathcal{L}(\mathbf{W}) = -\sum_{i=1}^N \sum_{k=1}^5 \mathbb{I}(y_i = k) \log P(y_i = k \mid \vec{x}_i) + \frac{1}{2C} \sum_{k=1}^5 \|\vec{w}_k\|_2^2
+\end{equation}
+The $L_2$ penalty discourages disproportionately large weights, keeping the model robust against collinearity among adjacent TF-IDF features. Optimization is performed using the quasi-Newton L-BFGS solver with up to 1,000 iterations.
+
+Because inference requires only matrix-vector dot products, Multinomial Logistic Regression executes in under 1.2~ms per document while achieving an authentic test accuracy of \textbf{87.91\%} and a 5-fold cross-validation score of \textbf{88.49\%}.
+
+%% ── §6.3 Decision Tree Classifier ─────────────────────────────────────────────
 
 \section{Decision Tree Classifier}
-Decision trees construct a hierarchical partition of the feature space through recursive binary splitting. At each internal node $m$, the algorithm selects the feature $j$ and split threshold $\theta$ that maximizes the reduction in Gini Impurity $I_G(m)$:
+\label{sec:decision_tree}
+
+A Decision Tree classifies documents by asking a series of hierarchical, threshold-based questions about individual feature values. Starting at the root node, each document traverses downward along branches based on whether its feature values are above or below a chosen split point, until reaching a terminal leaf node that assigns the predicted class.
+
+At each internal node $m$, the tree algorithm evaluates all 73 features to find the split threshold $\theta$ that maximizes the reduction in \hyperlink{glo:gini}{\textbf{Gini Impurity}}:
 \begin{equation}
-    I_G(m) = 1 - \sum_{k=1}^K p_{mk}^2
+    I_G(m) = 1 - \sum_{k=1}^5 p_{mk}^2
 \end{equation}
+where $p_{mk}$ represents the proportion of training passages at node $m$ that belong to class $k$. A completely pure node containing only one class has $I_G = 0$. The impurity reduction gained by splitting node $m$ into left child $m_L$ and right child $m_R$ is computed as:
 \begin{equation}
     \Delta I_G(m, j, \theta) = I_G(m) - \frac{N_L}{N_m} I_G(m_L) - \frac{N_R}{N_m} I_G(m_R)
 \end{equation}
-To prevent catastrophic overfitting on small text fragments, tree growth was regularized by constraining maximum tree depth ($\text{max\_depth} = 10$) and minimum sample split thresholds ($\text{min\_samples\_split} = 4$).
 
-\begin{figure}[htbp]
+If unrestrained, a decision tree will continue splitting until every training sample is isolated into its own leaf, resulting in severe overfitting. To ensure generalization across unseen campus text, we restrict tree growth with two explicit regularization limits: a maximum tree depth of 10 ($\mathtt{max\_depth}=10$) and a minimum requirement of 4 samples to permit a node split ($\mathtt{min\_samples\_split}=4$).
+
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=\textwidth]{assets/decision_tree_visualization.png}
-    \caption{Interpretable Decision Tree Hierarchy (Top 3 Levels) for Campus Query Classification. Each node displays the chosen feature split condition, Gini impurity, sample count, class distribution, and dominant predicted campus domain.}
+    \caption{Interpretable Decision Tree Hierarchy (top 3 levels). Each node displays the chosen feature threshold, Gini impurity, sample count, class distribution, and dominant predicted campus category.}
     \label{fig:decision_tree_viz}
 \end{figure}
 
-Figure~\ref{fig:decision_tree_viz} illustrates the trained decision hierarchy across the top three levels. The root split leverages high-signal campus life keyword density ($\text{kw\_campus\_life} \le \theta$), cleanly isolating residential, hostel, and sports inquiries from academic and administrative domains. Subsequent branch levels evaluate admission terminology density ($\text{kw\_admissions}$) and key TF-IDF unigram frequencies, demonstrating how the recursive tree structure achieves $89.33\%$ test accuracy while providing direct white-box interpretability for each classification path.
+As shown in the hierarchy, the tree's primary splits leverage high-density domain keyword signals and structural digit counts, rapidly separating administrative announcements and fee schedules from academic syllabi. This transparent rule structure yields a high test accuracy of \textbf{92.77\%} and a 5-fold cross-validation score of \textbf{91.96\%}, while offering direct interpretability for institutional audits.
 
+%% ── §6.4 Random Forest Classifier ─────────────────────────────────────────────
 
 \section{Random Forest Classifier}
-Random Forests mitigate the high variance of individual decision trees by constructing an ensemble of $B=100$ de-correlated trees $\{\mathcal{T}_b\}_{b=1}^B$. Each tree is trained on an independent bootstrap sample $\mathcal{D}_b$ drawn with replacement from the training set. At each split, a random subset of features $m = \sqrt{D} \approx 8$ is evaluated. Final class predictions are aggregated via majority voting:
+\label{sec:random_forest}
+
+While a single decision tree is transparent, individual trees are prone to variance and sensitive to small changes in training data. The Random Forest algorithm resolves this by constructing an ensemble of $B=100$ de-correlated decision trees $\{\mathcal{T}_b\}_{b=1}^B$.
+
+To make the individual trees distinct from one another, two sources of randomness are introduced during training:
+\begin{enumerate}
+    \item \textbf{Bootstrap Sampling}: Each tree is trained on an independently drawn bootstrap sample $\mathcal{D}_b$ of size $N$, sampled with replacement from the training set. Approximately 63.2\% of unique passages appear in any given tree's training set, with the remainder forming an out-of-bag validation subset.
+    \item \textbf{Random Feature Subsets}: At each node split, the tree is only permitted to choose from a randomly sampled subset of $m \approx \sqrt{D} = \sqrt{73} \approx 8$ features, preventing dominant keyword features from appearing as the root split in every tree.
+\end{enumerate}
+
+To classify a new query, all 100 trees cast independent votes, and the forest selects the plurality winner:
 \begin{equation}
-    \hat{y}_{\text{RF}}(\vec{x}) = \text{mode} \left( \{\mathcal{T}_b(\vec{x})\}_{b=1}^B \right)
+    \hat{y}_{\text{RF}}(\vec{x}) = \text{mode}\left(\{\mathcal{T}_b(\vec{x})\}_{b=1}^{100}\right)
 \end{equation}
+
+With $\mathtt{max\_depth}=14$ and $\mathtt{min\_samples\_split}=3$, the Random Forest achieves \textbf{93.01\%} test accuracy and a high precision of \textbf{0.9556}, significantly improving stability over individual decision trees.
+
+%% ── §6.5 K-Nearest Neighbors ──────────────────────────────────────────────────
 
 \section{$K$-Nearest Neighbors (KNN)}
-$K$-Nearest Neighbors is an instance-based non-parametric classifier. Given a test query vector $\vec{x}_*$, KNN identifies the $K$ closest training vectors under standard Euclidean distance:
+\label{sec:knn}
+
+Unlike eager learners that fit mathematical weights during training, $K$-Nearest Neighbors is an instance-based (memory-based) non-parametric classifier. During training, it simply indexes the standardized training vectors in memory.
+
+When an unseen passage vector $\vec{x}_*$ arrives, KNN computes its Euclidean distance to all stored training vectors:
 \begin{equation}
-    d(\vec{x}_*, \vec{x}_i) = \sqrt{\sum_{j=1}^D (x_{*,j} - x_{i,j})^2}
+    d(\vec{x}_*, \vec{x}_i) = \sqrt{\sum_{j=1}^{73} (x_{*,j} - x_{i,j})^2}
 \end{equation}
-Class assignment is computed via distance-weighted voting:
+and identifies the set $\mathcal{N}_K(\vec{x}_*)$ containing the $K=5$ closest training passages.
+
+Rather than relying on a simple majority vote, Sputnik applies \textbf{distance-weighted voting}. Closer neighbors exert a proportionally stronger influence on the predicted category probability:
 \begin{equation}
-    P(y = k \mid \vec{x}_*) = \frac{\sum_{i \in \mathcal{N}_K(\vec{x}_*)} w_i \, \mathbb{I}(y_i = k)}{\sum_{i \in \mathcal{N}_K(\vec{x}_*)} w_i}, \quad w_i = \frac{1}{d(\vec{x}_*, \vec{x}_i) + \epsilon}
+    P(y = k \mid \vec{x}_*) = \frac{\sum_{i \in \mathcal{N}_K(\vec{x}_*)} w_i \, \mathbb{I}(y_i = k)}{\sum_{i \in \mathcal{N}_K(\vec{x}_*)} w_i}, \qquad w_i = \frac{1}{d(\vec{x}_*, \vec{x}_i) + \epsilon}
 \end{equation}
+where $\epsilon = 10^{-6}$ prevents zero-division for exact passage matches. Distance-weighted KNN achieves \textbf{89.13\%} test accuracy and a 5-fold cross-validation accuracy of \textbf{89.20\%}.
+
+%% ── §6.6 Support Vector Machines ──────────────────────────────────────────────
 
 \section{Support Vector Machines (SVM)}
-Support Vector Machines construct optimal separating hyperplanes that maximize the margin between support vectors across class boundaries:
+\label{sec:svm}
+
+A \hyperlink{glo:svm}{\textbf{Support Vector Machine}} searches for the decision boundary (hyperplane) that separates classes with the maximum possible geometric margin. The boundary is defined exclusively by the subset of critical training points closest to the separation threshold (termed the \emph{support vectors}).
+
+For a multi-class problem with slack variables $\xi_i$ to allow for soft margins around overlapping text samples, the objective function is:
 \begin{equation}
-    \min_{\vec{w}, b, \vec{\xi}} \frac{1}{2} ||\vec{w}||_2^2 + C \sum_{i=1}^N \xi_i \quad \text{s.t.} \quad y_i (\vec{w}^\top \phi(\vec{x}_i) + b) \ge 1 - \xi_i, \quad \xi_i \ge 0
+    \min_{\vec{w}, b, \vec{\xi}} \frac{1}{2} \|\vec{w}\|_2^2 + C \sum_{i=1}^N \xi_i \quad \text{subject to} \quad y_i(\vec{w}^\top \phi(\vec{x}_i) + b) \ge 1 - \xi_i, \quad \xi_i \ge 0
 \end{equation}
-We evaluated both:
+where $C=1.0$ controls the trade-off between maximizing margin width and penalizing margin violations. Calibrated class probability outputs are generated via Platt scaling with 3-fold internal calibration. We benchmarked two variants:
+
 \begin{itemize}
-    \item \textbf{Linear SVM}: $\phi(\vec{x}) = \vec{x}$, providing efficient linear decision boundaries across high-dimensional TF-IDF vectors.
-    \item \textbf{Non-linear RBF SVM}: Employs the Radial Basis Function kernel:
+    \item \textbf{Linear SVM}: Uses the identity transformation $\phi(\vec{x}) = \vec{x}$. Linear boundaries are computationally fast and well-suited for high-dimensional feature spaces, achieving \textbf{87.56\%} test accuracy.
+    \item \textbf{Non-linear RBF SVM}: Employs the \hyperlink{glo:rbf_kernel}{\textbf{Radial Basis Function (RBF) Kernel}}:
     \begin{equation}
-        K(\vec{x}_i, \vec{x}_j) = \exp(-\gamma ||\vec{x}_i - \vec{x}_j||^2), \quad \gamma = \frac{1}{D \cdot \text{Var}(X)}
+        K(\vec{x}_i, \vec{x}_j) = \exp\left(-\gamma \|\vec{x}_i - \vec{x}_j\|^2\right), \qquad \gamma = \frac{1}{73 \cdot \text{Var}(X)}
     \end{equation}
+    The RBF kernel measures similarity based on Euclidean distance, implicitly projecting vectors into an infinite-dimensional space to separate non-linear distributions. This lifts test accuracy to \textbf{91.30\%} and 5-fold CV to \textbf{91.73\%}.
 \end{itemize}
 
+%% ── §6.7 Ensemble Learning Architectures ──────────────────────────────────────
+
 \section{Ensemble Learning Architectures}
-We explored three distinct multi-model combination paradigms:
-\begin{enumerate}
-    \item \textbf{Soft Voting Classifier}: Aggregates predicted posterior class probabilities across heterogeneous learners:
+\label{sec:ensembles}
+
+To surpass the limitations of any individual model, we implemented three distinct multi-model combination strategies:
+
+\subsection{Soft and Hard Voting Classifiers}
+Voting ensembles pool predictions across heterogeneous model families: Logistic Regression (linear), Random Forest (tree-based), and KNN (distance-based).
+\begin{itemize}
+    \item \textbf{Soft Voting}: Averages the predicted class probability distributions across the three models:
     \begin{equation}
-        P_{\text{ensemble}}(y = k \mid \vec{x}) = \frac{1}{M} \sum_{m=1}^M P_m(y = k \mid \vec{x})
+        P_{\text{soft}}(y = k \mid \vec{x}) = \frac{1}{3}\left[P_{\text{LR}}(y = k) + P_{\text{RF}}(y = k) + P_{\text{KNN}}(y = k)\right]
     \end{equation}
-    combining Logistic Regression, Random Forest, and KNN.
-    
-    \item \textbf{Bagging Classifier}: Bootstrap aggregating across 40 randomized decision trees to minimize estimation variance.
-    
-    \item \textbf{Gradient Boosting Classifier}: Builds an additive model in a forward stage-wise manner by fitting shallow decision tree regressors to pseudo-residuals (negative gradient of the multi-class cross-entropy loss):
-    \begin{equation}
-        F_m(\vec{x}) = F_{m-1}(\vec{x}) + \eta \sum_{j=1}^{J_m} \gamma_{jm} \mathbb{I}(\vec{x} \in R_{jm})
-    \end{equation}
-    with learning rate $\eta = 0.1$ and 80 boosting estimators.
-\end{enumerate}
+    This strategy balances confidence across distinct inductive biases, achieving \textbf{92.13\%} test accuracy and a stable \textbf{92.49\%} 5-fold CV score.
+    \item \textbf{Hard Voting}: Tallies discrete class predictions from each model and chooses the majority category, achieving \textbf{91.94\%} test accuracy.
+\end{itemize}
+
+\subsection{Bootstrap Aggregating (Bagging)}
+The \hyperlink{glo:bagging}{\textbf{Bagging}} classifier constructs 40 decision trees ($\mathtt{max\_depth}=10$), each trained on a distinct bootstrap sample of the dataset. Aggregating their predictions by majority voting dampens the variance of individual trees, attaining an outstanding \textbf{93.26\%} test accuracy and a balanced weighted F1-score of \textbf{0.9306}.
+
+\subsection{Gradient Boosting Classifier}
+\hyperlink{glo:gradient_boosting}{\textbf{Gradient Boosting}} trains decision trees sequentially rather than in parallel. Each successive tree $m$ is fitted to predict the pseudo-residuals (negative gradient of the multi-class log-loss) left behind by the existing ensemble $F_{m-1}(\vec{x})$:
+\begin{equation}
+    F_m(\vec{x}) = F_{m-1}(\vec{x}) + \eta \sum_{j=1}^{J_m} \gamma_{jm} \, \mathbb{I}(\vec{x} \in R_{jm})
+\end{equation}
+where $\eta = 0.1$ is the learning rate (shrinkage factor) and $R_{jm}$ represents the terminal leaf regions of the $m$-th tree with maximum depth 4.
+
+By repeatedly concentrating subsequent trees on previously misclassified passages (such as subtle distinctions between fee notices and scholarship announcements), Gradient Boosting achieves the highest overall benchmark performance on the Sputnik corpus: \textbf{93.26\%} test accuracy, a top macro F1-score of \textbf{0.8533}, and a peak 5-fold cross-validation accuracy of \textbf{93.85\% $\pm$ 0.002}.
+
+%% ── §6.8 Summary ─────────────────────────────────────────────────────────────
+
+\section{Chapter Summary}
+\label{sec:supervised_summary}
+
+In this chapter, ten supervised learning architectures were engineered and benchmarked on the 20,463-passage corpus. The models span linear equations, instance matching, decision trees, support vector margins, and multi-model consensus. Ensemble techniques, specifically Gradient Boosting and Bagging, delivered the highest predictive accuracy (93.26\%), while Multinomial Logistic Regression and Decision Trees demonstrated strong computational efficiency and direct interpretability. Chapter~7 presents a detailed comparative analysis of these results, including confusion matrix diagnostics and per-class error breakdowns.

@@ -1,59 +1,142 @@
 \chapter{Unsupervised Clustering \& 2D PCA K-Map Analysis}
+\label{chap:clustering}
 
-\section{Mathematical Formulation of $K$-Means Clustering}
-Before training supervised classifiers, we investigate the intrinsic geometric structure of the campus feature space using unsupervised learning. The $K$-Means algorithm partitions $N$ observations $\{\vec{x}_1, \dots, \vec{x}_N\} \subset \mathbb{R}^D$ into $K$ disjoint Voronoi clusters $\mathcal{S} = \{S_1, \dots, S_K\}$ by minimizing the Within-Cluster Sum of Squares (WCSS / Inertia):
+Before training supervised models with predefined category tags, we first explore whether the text data naturally groups itself based purely on mathematical similarity. In this chapter, we apply $K$-Means clustering to the 73-dimensional feature space and visualize the resulting document distribution using a two-dimensional Principal Component Analysis (PCA) projection, termed the \textbf{K-Map}.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth]{assets/06_unsupervised_kmap_clustering.png}
+    \caption{Overview of the unsupervised clustering pipeline: the 73-dimensional standardized matrix is evaluated across multiple cluster counts ($K \in [2, 8]$), optimal centroids are fitted, and the corpus is projected onto the top two principal components for visual inspection.}
+    \label{fig:clustering_pipeline}
+\end{figure}
+
+%% ── §5.1 Understanding K-Means Clustering ────────────────────────────────────
+
+\section{Principles of $K$-Means Clustering}
+\label{sec:kmeans_theory}
+
+$K$-Means is a centroid-based clustering algorithm. Given an unlabelled dataset of $N$ document vectors $\{\vec{x}_1, \dots, \vec{x}_N\} \subset \mathbb{R}^{73}$, the algorithm aims to partition the passages into $K$ distinct, non-overlapping groups $\mathcal{S} = \{S_1, \dots, S_K\}$.
+
+The objective is to minimize the total variance within each cluster, formally known as the \textbf{Within-Cluster Sum of Squares (WCSS)} or \emph{inertia}:
 \begin{equation}
-    \mathcal{J}(\mathcal{S}) = \sum_{k=1}^K \sum_{\vec{x}_i \in S_k} ||\vec{x}_i - \vec{\mu}_k||_2^2
+    \mathcal{J}(\mathcal{S}) = \sum_{k=1}^{K} \sum_{\vec{x}_i \in S_k} \|\vec{x}_i - \vec{\mu}_k\|_2^2
+    \label{eq:wcss}
 \end{equation}
-where $\vec{\mu}_k = \frac{1}{|S_k|} \sum_{\vec{x}_i \in S_k} \vec{x}_i$ denotes the centroid of cluster $S_k$. Centroids were initialized using the $K\text{-Means}++$ seeding scheme to accelerate convergence and avoid degenerate local minima.
+where $\vec{\mu}_k$ represents the centroid (the mean vector) of cluster $S_k$:
+\begin{equation}
+    \vec{\mu}_k = \frac{1}{|S_k|} \sum_{\vec{x}_i \in S_k} \vec{x}_i
+\end{equation}
 
-\section{Hyperparameter Optimization: Elbow \& Silhouette Analysis}
-To determine the natural cluster granularity, we evaluated $K \in [2, 8]$ across two complementary metrics:
+The algorithm runs in an iterative, two-step cycle:
 \begin{enumerate}
-    \item \textbf{Inertia Curve (Elbow Criterion)}: Measures monotonic decreases in total within-cluster variance.
-    \item \textbf{Silhouette Coefficient ($s_i$)}: Measures the ratio of intra-cluster cohesion $a(i)$ to nearest-cluster separation $b(i)$:
+    \item \textbf{Assignment Step}: Each passage vector $\vec{x}_i$ is assigned to its nearest centroid based on Euclidean distance:
     \begin{equation}
-        s_i = \frac{b(i) - a(i)}{\max(a(i), b(i))}, \quad \bar{s} = \frac{1}{N} \sum_{i=1}^N s_i \in [-1, 1]
+        c(i) = \arg\min_{k \in \{1, \dots, K\}} \|\vec{x}_i - \vec{\mu}_k\|_2
     \end{equation}
+    \item \textbf{Update Step}: Centroid coordinates are recalculated as the arithmetic mean of all vectors assigned to that cluster.
+\end{enumerate}
+This cycle repeats until cluster assignments stabilize and centroids stop shifting.
+
+Because standard random centroid initialization can produce suboptimal local minima, we adopt the \textbf{$K$-Means++} initialization strategy. This technique probabilistically selects initial cluster centers proportional to their squared distance from already chosen centers, encouraging widely separated starting positions and faster, more reliable convergence.
+
+%% ── §5.2 Determining the Optimal Number of Clusters ──────────────────────────
+
+\section{Cluster Count Optimization ($K$-Selection)}
+\label{sec:hyperparameter}
+
+A fundamental question in unsupervised learning is determining the most appropriate value of $K$. Setting $K$ too low forces dissimilar documents into the same group, while setting $K$ too high fragments coherent topics into redundant sub-clusters. We evaluated candidate values of $K$ from 2 through 8 using two standard evaluation criteria:
+
+\begin{enumerate}
+    \item \textbf{The Elbow Criterion (Inertia)}: Evaluates the rate of decrease in intra-cluster variance $\mathcal{J}(\mathcal{S})$. While inertia decreases monotonically as $K$ increases, the rate of reduction typically slows down once the natural cluster count is reached, creating a characteristic ``elbow'' bend on the curve.
+    \item \textbf{The Silhouette Coefficient}: Measures how well-separated individual clusters are. For a given passage vector $\vec{x}_i$, the silhouette score $s_i$ compares its average intra-cluster distance $a(i)$ to its average distance to the nearest neighbouring cluster $b(i)$:
+    \begin{equation}
+        s_i = \frac{b(i) - a(i)}{\max(a(i),\, b(i))}, \qquad \bar{s} = \frac{1}{N}\sum_{i=1}^N s_i
+    \end{equation}
+    The score ranges from $-1$ to $+1$, where values close to $+1$ indicate tight, well-separated clusters, values near $0$ suggest boundary overlap, and negative values imply potential misassignment.
 \end{enumerate}
 
-Figure~\ref{fig:kmeans_elbow} plots the joint optimization curves. The inertia curve displays an elbow bend in the region $K=4$ to $K=5$, harmonizing with our five defined institutional domains.
-
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
-    \includegraphics[width=0.82\textwidth]{assets/kmeans_elbow_silhouette.png}
-    \caption{K-Means Hyperparameter Optimization: Inertia (Elbow Method) and Silhouette Score across $K \in [2, 8]$.}
+    \includegraphics[width=0.85\textwidth]{assets/kmeans_elbow_silhouette.png}
+    \caption{Elbow and silhouette analysis across cluster counts $K \in [2, 8]$. The blue curve (left vertical axis) measures within-cluster inertia, displaying a distinct slope reduction between $K=4$ and $K=5$. The red dashed curve (right vertical axis) tracks the mean silhouette coefficient.}
     \label{fig:kmeans_elbow}
 \end{figure}
 
-\section{Dimensionality Reduction via Principal Component Analysis (PCA)}
-To visually inspect cluster separation across the 73-dimensional standardized feature space, we apply Principal Component Analysis (PCA). PCA finds orthogonal projection axes $\vec{w}_1, \vec{w}_2$ that maximize the variance of projected coordinates:
+As observed, the inertia curve drops sharply from $K=2$ to $K=4$ before leveling off into a steady linear descent, placing the primary elbow transition in the $K=4$ to $K=5$ window. The silhouette coefficient exhibits values typical of real-world text embeddings, reflecting lexical sharing across adjacent campus topics. Given that our institutional taxonomy specifies five canonical domains (Academics, Administration, Admissions, Facilities, and Events), setting $\mathbf{K=5}$ provides the optimal balance between geometric compactness and domain alignment. To ensure stability, the final clustering model was executed with $\mathtt{n\_init}=15$ random restarts.
+
+%% ── §5.3 Dimensionality Reduction with PCA ────────────────────────────────────
+
+\section{Dimensionality Reduction via Principal Component Analysis}
+\label{sec:pca}
+
+Visualizing the 73-dimensional feature space requires projecting the dataset onto a two-dimensional coordinate system while preserving as much data variance as possible. We accomplish this using \textbf{Principal Component Analysis (PCA)}.
+
+PCA identifies mutually orthogonal projection axes that maximize the variance of the projected data points. The first principal component $\vec{w}_1$ is obtained by solving:
 \begin{equation}
-    \vec{w}_1 = \arg\max_{||\vec{w}||=1} \frac{1}{N} \sum_{i=1}^N (\vec{w}^\top \vec{x}_i)^2 = \arg\max_{||\vec{w}||=1} \vec{w}^\top \mathbf{\Sigma} \vec{w}
+    \vec{w}_1 = \arg\max_{\|\vec{w}\|=1} \frac{1}{N} \sum_{i=1}^N (\vec{w}^\top \vec{x}_i)^2 = \arg\max_{\|\vec{w}\|=1} \vec{w}^\top \mathbf{\Sigma} \vec{w}
 \end{equation}
-where $\mathbf{\Sigma} = \frac{1}{N} \mathbf{X}^\top \mathbf{X}$ is the sample covariance matrix. The first two principal components (PC1 and PC2) capture the primary directions of institutional data variance.
+where $\mathbf{\Sigma} = \frac{1}{N} \mathbf{X}^\top \mathbf{X}$ is the sample covariance matrix of the standardized dataset. The second principal component $\vec{w}_2$ captures the maximum remaining variance under the constraint of being orthogonal to $\vec{w}_1$:
+\begin{equation}
+    \vec{w}_2 = \arg\max_{\|\vec{w}\|=1, \;\vec{w} \perp \vec{w}_1} \vec{w}^\top \mathbf{\Sigma} \vec{w}
+\end{equation}
 
-\section{The 2D K-Map Visualization}
-Figure~\ref{fig:kmap} presents the resulting \textbf{K-Map}, comparing unsupervised $K$-Means clusters ($K=5$) side-by-side with ground-truth campus categories.
+When applied to our corpus:
+\begin{itemize}
+    \item \textbf{PC1 (First Principal Component)}: Accounts for \textbf{13.6\%} of the total feature variance. It strongly reflects document length, structural punctuation, and broad institutional lexical density.
+    \item \textbf{PC2 (Second Principal Component)}: Accounts for \textbf{7.8\%} of the total feature variance, capturing contrast between technical/curricular terminology and administrative/facility keywords.
+\end{itemize}
+Together, these two components retain over 21.4\% of the total dataset variance, allowing us to project all 20,463 passages into an interpretable two-dimensional coordinate space.
 
-\begin{figure}[H]
+%% ── §5.4 The 2D PCA K-Map ────────────────────────────────────────────────────
+
+\section{The 2D PCA K-Map Analysis}
+\label{sec:kmap}
+
+To evaluate how well the unsupervised clusters correspond to real campus divisions, the 20,463 passages were plotted on the identical 2D PCA coordinate frame under two distinct colour schemes. Figure~\ref{fig:kmap_kmeans} displays the unsupervised assignments discovered by $K$-Means ($K=5$), while Figure~\ref{fig:kmap_groundtruth} displays the verified ground-truth campus categories.
+
+\begin{figure}[!htbp]
     \centering
-    \includegraphics[width=0.98\textwidth]{assets/kmap_pca_clusters.png}
-    \caption{Sputnik 2D PCA K-Map: Side-by-side comparison of Unsupervised K-Means Clusters vs.\ Ground-Truth Campus Categories.}
-    \label{fig:kmap}
+    \includegraphics[width=0.96\textwidth]{assets/kmap_left_kmeans.png}
+    \caption{Unsupervised $K$-Means clustering ($K=5$) projected onto the 2D PCA plane. The five clusters reflect structural groupings identified without label guidance: the elongated cyan branch along positive PC1 corresponds to date- and digit-dense governance notices, the green vertical fan along PC2 isolates syllabus and curricular documentation, and the central clouds represent general administrative and campus records.}
+    \label{fig:kmap_kmeans}
 \end{figure}
 
-The K-Map reveals clear geometric groupings:
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.96\textwidth]{assets/kmap_right_groundtruth.png}
+    \caption{Ground-truth campus categories mapped onto the identical 2D PCA coordinates (0: Academics \& Curriculum, 1: Administration \& Governance, 2: Admissions \& Careers, 3: Campus Facilities \& Hostels, 4: Events \& Notices). Notice the direct spatial correspondence of the primary clusters with their respective ground-truth domains.}
+    \label{fig:kmap_groundtruth}
+\end{figure}
+
+\subsection{Key Structural Observations}
+
+A direct side-by-side assessment of the two visualizations highlights several key properties of the campus feature space:
+
+\begin{enumerate}
+    \item \textbf{Administrative Island (Positive PC1)}: In both plots, official governance records (e.g., Board of Governors proceedings, tenders, and financial audits) spread horizontally along the positive PC1 axis. The elevated digit density and specific institutional acronyms create a distinct topological region that $K$-Means isolates cleanly (Cluster 4, cyan).
+    \item \textbf{Academic and Curricular Manifold (Positive PC2, Negative PC1)}: Course descriptions, degree regulations, and research documents assemble into a high-density vertical fan. High lexical diversity (TTR) and academic keywords position these documents into a coherent cluster that matches the ground-truth Academics class (Cluster 1, green).
+    \item \textbf{Central Overlap Among Transient Domains}: Documents belonging to Facilities, Admissions, and Events occupy intermediate regions near the center. Because notices regarding hostel timings, event schedules, and admission dates often share similar structural lengths and vocabulary, they blend into adjacent clusters in unsupervised Euclidean space.
+\end{enumerate}
+
+%% ── §5.5 Quantitative Evaluation ─────────────────────────────────────────────
+
+\section{Quantitative Cluster Validation}
+\label{sec:validity}
+
+To rigorously assess the alignment between unsupervised cluster partitions and ground-truth categories, we calculated standard external validity metrics from the audited experimental benchmarks:
+
 \begin{itemize}
-    \item Administrative and official governance documents form a dense, cohesive cluster along the positive PC1 axis.
-    \item Course syllabus, faculty profiles, and departmental research assemble in the central manifold.
-    \item Hostel rules, campus amenities, and cultural event announcements occupy the negative PC2 quadrant, reflecting distinct linguistic patterns dominated by dates, timings, and facility locations.
+    \item \textbf{Homogeneity Score (0.2342)}: Evaluates whether each discovered cluster contains solely members of a single category. The positive score confirms genuine topical grouping, even prior to supervised guidance.
+    \item \textbf{Completeness Score (0.1745)}: Measures whether all passages belonging to a given ground-truth class are grouped into the same partition.
+    \item \textbf{V-Measure Score (0.1999)}: The harmonic mean of homogeneity and completeness, capturing the overall cluster-to-category balance.
+    \item \textbf{Adjusted Rand Index (ARI: 0.1230)}: Measures the pairwise clustering agreement adjusted for chance. Following iterative data cleaning and noise reduction, the ARI increased substantially from initial exploratory baselines ($\sim 0.049$) to 0.1230, reflecting tighter mathematical clustering after purging non-semantic boilerplate.
 \end{itemize}
 
-External cluster validity against ground-truth labels yielded:
-\begin{itemize}
-    \item \textbf{Homogeneity Score}: 0.2236 (clusters predominantly contain samples of a single category)
-    \item \textbf{V-Measure Score}: 0.1387 (harmonic mean of homogeneity and completeness)
-    \item \textbf{Adjusted Rand Index (ARI)}: 0.0491
-\end{itemize}
-These metrics indicate that while unsupervised clustering captures coarse structural manifolds, supervised decision boundaries are required to achieve operational precision for query routing.
+These quantitative metrics illustrate the inherent boundary between unsupervised pattern discovery and supervised classification. While $K$-Means successfully uncovers the macro-level geometry of the campus corpus (confirming the validity of our feature representations), precise operational document routing requires supervised models capable of learning class-specific decision thresholds. This transition to supervised learning is investigated in Chapter~6.
+
+%% ── §5.6 Summary ─────────────────────────────────────────────────────────────
+
+\section{Chapter Summary}
+\label{sec:clustering_summary}
+
+In this chapter, unsupervised $K$-Means clustering ($K=5$) and 2D Principal Component Analysis were applied to map the underlying geometry of the Sputnik dataset. The elbow analysis and PCA projections demonstrated clear topical segregation between administrative archives and academic curricula without requiring any training labels. Following data cleaning, external validity scores (Homogeneity 0.2342, V-Measure 0.1999, ARI 0.1230) confirmed meaningful unsupervised structure while highlighting the necessity of supervised training, motivating the classification suite presented in the following chapter.

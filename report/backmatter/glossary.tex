@@ -12,11 +12,27 @@ This glossary provides an alphabetical dictionary reference of technical terms, 
 \noindent\hypertarget{glo:bfs_frontier}{\textbf{BFS Crawler Frontier}}:\\
 A stateful First-In, First-Out (FIFO) queue that sequences unvisited campus URLs during graph traversal. It ensures shallow, high-priority institute pages are harvested before deep pagination trails and terminates exploration when maximum depth is reached, preventing infinite crawl recursion.
 
+\vspace{0.2em}
+\noindent\hypertarget{glo:bagging}{\textbf{Bootstrap Aggregating (Bagging)}}:\\
+An ensemble learning method where multiple base models (such as decision trees) are trained in parallel on independent bootstrap samples drawn with replacement from the training set. Aggregating their predictions by majority voting reduces variance and prevents overfitting on complex text features.
+
 \glossaryletter{C}
+\noindent\hypertarget{glo:confusion_matrix}{\textbf{Confusion Matrix}}:\\
+A diagnostic contingency table of size $K \times K$ where rows correspond to ground-truth category labels and columns represent model predictions. The diagonal entries quantify class-specific True Positive rates, while off-diagonal cells expose inter-class confusion patterns and directional misclassifications.
+
+\vspace{0.2em}
+\noindent\hypertarget{glo:cosine_similarity}{\textbf{Cosine Similarity}}:\\
+A metric measuring the geometric angle between two non-zero vectors: $\cos(\vec{u}, \vec{v}) = (\vec{u} \cdot \vec{v}) / (\|\vec{u}\|_2 \|\vec{v}\|_2)$. By normalizing for vector length, it calculates text document relevance strictly based on orientation in the feature space, unaffected by differences in passage length.
+
+\vspace{0.2em}
 \noindent\hypertarget{glo:sha256_dedup}{\textbf{Cryptographic SHA-256 Deduplication}}:\\
 An automated integrity filter that computes a 256-bit cryptographic hash over whitespace-normalized text to detect and discard duplicate documents. It stops mirrored campus announcements from artificially skewing class frequencies and prevents data leakage between training and evaluation splits.
 
 \glossaryletter{D}
+\noindent\hypertarget{glo:dijkstra}{\textbf{Dijkstra's Algorithm}}:\\
+A classical greedy graph search algorithm that computes the shortest path between nodes in a graph with non-negative edge weights. Using a min-priority queue (min-heap), it progressively visits the nearest unvisited landmark to find the minimum cumulative walking distance in $O(|\mathcal{E}| + |\mathcal{V}|\log|\mathcal{V}|)$ time.
+
+\vspace{0.2em}
 \noindent\hypertarget{glo:dom_boilerplate_purge}{\textbf{DOM Boilerplate Purge}}:\\
 The structural removal of non-semantic HTML subtrees (navigation bars, footers, breadcrumbs, search modals, and accessibility controls) using BeautifulSoup CSS selectors. It prevents ubiquitous campus tokens from overwhelming discriminative terminology in statistical feature matrices.
 
@@ -28,7 +44,23 @@ An explicit security fence that intercepts and drops requests to known decommiss
 \noindent\hypertarget{glo:fragment_stripping}{\textbf{Fragment Stripping}}:\\
 The sanitization of URLs to remove trailing URI fragments (in-page anchor hashes like \texttt{\#section}) and tracking parameters before enqueuing. It ensures identical physical webpages linked under different anchor tags are processed only once.
 
+\glossaryletter{G}
+\noindent\hypertarget{glo:gini_importance}{\textbf{Gini Feature Importance}}:\\
+A tree-ensemble metric (Mean Decrease in Impurity) that quantifies the normalized reduction in Gini Impurity brought by a specific feature summed across all decision nodes in a forest. Features with higher importance scores carry the greatest predictive influence in separating classes.
+
+\vspace{0.2em}
+\noindent\hypertarget{glo:gini}{\textbf{Gini Impurity}}:\\
+A statistical measure of node purity ranging from 0.0 (all samples belong to a single class) to $(1 - 1/K)$. In decision trees, splits that maximize the reduction in Gini Impurity produce the most homogeneous child partitions.
+
+\vspace{0.2em}
+\noindent\hypertarget{glo:gradient_boosting}{\textbf{Gradient Boosting}}:\\
+A sequential ensemble algorithm that constructs an additive series of shallow decision trees. Rather than training trees independently, each successive tree is fitted to predict the negative gradient (residual errors) of the multi-class loss function from previous stages, iteratively refining difficult class boundaries.
+
 \glossaryletter{M}
+\noindent\hypertarget{glo:macro_f1}{\textbf{Macro-Averaged F1-Score}}:\\
+The unweighted arithmetic mean of individual class F1-scores ($F1_{\text{macro}} = \frac{1}{K}\sum_{k=1}^K F1_k$). By giving equal evaluation weight to every category regardless of its sample volume, it prevents models from masking poor minority-class recall behind high majority-class accuracy.
+
+\vspace{0.2em}
 \noindent\hypertarget{glo:md5_slugs}{\textbf{MD5 Slug Generation}}:\\
 A deterministic hashing routine that converts raw URLs into fixed-length 8-character MD5 checksums appended to sanitized semantic slugs. It prevents illegal Linux filesystem characters (slashes, query marks) and eliminates path-length truncation errors.
 
@@ -41,6 +73,10 @@ A structural parser that splits composite campus documents (such as institutiona
 The systematic excision of binary null bytes (\texttt{\textbackslash x00}), escaped Unicode nulls (\texttt{\textbackslash u0000}), and ASCII control characters from extracted text streams. It prevents database ingestion crashes, CSV delimiter corruption, and C-string truncation bugs in Python regular expression engines.
 
 \glossaryletter{R}
+\noindent\hypertarget{glo:rbf_kernel}{\textbf{Radial Basis Function (RBF) Kernel}}:\\
+A non-linear kernel function $K(\vec{x}_i, \vec{x}_j) = \exp(-\gamma \|\vec{x}_i - \vec{x}_j\|^2)$ used in Support Vector Machines. It implicitly maps feature vectors into an infinite-dimensional space, enabling the separation of non-linearly distributed text classes by a linear decision surface.
+
+\vspace{0.2em}
 \noindent\hypertarget{glo:rate_limiting}{\textbf{Rate-Limiting Jitter}}:\\
 The injection of stochastic random pauses ($2.0\text{--}3.0$ seconds) between successive HTTP requests to campus servers. It prevents denial-of-service degradation, complies with polite web harvesting etiquette, and circumvents client IP rate-limiting (HTTP 429).
 
@@ -49,10 +85,30 @@ The injection of stochastic random pauses ($2.0\text{--}3.0$ seconds) between su
 A persistent state-tracking mechanism that serializes visited URLs and MD5 content hashes to an on-disk audit log (\texttt{scrape\_log.json}). It enables interrupted crawling jobs to recover instantly without re-downloading previously acquired pages.
 
 \vspace{0.2em}
+\noindent\hypertarget{glo:rag}{\textbf{Retrieval-Augmented Generation (RAG)}}:\\
+An architecture that grounds question-answering systems in external knowledge. Instead of generating text purely from parametric model weights, RAG retrieves relevant excerpts from a curated knowledge corpus to construct verified answers with source citations.
+
+\vspace{0.2em}
 \noindent\hypertarget{glo:table_verbalization}{\textbf{Row-Tuple Table Verbalization}}:\\
 The syntactic transformation of 2D tabular cells into descriptive, entity-attribute natural language sentences (e.g., \textit{``Entry 1: Course Code: CS301; Subject Name: Operating Systems; Credits: 4.''}). It enables statistical text extractors and vectorizers to capture tabular schema associations without flattening tables into uninformative strings.
 
 \glossaryletter{S}
+\noindent\hypertarget{glo:selective_abstention}{\textbf{Selective Abstention}}:\\
+An automated quality and safety policy where the chatbot purposefully abstains from answering (``knowing when to say NO'') if candidate passages fail verification thresholds (similarity $<0.14$, lexical coverage $<35\%$, or dynamic offline noticeboard content). This prevents hallucinations and false assurances by directing the user to physical or administrative offline sources.
+
+\vspace{0.2em}
+\noindent\hypertarget{glo:stratified_cv}{\textbf{Stratified $K$-Fold Cross-Validation}}:\\
+A statistical validation resampling method that divides a dataset into $K$ equal subsets (folds) while guaranteeing that each fold preserves the identical percentage distribution of class labels as the full dataset. Rotating each fold as an unseen validation set yields an unbiased measure of model generalization.
+
+\vspace{0.2em}
+\noindent\hypertarget{glo:softmax}{\textbf{Softmax Function}}:\\
+A normalized exponential activation mapping that converts raw real-valued classification scores (logits) into a calibrated probability distribution summing strictly to 1.0. Used as the multi-class link function in Multinomial Logistic Regression.
+
+\vspace{0.2em}
+\noindent\hypertarget{glo:svm}{\textbf{Support Vector Machine (SVM)}}:\\
+A maximum-margin supervised learning classifier that finds the optimal separating hyperplane by maximizing the geometric margin to the nearest training samples (the support vectors). SVMs are well-suited for high-dimensional text vectors because margin maximization inherently guards against overfitting.
+
+\vspace{0.2em}
 \noindent\hypertarget{glo:ocr_guard}{\textbf{Scanned Document OCR Guard}}:\\
 An automated page density monitor that flags PDF pages yielding fewer than 50 digital text characters as non-searchable raster images, routing them to Poppler 150 DPI rendering and Tesseract OCR. It recovers vital institutional directives and circulars published as scanned physical paper notices.
 
@@ -69,6 +125,10 @@ A strict 30-second networking threshold enforced on all HTTP client socket read 
 A logarithmic term-frequency attenuation mapping ($\text{TF}_{\text{sub}} = 1 + \ln(\text{tf})$ for $\text{tf} > 0$, and 0 otherwise) applied during TF-IDF vectorization. It prevents repetitive boilerplate in extensive administrative circulars and legal statutes from dominating over sparse, highly discriminative technical terminology.
 
 \glossaryletter{T}
+\noindent\hypertarget{glo:topological_graph}{\textbf{Topological Campus Graph}}:\\
+A formal graph-theoretic model $G = (\mathcal{V}, \mathcal{E}, \mathcal{W})$ representing the physical geography of the 160-acre ABV-IIITM campus. Vertices $\mathcal{V}$ denote designated landmarks across three zones, edges $\mathcal{E}$ represent paved pedestrian avenues, and weights $\mathcal{W}$ store measured walkway distances in meters.
+
+\vspace{0.2em}
 \noindent\hypertarget{glo:tfidf}{\textbf{Term Frequency-Inverse Document Frequency (TF-IDF)}}:\\
 A numerical statistic quantifying the relative importance of a word within a specific document relative to the entire corpus. In Sputnik, TF-IDF weighs domain-specific terminology (e.g., \textit{syllabus}, \textit{curriculum}, \textit{allotment}) while attenuating ubiquitous general words across campus documents.
 
