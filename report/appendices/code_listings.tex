@@ -1,4 +1,4 @@
-\chapter{Web Data Harvesting \& Crawler Engine (Chapter 2)}
+\chapter{Web Data Harvesting and Crawler Engine (Chapter 2)}
 \label{app:crawler}
 
 The web data harvesting subsystem implements an ethically compliant, resumable Breadth-First Search (BFS) crawler equipped with TCP timeout protection, dead subdomain gating, and multi-threaded PDF streaming.
@@ -181,10 +181,10 @@ def url_to_filename(url: str) -> str:
     return f"{slug}_{url_hash}"
 \end{lstlisting}
 
-\chapter{Text Preprocessing \& Feature Extraction (Chapters 3--4)}
+\chapter{Text Preprocessing and Feature Extraction (Chapters 3--4)}
 \label{app:features}
 
-\section{Listing B.1: Continuous Linguistic Metrics \& Feature Extraction (\texttt{feature\_extractor.py})}
+\section{Listing B.1: Continuous Linguistic Metrics and Feature Extraction (\texttt{feature\_extractor.py})}
 \begin{lstlisting}[language=Python, caption={Continuous Linguistic Metrics and Domain Keyword Extraction (src/sputnik/preprocessing/feature\_extractor.py)}]
 import numpy as np
 import pandas as pd
@@ -219,10 +219,10 @@ def compute_keyword_densities(text: str, domain_ontologies: dict) -> dict[str, f
     return densities
 \end{lstlisting}
 
-\chapter{Supervised Model Training \& Evaluation Suite (Chapters 6--7)}
+\chapter{Supervised Model Training and Evaluation Suite (Chapters 6--7)}
 \label{app:models}
 
-\section{Listing C.1: Supervised Model Benchmarking \& 5-Fold Cross-Validation (\texttt{train\_models.py})}
+\section{Listing C.1: Supervised Model Benchmarking and 5-Fold Cross-Validation (\texttt{train\_models.py})}
 \begin{lstlisting}[language=Python, caption={Supervised Model Benchmarking and 5-Fold Stratified Cross-Validation (src/sputnik/ml/train\_models.py)}]
 from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import GradientBoostingClassifier, RandomForestClassifier, VotingClassifier
