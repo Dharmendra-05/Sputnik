@@ -63,7 +63,7 @@ To understand the production crawler source code provided in Appendix~\ref{app:c
     Web URLs frequently contain slashes, colons, question marks, and query parameters (e.g. \texttt{https://www.iiitm.ac.in/course.php?id=12\&dept=cs}). These special characters are invalid in local operating system filenames. Furthermore, some URLs can be hundreds of characters long, exceeding filesystem path limits. Our MD5 slug generator takes the URL, cleans the text into a readable prefix (slug), and appends an 8-character MD5 cryptographic hash. This produces a safe, deterministic, and collision-free filename on disk that maps 1-to-1 with the original web address.
 \end{enumerate}
 
-These core crawling mechanisms—alongside rate-limiting jitter and URL queue operations—are formally indexed in the consolidated \hyperref[chap:glossary]{\textbf{Glossary of Technical Terms}} (page~\pageref{chap:glossary}). Complete production source code for this web ingestion engine is provided in Appendix~\ref{app:crawler}.
+These core crawling mechanisms (alongside rate-limiting jitter and URL queue operations) are formally indexed in the consolidated \hyperref[chap:glossary]{\textbf{Glossary of Technical Terms}} (page~\pageref{chap:glossary}). Complete production source code for this web ingestion engine is provided in Appendix~\ref{app:crawler}.
 
 \section{Real-World Challenges: Dead Sites and Legacy Subdomains}
 During the early phases of crawling, our simple BFS implementation encountered critical real-world failure modes that revealed the messy nature of university web infrastructure:
@@ -101,13 +101,7 @@ Table~\ref{tab:scraping_failures} provides the diagnostic breakdown of why 931 p
 
 A critical empirical finding discovered from this raw crawl is \textbf{topical class imbalance}. The university portal predominantly publishes administrative tender notices, official circulars, and committee orders ($78.0\%$ of available pages), while student campus life, hostel dining mess timings, and sports notices comprise only $3.7\%$ of web pages. This extreme skew provided the direct motivation for the multi-section passage segregation and interim dataset balancing pipelines presented in Chapter~3.
 
-\section{Milestone Artifacts and Output Summary}
-The web harvesting stage successfully laid the raw empirical foundation for the entire Sputnik project. The primary artifacts generated and preserved on disk are:
-\begin{itemize}
-    \item \textbf{Raw HTML Corpus (\texttt{data/raw/scraped\_web\_pages/})}: 675 substantive, full-text institutional web documents saved as clean UTF-8 text and raw HTML files.
-    \item \textbf{Administrative PDF Archive (\texttt{data/raw/scraped\_pdfs/})}: 344 downloaded PDF circulars containing semester grade rules, fee structures, faculty lists, and academic calendars.
-    \item \textbf{Persistent Crawl Log (\texttt{data/raw/scrape\_log.json})}: Complete JSON audit trail recording all 2,324 requested URLs, HTTP response headers, download timestamps, and failure diagnoses.
-\end{itemize}
+\section{Chapter Summary}
+\label{sec:scraping_summary}
 
-\paragraph{Handoff to Next Pipeline Stage}
-While these raw documents contain vital campus knowledge, they are filled with HTML navigation bars, boilerplate footers, empty tags, and unparsed PDF tables. In Chapter~3, we detail our text preprocessing, noise reduction, and interim dataset synthesis pipeline that converts these raw files into clean, deduplicated passages.
+In this chapter, an ethical and resilient web crawler was designed and built from scratch using Python's standard networking and parsing libraries. Across 2,324 crawl frontier requests, the engine successfully ingested 675 substantive web documents and 344 official institutional PDF circulars into persistent disk archives, while gracefully handling dead legacy subdomains, empty JavaScript DOM shells, and server timeouts. A persistent audit log (\texttt{scrape\_log.json}) recorded every request and HTTP status. Crucially, the raw crawl revealed strong institutional class imbalance (with administrative circulars outnumbering student campus life pages), directly motivating the DOM sanitization, multi-section segregation, and corpus synthesis pipeline detailed in Chapter~3. Complete crawler source code is provided in Appendix~\ref{app:crawler}.

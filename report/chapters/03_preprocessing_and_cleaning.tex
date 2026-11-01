@@ -6,7 +6,7 @@ Raw scraped web data presents extensive non-semantic noise and structural irregu
 If uncleaned, statistical feature extractors (such as Term Frequency-Inverse Document Frequency, or TF-IDF) place disproportionate mathematical weight on these ubiquitous institutional tokens. Because words such as ``Gwalior'', ``Copyright'', ``Navigation'', or ``IIITM'' appear in virtually every institutional document, uncleaned feature matrices suffer severe variance collapse, obscuring the discriminative terminology that separates a computer science curriculum from a hostel mess allotment notice.
 
 \subsection{The Multi-Topic Document Dilemma}
-A critical structural failure identified during early data ingestion is the \textit{monolithic multi-topic document dilemma}. In campus portals, extensive administrative directories—such as the institutional directory (\texttt{whos-who.html}) or academic charters (\texttt{vision-and-mission.html})—concatenate vastly disparate subjects within a single URL. A single page may begin with the Director's strategic vision (Administration), transition into academic degree structures (Academics), detail faculty research profiles, and conclude with student hostel oversight committees (Facilities).
+A critical structural failure identified during early data ingestion is the \textit{monolithic multi-topic document dilemma}. In campus portals, extensive administrative directories (such as the institutional directory \texttt{whos-who.html} or academic charters \texttt{vision-and-mission.html}) concatenate vastly disparate subjects within a single URL. A single page may begin with the Director's strategic vision (Administration), transition into academic degree structures (Academics), detail faculty research profiles, and conclude with student hostel oversight committees (Facilities).
 
 If treated as an atomic training sample, such a page blurs domain decision boundaries. During supervised classification, the model receives contradictory gradient signals because a single document belongs simultaneously to multiple target classes. 
 
@@ -25,7 +25,7 @@ The web sanitization engine implemented in \texttt{scripts/segregate\_html\_sect
 As illustrated in Figure~\ref{fig:html_segregation_pipeline}, the DOM cleaning pipeline enforces a rigorous three-stage transformation:
 
 \subsection{Excision of Non-Semantic DOM Selectors}
-Rather than stripping HTML tags with generic regular expressions—which inadvertently merges navigation links with body paragraphs—the parser utilizes BeautifulSoup to isolate and remove non-semantic subtrees by explicit CSS selector targeting. More than 30 distinct interface elements are excised from the parse tree:
+Rather than stripping HTML tags with generic regular expressions, which inadvertently merges navigation links with body paragraphs, the parser utilizes BeautifulSoup to isolate and remove non-semantic subtrees by explicit CSS selector targeting. More than 30 distinct interface elements are excised from the parse tree:
 \begin{itemize}
     \item \textbf{Global Navigation and Menus}: \texttt{.top-header}, \texttt{.main-header}, \texttt{.offcanvas}, \texttt{.nav-tabs}, \texttt{.nav-pills}, and \texttt{[role=tablist]}.
     \item \textbf{Breadcrumbs and Site Paths}: \texttt{.bread\_crumbs}, \texttt{.breadcrumbs}, \texttt{.breadcrumb}, and \texttt{ol.breadcrumb}.
@@ -186,12 +186,7 @@ Campus Facilities \& Hostels & 303 & 1.48\% & Hostel allotments, dining rules, s
 
 As documented in Table~\ref{tab:interim_corpus_distribution}, the data exhibits an authentic class imbalance reflecting natural institutional operations: academic coursework and administrative governance generate the overwhelming majority of institutional documentation, whereas campus facilities generate concise, static rules. Preserving this natural distribution without synthetic artificial oversampling (such as SMOTE) tests the robustness of supervised classifiers under real-world conditions.
 
-\section{Milestone Artifacts and Pipeline Progression}
-The data preprocessing and corpus synthesis phase represents Milestone 2 in the Sputnik system architecture. The pipeline converted unorganized, noisy web scrapes and binary PDF documents into structured, reproducible artifacts persisted in \texttt{data/interim/}:
-(1)~\texttt{web\_sections.csv} (1,453 deduplicated web section documents),
-(2)~\texttt{pdf\_documents.csv} (15,552 sanitized PDF passages),
-(3)~\texttt{extracted\_tables.csv} (3,458 dual-verbalized tabular matrices),
-(4)~\texttt{cleaned\_corpus.csv} (unified master corpus of 20,463 annotated passages), and
-(5)~\texttt{dataset\_summary.json} (audit manifest).
+\section{Chapter Summary}
+\label{sec:preprocessing_summary}
 
-Production source code is provided in Appendix~\ref{app:preprocessing}. With the verified 20,463-passage corpus assembled, Chapter 4 details the mathematical feature extraction pipeline that transforms these natural language passages into a 73-dimensional continuous numerical matrix for machine learning classification.
+In this chapter, we developed a systematic preprocessing and corpus synthesis engine to transform raw, noisy web pages and PDF circulars into clean, topic-coherent text passages. By eliminating over 30 non-semantic DOM elements, splitting monolithic web pages into 1,453 atomic sections, extracting 15,552 PDF passages via multi-engine layout recovery, verbalizing 3,458 tabular matrices, and performing cryptographic deduplication, the pipeline eliminated over 60\% of noise tokens. The resulting unified corpus comprises \textbf{20,463 verified passages} partitioned across five institutional categories, persisted in \texttt{data/interim/cleaned\_corpus.csv}. This curated corpus forms the authentic foundation for the 73-dimensional feature engineering pipeline presented in Chapter~4. Production source code is available in Appendix~\ref{app:preprocessing}.

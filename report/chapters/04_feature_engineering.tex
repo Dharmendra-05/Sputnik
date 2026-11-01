@@ -1,450 +1,101 @@
 \chapter{Feature Engineering and Vector Space Modeling}
 \label{chap:feature_engineering}
 
-\section{Vector Space Modeling and Multi-Modal Feature Philosophy}
+\section{Multi-Modal Feature Design}
 \label{sec:feat_philosophy}
 
-The algorithmic transformation of heterogeneous, unstructured university texts into structured numerical representations constitutes the essential computational bridge between raw web harvesting and downstream statistical learning. In classical information retrieval and applied machine learning, textual documents are mapped into a Euclidean vector space $\mathbb{R}^D$, wherein geometric proximity—evaluated through Euclidean distance metrics or inner-product cosine angles—reflects underlying semantic and functional relatedness~\cite{salton1988term,manning2008information}. However, institutional university web ecosystems present extreme syntactic, typographical, and structural heterogeneity that invalidates naive, single-modality feature representations.
-
-A comprehensive campus repository encompasses vast qualitative and structural extremes. At one extreme lie highly structured, tabular administrative records—such as semester grade conversion ordinances, hostel seat allocation rosters, fee matrices, and equipment procurement tenders. These artifacts are characterized by sparse narrative text, high punctuation densities, extensive numerical tables, and concise telegraphic key-value structures. At the other extreme lie narrative-dense documents—such as faculty research publications, B.Tech and M.Tech curriculum outlines, institutional vision statements, and academic bylaws. These exhibits elevated lexical diversity, complex multi-clause sentence structures, and disciplined academic vocabularies.
-
-If an automated system relies exclusively on a standard unigram \hyperlink{glo:tfidf}{Term Frequency-Inverse Document Frequency (TF-IDF)} bag-of-words matrix, it remains completely blind to these structural and stylistic signatures. Conversely, relying solely on surface readability metrics or stylistic length counts captures document format but discards discriminative lexical semantics. Furthermore, naive keyword counters fail to account for inverse document frequency across the wider corpus, assigning equal weight to rare technical course names and ubiquitous institutional boilerplate.
-
-To resolve this multi-faceted challenge from first principles, Sputnik implements an engineered \textbf{73-dimensional multi-modal vector space model}. The design philosophy is anchored in three complementary, orthogonal feature subspaces:
+Each cleaned campus passage $T_i$ is mapped to a 73-dimensional numerical vector combining three complementary subspaces:
 \begin{equation}
-    \vec{x}_i = \Phi_{\text{feat}}(T_i) = \left[ \vec{x}_{\text{ling}}^{(i)} \in \mathbb{R}^8 \;\parallel\; \vec{x}_{\text{kw}}^{(i)} \in \mathbb{R}^5 \;\parallel\; \vec{x}_{\text{tfidf}}^{(i)} \in \mathbb{R}^{60} \right]^\top \in \mathbb{R}^{73}
+    \vec{x}_i = \left[ \vec{x}_{\text{ling}}^{(i)} \in \mathbb{R}^8 \;\parallel\; \vec{x}_{\text{kw}}^{(i)} \in \mathbb{R}^5 \;\parallel\; \vec{x}_{\text{tfidf}}^{(i)} \in \mathbb{R}^{60} \right]^\top \in \mathbb{R}^{73}
 \end{equation}
-where $\vec{x}_{\text{ling}}$ captures macro-level structural, syntactic, and stylistic variations; $\vec{x}_{\text{kw}}$ quantifies targeted institutional domain keyword densities across the five canonical campus themes; and $\vec{x}_{\text{tfidf}}$ captures micro-level discriminative lexical and bigram semantics.
 
-\subsection{First-Principles Engineering Justification}
-In contemporary natural language processing literature, fine-tuning large pre-trained transformer representations (such as BERT or RoBERTa) has emerged as a common default. However, in engineering the Sputnik architecture, we deliberately chose an interpretable, mathematically rigorous, handcrafted multi-modal feature space over opaque neural models. This design decision was guided by three foundational engineering imperatives:
-
-\begin{enumerate}
-    \item \textbf{Institutional Auditability and Explainability}: Higher education governance requires complete transparency. When an administrative circular or student grievance is classified under \textit{Administration \& Governance} rather than \textit{Events \& Notices}, campus authorities and system operators must be able to trace the decision boundary back to concrete, human-verifiable features (e.g., an elevated uppercase ratio driven by institutional acronyms, or a high administrative keyword density). Black-box neural embeddings mask these signals inside billions of latent weights, precluding rigorous post-hoc auditing.
-    \item \textbf{Sub-Millisecond Inference on Commodity Hardware}: University IT environments often operate on constrained edge servers without dedicated GPU clusters. Generating our 73-dimensional feature vector requires fewer than $1.5$ milliseconds per document on a commodity single-core CPU. In contrast, deep transformer forward passes introduce $35\text{--}120$ milliseconds of latency per passage and impose substantial GPU memory footprints, creating severe operational bottlenecks during real-time campus chatbot retrieval.
-    \item \textbf{Geometric Orthogonality and Stability}: By explicitly separating surface structural metrics, domain-targeted keyword frequencies, and corpus-wide statistical TF-IDF weights, the resulting Euclidean space exhibits well-conditioned, orthogonal coordinate axes. This structure enables stable distance-based clustering ($K$-Means) and prevents optimization instabilities in linear and ensemble classifiers~\cite{hastie2009elements}.
-\end{enumerate}
-
-Figure~\ref{fig:feature_engineering_pipeline} illustrates the comprehensive architectural pipeline that translates 20,463 cleaned campus text passages into the unified, standardized 73-dimensional tabular dataset persisted at \texttt{data/processed/sputnik\_ml\_dataset.csv}.
+A handcrafted interpretable space was chosen over transformer embeddings for three reasons: (i)~every classification decision is traceable to a concrete feature value, enabling administrative auditability; (ii)~feature extraction takes under 1.5~ms per document on a CPU, versus 35--120~ms for a transformer forward pass; and (iii)~the orthogonal subspace design stabilises $K$-Means and linear classifiers~\cite{hastie2009elements}.
 
 \begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.85\textwidth]{assets/05_feature_engineering_and_preprocessing.png}
-    \caption{Sputnik Multi-Modal Feature Extraction, Transformation, and Dataset Synthesis Architecture. The pipeline ingests 20,463 cleaned passages, computes 8 continuous linguistic metrics, executes 5 precompiled domain keyword density scans, fits a 60-feature sublinear TF-IDF vectorizer, performs column-wise $z$-score standardization, and applies deterministic LabelEncoding across the five canonical campus categories.}
+    \caption{Multi-modal feature extraction pipeline: 20,463 passages into 8 linguistic metrics, 5 keyword densities, and 60 TF-IDF weights; followed by $z$-score standardisation to produce the 73-dimensional feature matrix.}
     \label{fig:feature_engineering_pipeline}
 \end{figure}
 
-The subsequent sections detail the mathematical formulation, algorithmic implementation, and empirical behavior of each constitutive feature subspace.
+%% ── §4.2 Linguistic Features ─────────────────────────────────────────────────
 
-\section{Continuous Structural and Linguistic Features (\texorpdfstring{$\vec{x}_{\text{ling}} \in \mathbb{R}^8$}{x\_ling in R8})}
+\section{Linguistic Features (\texorpdfstring{$\vec{x}_{\text{ling}} \in \mathbb{R}^8$}{x\_ling})}
 \label{sec:linguistic_features}
 
-Institutional documents exhibit substantial syntactic and typographical variance across administrative circulars, statutory charters, examination schedules, and narrative announcements. To capture these macro-level stylistic signatures independently of specific topic vocabularies, we compute an 8-dimensional continuous linguistic subvector $\vec{x}_{\text{ling}} \in \mathbb{R}^8$ implemented in \texttt{compute\_linguistic\_features()} within \texttt{src/sputnik/preprocessing/feature\_extractor.py} (Listing~\ref{app:features}).
-
-Let $T_i = (c_1, c_2, \dots, c_C)$ represent a sanitized text passage comprising $C = |T_i|$ characters, and let $W_i = (w_1, w_2, \dots, w_{N_w})$ denote the sequence of whitespace-delimited tokens with cardinality $N_w = |W_i|$. To ensure numerical stability against empty or edge-case passages, we enforce protected denominators:
-\begin{equation}
-    C^* = \max(C, 1), \qquad N_w^* = \max(N_w, 1)
-\end{equation}
-Let $\mathcal{P} \subset \text{ASCII}$ denote the set of 32 standard punctuation glyphs. The 8 structural attributes are formally defined as follows:
+Eight surface-level statistics capture document structure independently of topic vocabulary. Let $C = |T_i|$ be the character count and $N_w = |W_i|$ the whitespace-token count, with protected denominators $C^* = \max(C,1)$ and $N_w^* = \max(N_w,1)$.
 
 \begin{enumerate}
-    \item \textbf{Character Count ($x_0$, \texttt{char\_count}}):
-    \begin{equation}
-        x_0 = C = \sum_{c \in T_i} 1 = |T_i|
-    \end{equation}
-    Measures the absolute volumetric footprint of the passage in characters. In the production corpus, $x_0$ ranges from 93 to 14,805 characters ($\mu = 1,276.50, \sigma = 868.84$). While sliding-window passage chunking bounds typical paragraph lengths, full-page tabular summaries and consolidated executive directives exhibit substantially higher character counts.
-
-    \item \textbf{Word Count ($x_1$, \texttt{word\_count}}):
-    \begin{equation}
-        x_1 = N_w = \sum_{w \in W_i} 1 = |W_i|
-    \end{equation}
-    Quantifies the total whitespace-delimited lexical tokens ($\mu = 188.53, \sigma = 130.61$). Safe division guards $N_w^* = \max(N_w, 1)$ are enforced across all subsequent ratio calculations to prevent zero-division exceptions on short stubs.
-
-    \item \textbf{Average Word Length ($x_2$, \texttt{avg\_word\_length}}):
-    \begin{equation}
-        x_2 = \bar{L}_w = \frac{1}{N_w^*} \sum_{w \in W_i} |w|
-    \end{equation}
-    Calculates the mean character length per token ($\mu = 5.858, \sigma = 1.005$). In university documents, this metric serves as a reliable proxy for academic and specialized domain vocabulary. Course descriptions and research abstracts incorporate multisyllabic technical terms (e.g., \textit{telecommunications, microprocessors, thermodynamics}), yielding elevated values ($x_2 > 6.8$), whereas student activity announcements and dining schedules feature shorter colloquial words ($x_2 < 5.2$).
-
-    \item \textbf{Sentence Count ($x_3$, \texttt{sentence\_count}}):
-    \begin{equation}
-        x_3 = S = \max\Big(\big|\{s \in \text{re.split}(r\text{\textquotesingle}[.!?]+\text{\textquotesingle}, T_i) \mid \text{strip}(s) \neq \emptyset\}\big|, \; 1\Big)
-    \end{equation}
-    Measures syntactic segmentation by parsing terminal punctuation marks ($\mu = 18.87, \sigma = 27.21$). High sentence counts relative to word count identify fragmented tabular listings, itemized meeting agendas, and numbered regulations, whereas low sentence counts indicate sustained discursive prose.
-
-    \item \textbf{Uppercase Ratio ($x_4$, \texttt{uppercase\_ratio}}):
-    \begin{equation}
-        x_4 = R_{\text{upper}} = \frac{1}{C^*} \sum_{c \in T_i} \mathbb{I}(c \in \mathcal{A}_{\text{upper}})
-    \end{equation}
-    where $\mathcal{A}_{\text{upper}} = \{\text{`A'}, \text{`B'}, \dots, \text{`Z'}\}$. In campus documentation, uppercase letters are heavily concentrated in official acronyms (\texttt{ABV-IIITM, BOG, CCMT, DASA, NIRF}), course catalogue codes (\texttt{CS-514, IT-702}), and administrative designations (\texttt{HOD, DEAN, REGISTRAR}). Elevated uppercase ratios strongly correlate with administrative governance records and examination circulars ($\mu = 0.0793, \sigma = 0.0450$).
-
-    \item \textbf{Digit Density ($x_5$, \texttt{digit\_density}}):
-    \begin{equation}
-        x_5 = D_{\text{num}} = \frac{1}{C^*} \sum_{c \in T_i} \mathbb{I}(c \in \{\text{`0'}, \dots, \text{`9'}\})
-    \end{equation}
-    Quantifies the density of numeric digits ($\mu = 0.0597, \sigma = 0.0772$, reaching up to $0.6191$). Digit density is strongly elevated in fee payment matrices (rupee amounts, bank account numbers), admission seat distributions, academic calendars (calendar years, session dates), and hostel room allotment notices.
-
-    \item \textbf{Punctuation Density ($x_6$, \texttt{punctuation\_density}}):
-    \begin{equation}
-        x_6 = D_{\text{punct}} = \frac{1}{C^*} \sum_{c \in T_i} \mathbb{I}(c \in \mathcal{P})
-    \end{equation}
-    Measures the frequency of standard punctuation marks ($\mu = 0.0701, \sigma = 0.0541$, reaching $0.7653$ in structured matrices). This feature detects \hyperlink{glo:table_verbalization}{tabular row verbalizations} (such as \texttt{Entry 1: Code: CS301; Subject: Algorithms; Credits: 4.}), which inherently possess dense semi-colons, hyphens, and delimiters.
-
-    \item \textbf{\hyperlink{glo:ttr}{Lexical Diversity / Type-Token Ratio} ($x_7$, \texttt{lexical\_diversity}}):
-    \begin{equation}
-        x_7 = \text{TTR}(T_i) = \frac{|V_{T_i}|}{N_w^*}
-    \end{equation}
-    where $V_{T_i} = \text{Unique}\big(\{\text{strip}_{\mathcal{P}}(\text{lower}(w)) \mid w \in W_i, \text{strip}_{\mathcal{P}}(\text{lower}(w)) \neq \emptyset\}\big)$. High lexical diversity ($\text{TTR} \in [0.75, 1.00]$) reflects rich descriptive faculty profiles and syllabus abstracts, whereas low lexical diversity ($\text{TTR} \le 0.40$) characterizes repetitive administrative templates and tabular rosters ($\mu = 0.5889, \sigma = 0.1625$).
+    \item $x_0 = C$ \quad (character count)
+    \item $x_1 = N_w$ \quad (word count)
+    \item $x_2 = \bar{L}_w = \frac{1}{N_w^*}\sum_{w \in W_i}|w|$ \quad (mean word length; proxy for technical vocabulary)
+    \item $x_3 = S = \max\!\bigl(|\text{re.split}(\texttt{[.!?]+},\, T_i)|\,,1\bigr)$ \quad (sentence count)
+    \item $x_4 = R_{\text{upper}} = \frac{1}{C^*}\sum_{c}\mathbb{I}[c \in \mathcal{A}_{\text{upper}}]$ \quad (uppercase ratio; high in admin acronyms)
+    \item $x_5 = D_{\text{num}} = \frac{1}{C^*}\sum_{c}\mathbb{I}[c \in \{0\text{--}9\}]$ \quad (digit density; high in fee tables)
+    \item $x_6 = D_{\text{punct}} = \frac{1}{C^*}\sum_{c}\mathbb{I}[c \in \mathcal{P}]$ \quad (punctuation density; high in tabular rows)
+    \item $x_7 = \text{TTR} = \frac{|V_{T_i}|}{N_w^*}$ \quad (type-token ratio; high in narrative prose)
 \end{enumerate}
 
-These eight metrics are concatenated into the continuous linguistic subvector:
+These metrics are concatenated as:
 \begin{equation}
-    \vec{x}_{\text{ling}}(T_i) = \big[C, \; N_w, \; \bar{L}_w, \; S, \; R_{\text{upper}}, \; D_{\text{num}}, \; D_{\text{punct}}, \; \text{TTR}\big]^\top \in \mathbb{R}^8
+    \vec{x}_{\text{ling}}(T_i) = \bigl[C,\; N_w,\; \bar{L}_w,\; S,\; R_{\text{upper}},\; D_{\text{num}},\; D_{\text{punct}},\; \text{TTR}\bigr]^\top \in \mathbb{R}^8
 \end{equation}
 
-\section{Institutional Domain Keyword Densities (\texorpdfstring{$\vec{x}_{\text{kw}} \in \mathbb{R}^5$}{x\_kw in R5})}
+%% ── §4.3 Keyword Densities ───────────────────────────────────────────────────
+
+\section{Domain Keyword Densities (\texorpdfstring{$\vec{x}_{\text{kw}} \in \mathbb{R}^5$}{x\_kw})}
 \label{sec:keyword_densities}
 
-While surface linguistic statistics reflect document genre and layout structure, they do not inherently encode domain affiliation. To introduce direct thematic grounding into the continuous vector space, Sputnik defines five canonical campus operational categories:
+For each of the five campus categories $k \in \{0,\dots,4\}$, a curated keyword ontology $\mathcal{K}_k$ is matched against $T_i$:
 \begin{equation}
-    \mathcal{C} = \left\{
-    \begin{aligned}
-        &c_0: \text{Academics \& Curriculum}, \\
-        &c_1: \text{Administration \& Governance}, \\
-        &c_2: \text{Admissions \& Careers}, \\
-        &c_3: \text{Campus Facilities \& Hostels}, \\
-        &c_4: \text{Events \& Notices}
-    \end{aligned}
-    \right\}
+    x_{8+k} = \rho_k(T_i) = \left(\frac{\sum_{w \in \mathcal{K}_k}\text{Count}(w,T_i)}{N_w^*}\right) \times 100\%
 \end{equation}
 
-For each domain $k \in \{0, \dots, 4\}$, an institutional ontology of curated terminology $\mathcal{K}_k$ was formalized in \texttt{src/sputnik/preprocessing/cleaner.py}. The frequency density $\rho_k(T_i)$ calculates the percentage of total words in passage $T_i$ that match terms belonging to category ontology $\mathcal{K}_k$:
-\begin{equation}
-    x_{8+k} = \rho_k(T_i) = \left( \frac{\sum_{w \in \mathcal{K}_k} \text{Count}(w, T_i)}{N_w^*} \right) \times 100\%
-\end{equation}
+Keywords are matched using precompiled word-boundary regular expressions (longest-first ordering) to prevent substring false-positives (e.g.\ \texttt{cat} inside \texttt{certificate}) and reduce scan time by $30{\times}$ to under 3.2~s for all 20,463 passages.
 
-\subsection{Precompiled Regex Engine and Substring Protection}
-Naive keyword matching via simple string operations (such as \texttt{text.count(keyword)}) introduces severe algorithmic flaws:
-\begin{itemize}
-    \item \textbf{Substring Hijacking}: A search for the keyword \texttt{cat} (Common Admission Test) would erroneously match inside unrelated words like \texttt{certificate}, \texttt{category}, or \texttt{allocated}.
-    \item \textbf{Sub-optimal Alternation Order}: Shorter root stems would match before longer compound phrases (e.g., matching \texttt{warden} before \texttt{hostel warden}, or \texttt{admission} before \texttt{phd admission}).
-    \item \textbf{Computational Inefficiency}: Iterating over hundreds of keyword strings across 20,463 records would require tens of millions of string traversals, taking upwards of 15 minutes.
-\end{itemize}
+The five density features correspond to: $\rho_{\text{acad}}$ (syllabus/credits terms), $\rho_{\text{facil}}$ (hostel/mess terms), $\rho_{\text{admiss}}$ (eligibility/placement terms), $\rho_{\text{event}}$ (conference/workshop terms), and $\rho_{\text{admin}}$ (senate/registrar terms).
 
-To overcome these deficiencies, \texttt{feature\_extractor.py} constructs precompiled regular expression engines (\texttt{\_COMPILED\_CATEGORY\_PATTERNS}). Keywords within each category ontology are sorted in descending order of character length and unified into a single compiled regular expression with strict word-boundary anchors:
-\begin{equation}
-    \mathcal{R}_k = \texttt{re.compile}\left( r\text{\textquotesingle}\backslash\text{b}(?:\text{\textquotesingle} + \bigvee_{w \in \text{sort\_len}(\mathcal{K}_k)} \text{re.escape}(w) + r\text{\textquotesingle})\backslash\text{b}\text{\textquotesingle}, \;\text{re.IGNORECASE} \right)
-\end{equation}
+%% ── §4.4 TF-IDF ─────────────────────────────────────────────────────────────
 
-This architectural optimization ensures exact word boundary enforcement, eliminates false positive substring matches, and achieves a \textbf{$30\times$ speedup}, scanning all 20,463 passages across all 5 ontologies in under $3.2$ seconds.
-
-\subsection{Empirical Distribution of Keyword Densities}
-The five engineered keyword density dimensions exhibit pronounced class separation:
-\begin{itemize}
-    \item $x_8$ (\texttt{kw\_academic\_density}): Ranges from $0.0\%$ to $27.33\%$ ($\mu = 1.768\%, \sigma = 2.540\%$). Strongly activated by curriculum terms (\textit{syllabus, credits, semester, grading, prerequisite, laboratory}).
-    \item $x_9$ (\texttt{kw\_facility\_density}): Ranges from $0.0\%$ to $18.92\%$ ($\mu = 0.403\%, \sigma = 1.153\%$). Pinpoints hostel and infrastructure terms (\textit{hostel, mess, dining, sports, medical centre, gymnasium, warden}).
-    \item $x_{10}$ (\texttt{kw\_admission\_density}): Ranges from $0.0\%$ to $15.62\%$ ($\mu = 0.322\%, \sigma = 1.043\%$). Distinguishes entry criteria and corporate placements (\textit{admissions, eligibility, seat matrix, counselling, placements, tender, package}).
-    \item $x_{11}$ (\texttt{kw\_event\_density}): Ranges from $0.0\%$ to $13.51\%$ ($\mu = 0.323\%, \sigma = 0.834\%$). Identifies temporal activities (\textit{conference, workshop, convocation, infotsav, aurora, calendar, circular}).
-    \item $x_{12}$ (\texttt{kw\_admin\_density}): Ranges from $0.0\%$ to $33.33\%$ ($\mu = 0.825\%, \sigma = 1.584\%$). Highly elevated in governance records (\textit{director, senate, board of governors, registrar, ordinance, rti, audit}).
-\end{itemize}
-
-Multiplying by $100\%$ scales the keyword densities into an interpretable percentage range ($[0.0, 33.3]\%$) that prevents floating-point underflow prior to statistical standardization.
-
-\section{Sublinear Term Frequency-Inverse Document Frequency (\texorpdfstring{$\vec{x}_{\text{tfidf}} \in \mathbb{R}^{60}$}{x\_tfidf in R60})}
+\section{Sublinear TF-IDF Features (\texorpdfstring{$\vec{x}_{\text{tfidf}} \in \mathbb{R}^{60}$}{x\_tfidf})}
 \label{sec:tfidf_sublinear}
 
-While structural features and keyword densities provide robust macro-level signals, they do not capture fine-grained lexical co-occurrence. To encode micro-level document semantics, Sputnik integrates a calibrated 60-dimensional \hyperlink{glo:tfidf}{Term Frequency-Inverse Document Frequency} subspace ($\vec{x}_{\text{tfidf}} \in \mathbb{R}^{60}$)~\cite{salton1988term,manning2008information}.
-
-\subsection{Sublinear Scaling and Attenuation of Term Saturation}
-In standard information retrieval formulations, term frequency is evaluated as a linear count: $\text{TF}(t, d) = f_{t, d}$. However, this linear assumption produces severe distortion in institutional corpora. A lengthy annual financial report or departmental charter may repeat the word \textit{accounts} or \textit{curriculum} fifty times, yet it is by no means fifty times more semantically relevant than a concise announcement mentioning the same term three times.
-
-To mitigate this term-frequency saturation, Sputnik incorporates \hyperlink{glo:sublinear_tf}{\textbf{sublinear term-frequency scaling}}~\cite{salton1988term,manning2008information}, applying a logarithmic attenuation to raw counts:
+To capture micro-level lexical semantics, a 60-feature TF-IDF subspace is built with \texttt{TfidfVectorizer(ngram\_range=(1,2), max\_features=60, sublinear\_tf=True)}. Sublinear scaling dampens repetition in long documents:
 \begin{equation}
-    \text{TF}_{\text{sublinear}}(t, d) = \begin{cases}
-        1 + \ln\left( f_{t, d} \right), & \text{if } f_{t, d} > 0 \\
-        0, & \text{otherwise}
-    \end{cases}
+    \text{TF}_{\text{sub}}(t,d) = \begin{cases} 1 + \ln f_{t,d}, & f_{t,d} > 0 \\ 0 & \text{otherwise} \end{cases}
+    \qquad
+    \text{IDF}(t) = \ln\!\left(\frac{1+|\mathcal{D}|}{1+\text{DF}(t)}\right) + 1
 \end{equation}
 
-The corpus-wide inverse document frequency is computed with smooth weighting, preventing division-by-zero artifacts for terms present across all records:
-\begin{equation}
-    \text{IDF}(t, \mathcal{D}) = \ln\left( \frac{1 + |\mathcal{D}|}{1 + \text{DF}(t, \mathcal{D})} \right) + 1
-\end{equation}
-where $|\mathcal{D}| = 20,463$ denotes the total number of passages in the corpus, and $\text{DF}(t, \mathcal{D})$ denotes the number of passages containing term $t$. The Laplace smoothing constant $+1$ in the fraction prevents division-by-zero singularities for unseen terms, while the outer $+1$ ensures that corpus-pervasive tokens obtain an IDF floor of 1.0 rather than being eliminated.
+Each vector is $L_2$-normalised so $\|\vec{x}_{\text{tfidf}}\|_2 = 1$, decoupling weights from passage length. The 60 vocabulary terms cluster into four groups: \textbf{Institutional identifiers} (7, e.g.\ \texttt{iiitm}, \texttt{gwalior}), \textbf{Curricular semantics} (29, e.g.\ \texttt{semester}, \texttt{lab}, \texttt{module}), \textbf{Administrative lexicon} (15, e.g.\ \texttt{annual}, \texttt{report}, \texttt{accounts}), and \textbf{Numerical/temporal tokens} (9, e.g.\ \texttt{2022}, \texttt{2023}).
 
-The unnormalized term weight evaluates to:
-\begin{equation}
-    w(t, d, \mathcal{D}) = \text{TF}_{\text{sublinear}}(t, d) \times \text{IDF}(t, \mathcal{D})
-\end{equation}
+%% ── §4.5 Z-Score Standardisation ────────────────────────────────────────────
 
-Finally, to decouple feature magnitudes from raw passage length, each 60-dimensional TF-IDF vector is projected onto the unit hypersphere via Euclidean ($L_2$) normalization:
-\begin{equation}
-    x_{\text{tfidf}, j}(d) = \begin{cases}
-        \frac{w(t_j, d, \mathcal{D})}{\sqrt{\sum_{k=1}^{60} w(t_k, d, \mathcal{D})^2}}, & \text{if } \|\vec{w}\|_2 > 0 \\
-        0, & \text{otherwise}
-    \end{cases}
-\end{equation}
-guaranteeing that $\|\vec{x}_{\text{tfidf}}(d)\|_2 = 1$ for all non-empty passages.
-
-\subsection{Vocabulary Selection Discipline and Semantic Clustering}
-The vocabulary is extracted using \texttt{sklearn.feature\_extraction.text.TfidfVectorizer}~\cite{pedregosa2011scikit} parameterized with \texttt{ngram\_range=(1, 2)}, \texttt{max\_features=60}, \texttt{sublinear\_tf=True}, and \texttt{stop\_words=\textquotesingle english\textquotesingle}. The threshold $K_{\text{tfidf}} = 60$ was chosen deliberately: it avoids the curse of dimensionality and prevents sparse unigram tails from drowning out the 13 continuous linguistic and keyword features, while capturing the 60 most critical institutional anchor tokens.
-
-The resulting 60 TF-IDF features naturally partition into four coherent campus semantic clusters:
-\begin{enumerate}
-    \item \textbf{Institutional Identifiers \& Faculty Designations} (7 terms): \\
-    \texttt{tfidf\_abv}, \texttt{tfidf\_abv\_iiitm}, \texttt{tfidf\_dr}, \texttt{tfidf\_gwalior}, \texttt{tfidf\_iiitm}, \texttt{tfidf\_institute}, \texttt{tfidf\_kumar}. \\
-    These terms establish institutional locality and official authorship across publications and notices.
-
-    \item \textbf{Curricular \& Academic Semantics} (29 terms): \\
-    \texttt{tfidf\_analysis}, \texttt{tfidf\_code}, \texttt{tfidf\_code\_subject}, \texttt{tfidf\_contents}, \texttt{tfidf\_course}, \texttt{tfidf\_curriculum}, \texttt{tfidf\_data}, \texttt{tfidf\_design}, \texttt{tfidf\_entry}, \texttt{tfidf\_ii}, \texttt{tfidf\_information}, \texttt{tfidf\_introduction}, \texttt{tfidf\_ipg}, \texttt{tfidf\_lab}, \texttt{tfidf\_learning}, \texttt{tfidf\_management}, \texttt{tfidf\_mba}, \texttt{tfidf\_module}, \texttt{tfidf\_objectives}, \texttt{tfidf\_prerequisite}, \texttt{tfidf\_research}, \texttt{tfidf\_semester}, \texttt{tfidf\_students}, \texttt{tfidf\_subject}, \texttt{tfidf\_systems}, \texttt{tfidf\_tech}, \texttt{tfidf\_technology}, \texttt{tfidf\_title}, \texttt{tfidf\_title\_subject}. \\
-    This cluster encapsulates degree structures, course syllabi, laboratory requirements, and pedagogical objectives.
-
-    \item \textbf{Administrative, Governance \& Reporting Lexicon} (15 terms): \\
-    \texttt{tfidf\_accounts}, \texttt{tfidf\_annual}, \texttt{tfidf\_applications}, \texttt{tfidf\_brief}, \texttt{tfidf\_cid}, \texttt{tfidf\_document}, \texttt{tfidf\_file}, \texttt{tfidf\_final}, \texttt{tfidf\_july}, \texttt{tfidf\_page}, \texttt{tfidf\_pdf}, \texttt{tfidf\_report}, \texttt{tfidf\_table}, \texttt{tfidf\_total}, \texttt{tfidf\_year}. \\
-    These features correlate strongly with audit reports, annual accounts, executive gazettes, and formal documentation metadata.
-
-    \item \textbf{Numerical, Temporal \& Structural Tokens} (9 terms): \\
-    \texttt{tfidf\_00}, \texttt{tfidf\_00\_00}, \texttt{tfidf\_000}, \texttt{tfidf\_10}, \texttt{tfidf\_2022}, \texttt{tfidf\_2023}, \texttt{tfidf\_21}, \texttt{tfidf\_23}, \texttt{tfidf\_24}. \\
-    These n-grams capture fiscal currency quantities (e.g., \texttt{.00}, \texttt{000}), academic session years (e.g., \texttt{2022-23}, \texttt{2023-24}), and section indices generated during tabular PDF verbalization.
-\end{enumerate}
-
-\section{Feature Vector Synthesis and Z-Score Normalization}
+\section{Z-Score Standardisation}
 \label{sec:vector_synthesis}
 
-The integration of continuous structural lengths, bounded percentage densities, and $L_2$-normalized TF-IDF weights yields a raw composite feature vector with drastically disparate dynamic ranges. For example, raw character counts $x_0$ span up to 14,805 with an empirical variance exceeding $7.5 \times 10^5$, whereas individual TF-IDF weights $x_{13\dots72}$ have a theoretical maximum of 1.0 and empirical variances on the order of $0.01$.
-
-If fed directly into distance-based machine learning algorithms—such as $K$-Means clustering, $K$-Nearest Neighbors (KNN), or Support Vector Machines (SVM)—the Euclidean distance calculation:
+Raw character counts reach $O(10^4)$ while TF-IDF weights lie in $[0,1]$, so Euclidean distance would be dominated by scale. All 73 features are $z$-score standardised using statistics computed \emph{exclusively on the training split} ($N_{\text{train}} = 16{,}370$) to prevent data leakage:
 \begin{equation}
-    d(\vec{x}_a, \vec{x}_b) = \sqrt{\sum_{j=1}^{73} (x_{a, j} - x_{b, j})^2}
+    \vec{z}_i = \frac{\vec{x}_i - \vec{\mu}_{\text{train}}}{\vec{\sigma}_{\text{train}} + \epsilon}, \qquad \epsilon = 10^{-12}
 \end{equation}
-would be entirely dominated by character count and word count. The 60 TF-IDF features and 5 domain keyword densities would exert virtually zero mathematical influence on cluster assignments or margin boundaries. Furthermore, unscaled features cause severe gradient oscillation in logistic regression and neural networks~\cite{pedregosa2011scikit}.
 
-To resolve this dimensional scale distortion, the composite vector space is formalized and normalized according to Definition~\ref{def:feature_mapping}.
+Test and inference vectors are transformed with the same frozen $(\vec{\mu}_{\text{train}}, \vec{\sigma}_{\text{train}})$.
 
-\begin{tcolorbox}[definitionbox, title=\textbf{Definition 4.1: Multi-Modal Feature Mapping and Metric-Invariant $Z$-Score Standardization}]
-\label{def:feature_mapping}
-Let $\mathcal{T}_{\text{clean}}$ denote the corpus of sanitized, deduplicated campus text chunks ($N = |\mathcal{T}_{\text{clean}}| = 20,463$). The feature extraction pipeline defines a deterministic composite mapping:
-\begin{equation}
-    \Phi_{\text{feat}}: \mathcal{T}_{\text{clean}} \longrightarrow \mathbb{R}^{73}
-\end{equation}
-mapping each clean text passage $T_i \in \mathcal{T}_{\text{clean}}$ into a 73-dimensional Euclidean vector partitioned across three orthogonal modal subspaces:
-\begin{equation}
-    \Phi_{\text{feat}}(T_i) = \vec{x}_i = \begin{bmatrix} \vec{x}_{\text{ling}}(T_i) \\ \vec{x}_{\text{kw}}(T_i) \\ \vec{x}_{\text{tfidf}}(T_i) \end{bmatrix} \in \mathbb{R}^{73}
-\end{equation}
-where:
-\begin{enumerate}
-    \item \textbf{Continuous Structural \& Linguistic Subspace} ($\vec{x}_{\text{ling}} \in \mathbb{R}^8$):
-    \begin{equation}
-        \vec{x}_{\text{ling}}(T_i) = \big[C, \; N_w, \; \bar{L}_w, \; S, \; R_{\text{upper}}, \; D_{\text{num}}, \; D_{\text{punct}}, \; \text{TTR}\big]^\top
-    \end{equation}
-    capturing passage geometry, typographical structure, and lexical variety.
-    \item \textbf{Domain Keyword Frequency Density Subspace} ($\vec{x}_{\text{kw}} \in \mathbb{R}^5$):
-    \begin{equation}
-        \vec{x}_{\text{kw}}(T_i) = \big[\rho_{\text{acad}}, \; \rho_{\text{facil}}, \; \rho_{\text{admiss}}, \; \rho_{\text{event}}, \; \rho_{\text{admin}}\big]^\top
-    \end{equation}
-    quantifying domain keyword concentrations per 100 words via precompiled word-boundary regular expressions across the 5 campus thematic classes.
-    \item \textbf{Sublinear Normalized TF-IDF Subspace} ($\vec{x}_{\text{tfidf}} \in \mathbb{R}^{60}$):
-    \begin{equation}
-        \vec{x}_{\text{tfidf}}(T_i) = \big[x_{\text{tfidf}, 1}, \; x_{\text{tfidf}, 2}, \; \dots, \; x_{\text{tfidf}, 60}\big]^\top, \quad \|\vec{x}_{\text{tfidf}}\|_2 \in \{0, 1\}
-    \end{equation}
-    representing salient unigram and bigram distribution weights under logarithmic term-frequency attenuation, smooth document frequency inverse scaling, and Euclidean $L_2$ unit normalization.
-\end{enumerate}
-To eliminate dimensional scale distortion across distance-based algorithms, the raw feature matrix $\mathbf{X} \in \mathbb{R}^{N \times 73}$ is transformed via element-wise \hyperlink{glo:zscore}{\textbf{$z$-score standardization}}:
-\begin{equation}
-    \zeta: \mathbb{R}^{73} \longrightarrow \mathbb{R}^{73}, \qquad \vec{z} = \zeta(\vec{x}) = \frac{\vec{x} - \vec{\mu}_{\text{train}}}{\vec{\sigma}_{\text{train}} + \epsilon \vec{1}}
-\end{equation}
-where empirical parameters $\vec{\mu}_{\text{train}} \in \mathbb{R}^{73}$ and $\vec{\sigma}_{\text{train}} \in \mathbb{R}^{73}$ are computed strictly on the training partition ($N_{\text{train}} = 16,370$):
-\begin{equation}
-    \mu_j = \frac{1}{N_{\text{train}}} \sum_{i=1}^{N_{\text{train}}} x_{ij}, \qquad \sigma_j = \sqrt{\frac{1}{N_{\text{train}}} \sum_{i=1}^{N_{\text{train}}} (x_{ij} - \mu_j)^2}
-\end{equation}
-and $\epsilon = 10^{-12}$ guarantees numerical stability against zero-variance features, enforcing $\mathbb{E}[\vec{z}] = \vec{0}$ and $\mathbb{V}\text{ar}(\vec{z}) = \vec{1}$.
-\end{tcolorbox}
+%% ── §4.6 Dataset ─────────────────────────────────────────────────────────────
 
-\subsection{Data Leakage Prevention Protocol}
-In strict adherence to empirical machine learning discipline, standardization parameters are computed exclusively over the training partition:
-\begin{equation}
-    \vec{\mu}_{\text{train}} = \frac{1}{N_{\text{train}}} \sum_{i \in \mathcal{D}_{\text{train}}} \vec{x}_i, \quad \vec{\sigma}_{\text{train}} = \sqrt{\frac{1}{N_{\text{train}}} \sum_{i \in \mathcal{D}_{\text{train}}} (\vec{x}_i - \vec{\mu}_{\text{train}})^2}
-\end{equation}
-During evaluation, the holdout test vectors $\vec{x}_{\text{test}}$ and real-time inference queries $\vec{x}_{\text{query}}$ are transformed using the frozen parameters $(\vec{\mu}_{\text{train}}, \vec{\sigma}_{\text{train}})$. Computing scaling statistics over the combined dataset prior to splitting would constitute information leakage (data snooping), artificially inflating evaluation scores and corrupting benchmark validity.
-
-\section{Comprehensive 73-Dimensional Vector Space Architecture}
-\label{sec:comprehensive_table}
-
-Table~\ref{tab:73_dimensional_feature_space} provides a comprehensive publication reference of all 73 feature dimensions engineered across the Sputnik pipeline, detailing index ranges, mathematical notations, empirical bounds, corpus statistics, and operational campus semantics.
-
-\begin{table}[!htbp]
-\centering
-\small
-\setlength{\tabcolsep}{5pt}
-\renewcommand{\arraystretch}{1.35}
-\caption{Comprehensive 73-Dimensional Multi-Modal Vector Space Specification. Features span 8 continuous structural metrics, 5 domain keyword densities, and 60 sublinear TF-IDF features across 20,463 records.}
-\label{tab:73_dimensional_feature_space}
-\begin{tabularx}{\textwidth}{c >{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}X}
-\toprule
-\textbf{Idx} & \textbf{Feature Identifier} & \textbf{Distribution ($\mu \pm \sigma$)} & \textbf{Mathematical Definition \& Campus Semantics} \\
-\midrule
-\multicolumn{4}{l}{\textbf{Block I: Continuous Structural \& Linguistic Features ($\vec{x}_{\text{ling}} \in \mathbb{R}^8$)}} \\
-0 & \texttt{char\_count} & $1276.5 \pm 868.8$ ($[93, 14805]$) & $C = \sum_{c \in T_i} 1$; absolute character volume, discriminates brief stubs from circulars. \\
-\hdashline
-1 & \texttt{word\_count} & $188.5 \pm 130.6$ ($[20, 2212]$) & $N_w = \sum_{w \in W_i} 1$; whitespace-delimited word tokens, base length normalizer. \\
-\hdashline
-2 & \texttt{avg\_word\_length} & $5.86 \pm 1.00$ ($[1.89, 22.39]$) & $\bar{L}_w = \frac{1}{N_w^*} \sum |w|$; lexical complexity proxy, elevated in technical text. \\
-\hdashline
-3 & \texttt{sentence\_count} & $18.87 \pm 27.21$ ($[1, 811]$) & $S = |\text{split}(r\text{\textquotesingle}[.!?]+\text{\textquotesingle})|$; syntactic segmentation, high in itemized agendas. \\
-\hdashline
-4 & \texttt{uppercase\_ratio} & $0.079 \pm 0.045$ ($[0.004, 0.601]$) & $R_{\text{upper}} = \frac{\sum \mathbb{I}[c \in \text{Upper}]}{C^*}$; administrative acronyms (\texttt{BOG}, \texttt{NIRF}) and codes. \\
-\hdashline
-5 & \texttt{digit\_density} & $0.060 \pm 0.077$ ($[0, 0.619]$) & $D_{\text{num}} = \frac{\sum \mathbb{I}[c \in \text{Digit}]}{C^*}$; elevated in fee matrices, dates, tender numbers. \\
-\hdashline
-6 & \texttt{punctuation\_density} & $0.070 \pm 0.054$ ($[0, 0.765]$) & $D_{\text{punct}} = \frac{\sum \mathbb{I}[c \in \text{Punct}]}{C^*}$; detects verbalized tabular schemas and delimiters. \\
-\hdashline
-7 & \texttt{lexical\_diversity} & $0.589 \pm 0.163$ ($[0.079, 1.00]$) & $\text{TTR} = \frac{|V_{T_i}|}{N_w^*}$; Type-Token Ratio, high in varied prose, low in rosters. \\
-\midrule
-\multicolumn{4}{l}{\textbf{Block II: Institutional Domain Keyword Densities ($\vec{x}_{\text{kw}} \in \mathbb{R}^5$, $\rho_k = \frac{\text{Hits}(\mathcal{K}_k)}{N_w^*} \times 100\%$)}} \\
-8 & \texttt{kw\_academic\_density} & $1.768 \pm 2.540\%$ ($[0, 27.3\%]$) & Degree requirements, grading systems, course structures, laboratories. \\
-\hdashline
-9 & \texttt{kw\_facility\_density} & $0.403 \pm 1.153\%$ ($[0, 18.9\%]$) & Hostels (Aravali, Nilgiri), mess menus, sports centre, dispensary. \\
-\hdashline
-10 & \texttt{kw\_admission\_density} & $0.322 \pm 1.043\%$ ($[0, 15.6\%]$) & Eligibility criteria, seat matrix, CAT/GATE counselling, placement tenders. \\
-\hdashline
-11 & \texttt{kw\_event\_density} & $0.323 \pm 0.834\%$ ($[0, 13.5\%]$) & Conferences, cultural fests (Aurora, Infotsav), convocations, notices. \\
-\hdashline
-12 & \texttt{kw\_admin\_density} & $0.825 \pm 1.584\%$ ($[0, 33.3\%]$) & Director circulars, Senate, Board of Governors, RTI disclosures, audits. \\
-\midrule
-\multicolumn{4}{l}{\textbf{Block III: Sublinear TF-IDF Lexical \& N-Gram Subspace ($\vec{x}_{\text{tfidf}} \in \mathbb{R}^{60}$, $w = (1+\ln\text{tf})\operatorname{idf}$)}} \\
-13--21 & \texttt{tfidf\_00} \dots \texttt{tfidf\_24} & $0.045 \pm 0.126$ ($[0, 1.0]$) & Numerical \& session years: \texttt{2022}, \texttt{2023}, \texttt{10}, \texttt{00}, \texttt{00\_00}, \texttt{21}, \texttt{23}, \texttt{24}. \\
-\hdashline
-22--23 & \texttt{tfidf\_abv}, \texttt{abv\_iiitm} & $0.048 \pm 0.110$ ($[0, 0.70]$) & Institute title tokens: \texttt{abv}, \texttt{abv\_iiitm}; formal institutional headers. \\
-\hdashline
-24--29 & \texttt{accounts} \dots \texttt{cid} & $0.043 \pm 0.114$ ($[0, 1.0]$) & Audit and administrative tokens: \texttt{accounts}, \texttt{annual}, \texttt{applications}, \texttt{brief}, \texttt{cid}. \\
-\hdashline
-30--36 & \texttt{code} \dots \texttt{design} & $0.051 \pm 0.106$ ($[0, 1.0]$) & Curricular mechanics: \texttt{code}, \texttt{code\_subject}, \texttt{contents}, \texttt{course}, \texttt{data}, \texttt{design}. \\
-\hdashline
-37--44 & \texttt{document} \dots \texttt{iiitm} & $0.061 \pm 0.124$ ($[0, 1.0]$) & Document metadata: \texttt{file}, \texttt{final}, \texttt{gwalior}, \texttt{ii}, \texttt{iiitm}, \texttt{dr}, \texttt{entry}. \\
-\hdashline
-45--56 & \texttt{information} \dots \texttt{objectives} & $0.048 \pm 0.111$ ($[0, 1.0]$) & Academic syllabus: \texttt{institute}, \texttt{ipg}, \texttt{lab}, \texttt{learning}, \texttt{mba}, \texttt{module}, \texttt{objectives}. \\
-\hdashline
-57--65 & \texttt{page} \dots \texttt{systems} & $0.053 \pm 0.108$ ($[0, 1.0]$) & Reporting and course concepts: \texttt{pdf}, \texttt{prerequisite}, \texttt{report}, \texttt{semester}, \texttt{subject}, \texttt{systems}. \\
-\hdashline
-66--72 & \texttt{table} \dots \texttt{year} & $0.045 \pm 0.107$ ($[0, 1.0]$) & Tabular formatting tokens: \texttt{table}, \texttt{tech}, \texttt{technology}, \texttt{title}, \texttt{total}, \texttt{year}. \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\section{Dataset Geometry, Class Distributions, and Persistence}
+\section{Dataset and Class Distribution}
 \label{sec:dataset_geometry}
 
-Following multi-modal feature extraction and standardization, the complete dataset was compiled and persisted to disk at \texttt{data/processed/sputnik\_ml\_dataset.csv}. The matrix occupies 11.9~MB and comprises exactly \textbf{20,463 rows and 76 columns}. The first three columns encode passage metadata:
-\begin{itemize}
-    \item \texttt{doc\_id} (string): Deterministic unique passage identifier linking directly to the raw source document and chunk sequence number (e.g., \texttt{doc\_0412\_chunk\_03}).
-    \item \texttt{category} (string): The human-readable ground-truth campus domain label.
-    \item \texttt{label} (integer $\in \{0, 1, 2, 3, 4\}$): Deterministic zero-indexed target encoded by \texttt{sklearn.preprocessing.LabelEncoder} alphabetically over the five classes.
-\end{itemize}
-The remaining 73 columns contain the continuous numerical features ($x_0$ to $x_{72}$). A strict data integrity invariant is enforced across the pipeline: \textbf{zero null, NaN, or infinite values exist anywhere in the matrix}.
-
-\subsection{Resolution of the 72 versus 73 Continuous Feature Discrepancy}
-Earlier project documentation occasionally cited ``72 continuous features'' under the assumption of four non-feature metadata columns: unique document ID, raw text, category name, and integer label. In the production implementation of \texttt{src/sputnik/preprocessing/feature\_extractor.py}, the raw text column was intentionally omitted from disk persistence to:
-\begin{enumerate}
-    \item Prevent file size inflation from storing 20,463 multi-sentence text paragraphs, keeping the disk payload strictly compact (11.9~MB);
-    \item Ensure rapid, zero-overhead memory ingestion into high-performance NumPy arrays for downstream machine learning estimators.
-\end{enumerate}
-Consequently, only three metadata columns are persisted: \texttt{doc\_id} (string identifier), \texttt{category} (string ground-truth name), and \texttt{label} (encoded integer $y \in \{0, \dots, 4\}$). Subtracting these 3 non-feature columns from the 76 total CSV columns yields exactly \textbf{73 continuous numerical features}:
+The finalised feature matrix $\mathbf{Z} \in \mathbb{R}^{20463 \times 73}$ is persisted at \texttt{data/processed/sputnik\_ml\_dataset.csv} (11.9~MB, zero missing values). Each row stores three metadata columns (\texttt{doc\_id}, \texttt{category}, \texttt{label}) plus 73 continuous features:
 \begin{equation}
-    D = 8 \text{ (linguistic)} + 5 \text{ (keyword density)} + 60 \text{ (sublinear TF-IDF)} = 73
+    D = 8\;(\text{linguistic}) + 5\;(\text{keyword}) + 60\;(\text{TF-IDF}) = 73
 \end{equation}
-This 73-dimensional geometry is confirmed across all production configuration files, including \texttt{label\_mapping.json} (\texttt{\textquotesingle num\_features\textquotesingle: 73}) and downstream model estimators.
 
-\subsection{Historical Progression: Pilot Subset vs. Production Corpus}
-To provide authentic context regarding the development of the Sputnik data foundation, Table~\ref{tab:dataset_evolution} documents the progression from the early Phase 0 pilot crawl to the final Phase 2 production corpus.
+The corpus is naturally imbalanced: Academics \& Curriculum dominates at 54.46\% (11,145 passages), followed by Administration \& Governance at 31.72\% (6,491). Minority classes (Admissions \& Careers at 7.58\%, Events \& Notices at 4.75\%, and Campus Facilities \& Hostels at 1.48\%) are handled via Stratified 5-Fold Cross-Validation and Macro-Averaged F1 in Chapters~6--7.
 
-\begin{table}[!htbp]
-\centering
-\small
-\renewcommand{\arraystretch}{1.35}
-\caption{Evolution of Sputnik Corpus from Exploratory Pilot to Production ML Matrix.}
-\label{tab:dataset_evolution}
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.2cm} c c >{\raggedright\arraybackslash}X}
-\toprule
-\textbf{Pipeline Milestone} & \textbf{Record Count} & \textbf{Feature Count} & \textbf{Architectural Description \& Integrity Guarantee} \\
-\midrule
-Phase 0 Pilot Crawl & 1,780 documents & 76 columns & Whole-page initial scrape without deep DOM segregation; suffered from multi-topic document bleeding. \\
-\hdashline
-Phase 1 Cleaning & 1,453 HTML / 344 PDFs & Unstructured & Purged 30+ DOM non-semantic selectors; recovered 128 scanned physical notices via Tesseract OCR at 150 DPI. \\
-\hdashline
-Phase 2 Production & \textbf{20,463 passages} & \textbf{76 columns} & Generated via 180-word \hyperlink{glo:sliding_window}{sliding-window chunking} (140-word stride) and 4,988 \hyperlink{glo:table_verbalization}{verbalized PDF tables}; persisted at \texttt{sputnik\_ml\_dataset.csv} with zero missing values. \\
-\bottomrule
-\end{tabularx}
-\end{table}
+%% ── §4.7 Summary ─────────────────────────────────────────────────────────────
 
-The preliminary prototyping phase utilized a pilot corpus of 1,780 passages derived exclusively from shallow web crawls of primary institute HTML pages. While this pilot established initial feasibility, it exhibited severe class imbalance and lacked deep administrative, financial, and curricular coverage. In the final production pipeline, multi-modal ingestion expanded the corpus to 20,463 passages: 1,780 passages from segregated multi-topic HTML web pages, 13,695 passages extracted from 348 institutional PDF documents (including 128 legacy mimeographed notices parsed via Tesseract OCR), and 4,988 row-tuple verbalized passages synthesized from complex administrative and curricular data tables. Both the pilot and production corpora adhere to the identical 73-dimensional mathematical feature schema.
-
-\subsection{Ground-Truth Class Distributions and Imbalance Discipline}
-Table~\ref{tab:class_distribution} presents the exact empirical class distributions across the 20,463 records in \texttt{sputnik\_ml\_dataset.csv}.
-
-\begin{table}[!htbp]
-\centering
-\small
-\renewcommand{\arraystretch}{1.35}
-\caption{Empirical Class Distribution and Ground-Truth Semantic Mapping across the 20,463 Sputnik Production Passages.}
-\label{tab:class_distribution}
-\begin{tabularx}{\textwidth}{c >{\raggedright\arraybackslash}p{4.2cm} c c >{\raggedright\arraybackslash}X}
-\toprule
-\textbf{Label} & \textbf{Campus Category Name} & \textbf{Passages ($N$)} & \textbf{Share (\%)} & \textbf{Primary Institutional Scope and Topics} \\
-\midrule
-0 & \textbf{Academics \& Curriculum} & 11,145 & 54.46\% & Course syllabi, grading schemes, degree ordinances, lecture schedules, lab requirements. \\
-\hdashline
-1 & \textbf{Administration \& Governance} & 6,491 & 31.72\% & Board of Governors minutes, Senate resolutions, administrative rosters, financial audits. \\
-\hdashline
-2 & \textbf{Admissions \& Careers} & 1,552 & 7.58\% & Seat allocation matrices, JEE/GATE eligibility, training \& placement brochures, tenders. \\
-\hdashline
-3 & \textbf{Campus Facilities \& Hostels} & 303 & 1.48\% & Hostel allotments (Aravali, Nilgiri), dining mess menus, sports facilities, dispensary notices. \\
-\hdashline
-4 & \textbf{Events \& Notices} & 972 & 4.75\% & Convocations, Aurora/Infotsav cultural fests, international conferences, workshop circulars. \\
-\midrule
-\multicolumn{2}{l}{\textbf{Total Production Dataset}} & \textbf{20,463} & \textbf{100.00\%} & \textbf{11.9 MB uncompressed tabular CSV; zero missing values.} \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-The empirical distribution reveals an authentic institutional class imbalance. Academic curricula and administrative gazettes naturally dominate university archives, comprising over 86\% of all published institutional documentation. Conversely, campus facility notices and student club announcements are frequently short-lived, transient documents that generate significantly fewer permanent web pages.
-
-In accordance with scientific monograph authoring principles, we explicitly rejected artificial data manipulation techniques, such as Synthetic Minority Over-sampling Technique (SMOTE) or random under-sampling. In domain-specific language modeling, interpolating synthetic points between sparse high-dimensional text vectors introduces ungrounded, nonsensical feature combinations that distort the true manifold geometry. Instead, Sputnik embraces the authentic empirical distribution and enforces \textbf{Stratified 5-Fold Cross-Validation} and \textbf{Macro-Averaged F1-Scores} during downstream classification (Chapters~6 and 7), ensuring that minority classes (such as Facilities at 1.48\%) receive equal evaluative weight without distorting real-world prior probabilities.
-
-\section{Summary and Downstream Propagation to Unsupervised Clustering}
+\section{Chapter Summary}
 \label{sec:feat_summary}
 
-The engineering of the 73-dimensional multi-modal vector space provides a robust, mathematically principled foundation for the entire Sputnik machine learning and retrieval ecosystem. Table~\ref{tab:feature_mechanisms_glossary} synthesizes the core algorithmic mechanisms designed throughout this chapter, accompanied by their plain-English explanations, engineering rationale, and the critical failure modes they prevent.
-
-\begin{table}[!htbp]
-\centering
-\small
-\renewcommand{\arraystretch}{1.35}
-\caption{Mechanisms Glossary: Core Feature Engineering Algorithms and Safeguards.}
-\label{tab:feature_mechanisms_glossary}
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{4.8cm} >{\raggedright\arraybackslash}X}
-\toprule
-\textbf{Mechanism / Routine} & \textbf{Plain-English Engineering Meaning} & \textbf{Failure Mode Prevented / Operational Purpose} \\
-\midrule
-\textbf{Multi-Modal Vector Space} & Combining surface structural stats, keyword densities, and TF-IDF into one vector. & Prevents single-modality blindness where models mistake a financial table for a syllabus. \\
-\hdashline
-\hyperlink{glo:sublinear_tf}{\textbf{Sublinear TF Scaling}} & Replacing raw word counts with logarithmic damping: $1 + \ln(\text{tf})$. & Prevents repetitive boilerplate in long legal gazettes from completely drowning out rare topical words. \\
-\hdashline
-\textbf{Precompiled Regex Engine} & Sorting category keywords by length and matching them with exact word boundaries $\backslash\text{b}$. & Prevents false substring matches (e.g., matching \texttt{cat} in \texttt{certificate}) and accelerates corpus extraction by $30\times$. \\
-\hdashline
-\hyperlink{glo:zscore}{\textbf{$Z$-Score Standardization}} & Transforming each feature to have zero mean and unit variance: $z = (x - \mu) / \sigma$. & Stops large-magnitude features (character count) from dominating Euclidean distance calculations in $K$-Means and KNN. \\
-\hdashline
-\textbf{Safe Denominator Clamps} & Enforcing $\max(N_w, 1)$ and $\max(C, 1)$ across all ratio and density computations. & Eliminates zero-division runtime exceptions and NaN corruption on short stubs or empty headers. \\
-\hdashline
-\textbf{Leakage Isolation Guard} & Fitting standardization parameters strictly on training partitions and caching them. & Eliminates data snooping and optimistic evaluation bias during test-set benchmarking. \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\subsection{Milestone Artifacts and Downstream Pipeline Handoff}
-This milestone established two immutable, fully validated persistent deliverables in the Sputnik workspace:
-\begin{enumerate}
-    \item \texttt{data/processed/sputnik\_ml\_dataset.csv}: The master 20,463-row by 76-column matrix serving as the primary input for all subsequent machine learning algorithms.
-    \item \texttt{data/processed/label\_mapping.json}: The authoritative metadata catalog formalizing feature column sequences, class name mappings, and label encoding integers.
-\end{enumerate}
-
-With the standardized multi-modal feature matrix $\mathbf{Z} \in \mathbb{R}^{20463 \times 73}$ successfully constructed, the pipeline advances directly to Chapter~5, where unsupervised $K$-Means clustering ($K=5$) and 2D Principal Component Analysis (PCA) are applied to discover the natural topological manifold of the ABV-IIITM Gwalior knowledge domain. Complete production source code for the feature extraction routines is documented in Appendix~\ref{app:features}.
+In this chapter, we engineered an interpretable 73-dimensional multi-modal vector space combining 8 continuous linguistic measurements, 5 domain keyword densities, and 60 sublinear TF-IDF features. By applying metric-invariant $Z$-score standardization strictly on the training partition ($N_{\text{train}} = 16{,}370$), we eliminated dimensional scale distortion while preventing data leakage. The resulting master matrix $\mathbf{Z} \in \mathbb{R}^{20463 \times 73}$ provides the standardized numerical foundation for both unsupervised clustering in Chapter~5 and the supervised classification suite in Chapter~6. Source code for feature extraction routines is documented in Appendix~\ref{app:features}.

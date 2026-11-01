@@ -1,56 +1,132 @@
 \chapter{Sputnik Campus Chatbot Architecture}
+\label{chap:chatbot_architecture}
 
-\section{System Overview}
-The practical culmination of this research is the \textbf{Sputnik Campus Chatbot Engine}, implemented in \texttt{src/sputnik/chatbot/}. Rather than relying on ungrounded black-box neural generation, Sputnik pairs statistical query classification with classical vector space passage retrieval to provide deterministic, verifiable answers cited directly from official ABV-IIITM documentation.
+\section{System Overview \& Architecture}
+\label{sec:system_overview}
 
-Figure~\ref{fig:system_architecture} illustrates the end-to-end file-by-file data pipeline and architecture of Sputnik, tracing data transformation across raw collection, preprocessing, feature extraction, supervised and unsupervised model training, passage indexing, statistical query routing, and conversational response generation.
+The practical culmination of our machine learning pipeline is the \textbf{Sputnik Campus Chatbot Engine}, implemented in \texttt{src/sputnik/chatbot/}. Rather than relying on ungrounded generative models that risk hallucinating campus regulations, dates, or fee figures, Sputnik combines statistical intent classification with domain-filtered vector retrieval to deliver factual, verifiable answers cited directly from official ABV-IIITM Gwalior documentation.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=\textwidth]{assets/system_architecture_flowchart.png}
-    \caption{End-to-End System Architecture and File-by-File Data Pipeline Workflow.}
+    \caption{End-to-end Sputnik system architecture: tracing the complete workflow from raw web crawling and OCR table extraction to feature normalization, multi-model evaluation, and grounded chatbot retrieval.}
     \label{fig:system_architecture}
 \end{figure}
 
-\section{Core Component Pipeline}
-The system pipeline operates in four coordinated stages:
+%% ── §8.2 Intent-Guided Grounded RAG ───────────────────────────────────────────
+
+\section{Intent-Guided Grounded Retrieval}
+\label{sec:grounded_rag}
+
+To ensure high answer accuracy, Sputnik implements an intent-guided \hyperlink{glo:rag}{\textbf{Retrieval-Augmented Generation (RAG)}} pipeline. Instead of searching the entire campus archive blindly, the system uses the supervised classification models from Chapter~6 as an intelligent routing layer to filter out irrelevant documents before computing similarity.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{assets/08_grounded_rag_and_selective_abstention.png}
+    \caption{Sputnik Grounded RAG and Verification Architecture: incoming queries are classified into campus domains, filtered through candidate document stores, and audited by a multi-tier grounding gate before returning verified answers or selectively abstaining.}
+    \label{fig:grounded_rag_pipeline}
+\end{figure}
+
+The query-answering workflow operates in four sequential stages:
+
 \begin{enumerate}
-    \item \textbf{Query Preprocessing}: When a student enters a natural language query (e.g., \textit{"Where is the boys hostel mess located and what are timings?"}), the preprocessor computes linguistic metrics and keyword term densities matching the training feature space.
+    \item \textbf{Query Vectorization}: When a student submits a natural language question (e.g., \textit{``What are the hostel dining mess facilities and timings?''}), the text undergoes preprocessing where structural metrics, domain keyword densities, and TF-IDF weights are extracted to construct a query vector $\vec{x}_{\text{query}} \in \mathbb{R}^{73}$.
     
-    \item \textbf{Statistical Intent Routing}: The query vector is passed to the trained classifier (Multinomial Logistic Regression or Linear SVM). The model predicts the institutional domain:
+    \item \textbf{Statistical Intent Routing}: The query vector is passed to the serialized production classifier (\texttt{models/sputnik\_classifier.joblib}). The model predicts the most relevant institutional category:
     \begin{equation}
         c^* = \arg\max_{k \in \{1,\dots,5\}} P(y = k \mid \vec{x}_{\text{query}})
     \end{equation}
-    alongside a calibrated confidence score.
+    along with a calibrated probability score. This step runs in under 0.05~ms on a single CPU core.
     
-    \item \textbf{Vector Space Retrieval}: The query is vectorized via TF-IDF against the vocabulary space. Cosine similarity is evaluated across all 1,780 indexed passages:
+    \item \textbf{Domain-Boosted Vector Retrieval}: The query is compared against the 20,463 indexed campus passages in \texttt{data/interim/cleaned\_corpus.json} using \hyperlink{glo:cosine_similarity}{\textbf{Cosine Similarity}}:
     \begin{equation}
-        \text{sim}(q, d_j) = \frac{\vec{v}_q \cdot \vec{v}_{d_j}}{||\vec{v}_q||_2 \, ||\vec{v}_{d_j}||_2}
+        \text{sim}(\vec{q}, \vec{d}_j) = \frac{\vec{q} \cdot \vec{d}_j}{\|\vec{q}\|_2 \, \|\vec{d}_j\|_2}
     \end{equation}
-    Documents matching the predicted domain $c^*$ receive a 25\% relevance score boost, prioritizing domain-congruent institutional excerpts.
+    Passages originating from the predicted category $c^*$ receive a 25\% relevance score boost. This domain bonus prioritizes contextually congruent administrative excerpts while suppressing cross-domain false positives.
     
-    \item \textbf{Grounded Answer Synthesis}: The top-ranking passages are returned with their official source URLs, document identifiers, and confidence indicators. If a query yields low cosine similarity ($<0.04$), a graceful fallback directs the student to the official administrative portal.
+    \item \textbf{Multi-Tier Grounding Verification}: Before presenting retrieved excerpts to the user, the candidate passages must pass three strict verification gates implemented in \texttt{SputnikGroundedVerifier}:
+    \begin{itemize}
+        \item \textbf{Entity Gating}: Ensures that candidate passages discuss the core subject of the inquiry (e.g., verifying that a mess inquiry matches dining documents rather than administrative clearance checklists).
+        \item \textbf{Lexical Coverage}: Requires the passage to contain at least 35\% of the query's non-stopword content tokens.
+        \item \textbf{Similarity Floor}: Rejects candidate matches with cosine similarity below $\text{sim}_{\min} = 0.14$.
+    \end{itemize}
 \end{enumerate}
 
-\section{Interactive CLI Deployment}
-An interactive command-line interface was implemented in \texttt{src/sputnik/chatbot/cli.py}, enabling real-time terminal queries:
+%% ── §8.3 Selective Abstention ─────────────────────────────────────────────────
+
+\section{Selective Abstention: Knowing When to Say NO}
+\label{sec:selective_abstention}
+
+A primary vulnerability of open-domain automated assistants is hallucination (generating plausible-sounding but factually false answers when knowledge is missing). To guarantee institutional reliability, Sputnik enforces \hyperlink{glo:selective_abstention}{\textbf{Selective Abstention}}.
+
+When a query falls outside the indexed knowledge base or requests real-time physical information (such as fluctuating daily dining menus or immediate notices posted on physical hostel boards), the grounding gate intentionally declines to produce a speculative answer:
+\begin{equation}
+    \text{Response}(q) = \begin{cases}
+        \text{FormatGroundedAnswer}(\text{Passage}_1, \text{URL}_1), & \text{if } \text{PassesAudit}(q, \text{Passage}_1) \\
+        \text{SelectiveAbstentionNotice}(q), & \text{otherwise}
+    \end{cases}
+\end{equation}
+
+In abstention mode, Sputnik politely explains that the requested detail is unindexed or managed offline, providing direct guidance to the relevant administrative department or physical notice board.
+
+%% ── §8.4 Interactive Deployment and Endpoints ─────────────────────────────────
+
+\section{Interactive CLI Evolution \& Web Integration Roadmap}
+\label{sec:deployment}
+
+To transition the machine learning and retrieval pipelines into daily campus use, Sputnik provides both a flexible terminal interface and a modular web-service integration architecture:
+
+\subsection{Interactive Terminal CLI Evolution}
+The command-line interface implemented in \texttt{src/sputnik/chatbot/cli.py} provides an interactive environment for real-time query answering and model diagnostics:
+\begin{itemize}
+    \item \textbf{Dual Routing Engine Support}: By default, the CLI uses the serialized Multinomial Logistic Regression model for sub-millisecond execution ($<1.2$~ms). Passing the \texttt{--svm} flag enables the Support Vector Machine routing engine (\texttt{python -m src.sputnik.chatbot.cli --svm}) for maximum-margin boundary evaluation.
+    \item \textbf{Transparent Output Display}: For every query, the CLI prints the detected campus category, confidence percentage, grounded excerpt, and verified institutional URL citations.
+    \item \textbf{Interactive Session Controls}: Supports graceful session termination (\texttt{exit}, \texttt{quit}, \texttt{q}) and clean keyboard interrupt handling.
+\end{itemize}
+
+An illustrative terminal session is shown below:
 \begin{lstlisting}[language=bash]
 $ python -m src.sputnik.chatbot.cli
 =================================================================
-Sputnik: ABV-IIITM Gwalior Campus Companion
-Machine Learning Query Routing & Knowledge Retrieval System
+[SPUTNIK] ABV-IIITM Gwalior Campus Companion
+          Machine Learning Query Routing & Knowledge Retrieval
+=================================================================
 Loading models and indexing 20,463 verified campus documents...
-Sputnik is ready!
+[OK] Sputnik is ready! Ask any question about:
+   * Academics & Syllabus       * Hostels & Dining Mess
+   * Admissions & Cutoffs       * Events, Fests & Calendar
+   * Administration & Faculty
 
-Student > What is the B.Tech CSE syllabus?
+Student > What is the B.Tech in CSE curriculum structure?
 
 Sputnik:
 [Academics & Curriculum | Confidence: 99.4%]
-
-The curriculum at ABV-IIITM Gwalior is designed to integrate IT tools
-with management concepts. B.Tech in Computer Science Engineering
-offers core credits in Data Structures, Algorithms, Machine Learning...
-
+-------------------------------------------------------
+The B.Tech in Computer Science and Engineering curriculum integrates
+foundational computing sciences with management principles. Core units
+cover Data Structures, Operating Systems, Machine Learning, and Computer
+Networks alongside practical laboratory credits...
+-------------------------------------------------------
 Source Citation(s):
-  https://www.iiitm.ac.in/course_b-tech-in-computer-science-engineering
+   * https://www.iiitm.ac.in/index.php/en/academics/curriculum
 \end{lstlisting}
+
+\subsection{Institutional Website Integration Architecture}
+To make Sputnik accessible to the entire campus community, the architecture is engineered for direct integration into the official university web portal:
+\begin{itemize}
+    \item \textbf{Asynchronous FastAPI Backend} (\texttt{api.py} / \texttt{src/sputnik/api/server.py}): Powered by Uvicorn, the ASGI application exposes high-performance asynchronous REST endpoints:
+    \begin{itemize}
+        \item \texttt{POST /api/chat}: Ingests JSON query requests \texttt{\{"query": "...", "use\_svm": false\}} and returns structured responses with domain tags, confidence scores, and source URLs.
+        \item \texttt{GET /api/navigate}: Returns waypoint sequences, path lengths, and walking durations for campus navigation.
+        \item \texttt{GET /api/landmarks}: Supplies coordinates and metadata for all 20 campus nodes to support frontend map visualizers.
+        \item \texttt{GET /map}: Serves an interactive Leaflet-based campus map (\texttt{campus\_map.html}) with highlighted path overlays.
+    \end{itemize}
+    \item \textbf{Frontend Widget Integration}: The decoupled REST design allows Sputnik to be embedded into any web framework (React, Next.js, or vanilla JavaScript) as a floating chat widget on the ABV-IIITM homepage, student intranet, and admissions portals, providing 24/7 automated assistance.
+\end{itemize}
+
+%% ── §8.5 Summary ─────────────────────────────────────────────────────────────
+
+\section{Chapter Summary}
+\label{sec:chatbot_summary}
+
+The Sputnik Campus Chatbot Engine translates the machine learning models and text preprocessing pipelines of earlier chapters into a practical conversational system. By combining sub-millisecond intent classification, domain-boosted cosine similarity over 20,463 documents, and multi-tier selective abstention, Sputnik delivers grounded, trustworthy campus guidance with zero hallucinated content. Chapter~9 extends this functionality by introducing an algorithmic graph-based navigation system for physical campus wayfinding.
