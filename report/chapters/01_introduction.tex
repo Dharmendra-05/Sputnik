@@ -51,73 +51,74 @@ The core milestones of this project are:
     \item \textbf{Interactive Campus Chatbot:} Assemble the query routing classifier, grounded retriever, and navigation engine into an interactive command-line interface \cite{lewis2020rag}.
 \end{enumerate}
 
-\section{Document Outline}
-The report is organized into the following chapters: Chapter 2 covers web scraping and real-world crawl failures. Chapter 3 explains text cleaning and table extraction. Chapter 4 describes mathematical feature extraction. Chapter 5 explores $K$-Means clustering and 2D PCA K-Map analysis. Chapter 6 details the supervised classification algorithms. Chapter 7 presents comparative benchmark tables, confusion matrices, and parameter sweeps. Chapter 8 presents the campus chatbot architecture. Chapter 9 presents topological campus navigation. Chapter 10 concludes the report. Finally, the Appendices provide complete Python source code listings.
-
 \clearpage
 \section{Project Repository Architecture}
 \label{sec:repo_architecture}
 The end-to-end implementation of Sputnik is structured modularly across data, model, script, and source directories:
 \begin{lstlisting}[language=bash, basicstyle=\ttfamily\scriptsize, caption={Hierarchical Codebase Architecture of Sputnik}]
 Sputnik/
-|-- api.py                               # FastAPI REST backend and route entrypoint
-|-- start_api.sh                         # Production service daemon boot script
-|-- requirements.txt                     # Frozen Python package dependency manifest
-|-- README.md                            # Project overview and reproduction guide
-|-- ARCHITECTURE.md                      # Technical subsystem architectural specification
+|-- api.py                        # FastAPI REST backend and route entrypoint
+|-- start_api.sh                  # Production service daemon boot script
+|-- requirements.txt              # Frozen Python package dependency manifest
+|-- README.md                     # Project overview and reproduction guide
+|-- ARCHITECTURE.md               # Technical subsystem specification
 |-- data/
-|   |-- raw/                             # Unprocessed raw web and PDF harvests
-|   |   |-- scrape_log.json              # Audit trail of all 2,324 crawler requests
-|   |   |-- pdf_rename_manifest.json     # Content-based hash mapping for PDF titles
-|   |   |-- pdf_extraction_manifest.json # Per-page OCR and text extraction status
-|   |   |-- scraped_web_pages/           # 675 harvested HTML pages (e.g., page_001.html, ...)
-|   |   |-- scraped_pdfs/                # 344 downloaded PDF bulletins (e.g., notice_001.pdf, ...)
-|   |   |-- sectioned_web_pages/         # Cleaned semantic HTML sections (e.g., sec_001.txt, ...)
-|   |   |-- pdf_texts/                   # Extracted raw PDF textual strings (e.g., doc_001.txt, ...)
-|   |   `-- pdf_tables/                  # Extracted raw tabular matrices (e.g., tbl_001.csv, ...)
-|   |-- resources/                       # Topological GIS assets and OCR engine models
-|   |   |-- iiitm_campus_clean.geojson   # Clean topological campus graph with geo-coordinates
-|   |   |-- iiitm_osm_raw.xml            # Raw OpenStreetMap XML extract of ABV-IIITM campus
-|   |   `-- tessdata/                    # Tesseract LSTM neural language models
-|   |-- interim/                         # Cleaned, structured, and deduplicated datasets
-|   |   |-- cleaned_corpus.csv           # Unified campus text corpus with metadata (CSV)
-|   |   |-- cleaned_corpus.json          # Unified campus text corpus with metadata (JSON)
-|   |   |-- extracted_tables.csv         # Structured tables parsed from university PDFs (CSV)
-|   |   |-- extracted_tables.json        # Structured tables parsed from university PDFs (JSON)
-|   |   |-- pdf_documents.csv            # Extracted PDF textual passages and summaries (CSV)
-|   |   |-- pdf_documents.json           # Extracted PDF textual passages and summaries (JSON)
-|   |   |-- web_sections.csv             # Cleaned HTML section passages and headers (CSV)
-|   |   |-- web_sections.json            # Cleaned HTML section passages and headers (JSON)
-|   |   `-- dataset_summary.json         # Ingestion volume statistics and token count audits
-|   `-- processed/                       # Final vectorized training matrices and class encoders
-|       |-- sputnik_ml_dataset.csv       # 73-dimensional continuous and discrete feature matrix
-|       `-- label_mapping.json           # 5-class domain target encoder (Academics..Research)
+|   |-- raw/                      # Unprocessed raw web and PDF harvests
+|   |   |-- scrape_log.json       # Audit trail of all 2,324 requests
+|   |   |-- pdf_rename_manifest.json     # Hash mapping for PDF titles
+|   |   |-- pdf_extraction_manifest.json # OCR and extraction status
+|   |   |-- scraped_web_pages/    # 675 HTML pages (e.g., page_001.html, ...)
+|   |   |-- scraped_pdfs/         # 344 PDF bulletins (e.g., notice_001.pdf)
+|   |   |-- sectioned_web_pages/  # Cleaned HTML passages (e.g., sec_001.txt)
+|   |   |-- pdf_texts/            # Extracted PDF text strings (doc_001.txt)
+|   |   `-- pdf_tables/           # Extracted tabular matrices (tbl_001.csv)
+|   |-- resources/                # Topological GIS assets and OCR models
+|   |   |-- iiitm_campus_clean.geojson # Clean campus graph with coordinates
+|   |   |-- iiitm_osm_raw.xml     # Raw OpenStreetMap XML extract
+|   |   `-- tessdata/             # Tesseract neural language models
+|   |-- interim/                  # Cleaned, structured, deduplicated data
+|   |   |-- cleaned_corpus.csv    # Unified campus text corpus (CSV)
+|   |   |-- cleaned_corpus.json   # Unified campus text corpus (JSON)
+|   |   |-- extracted_tables.csv  # Structured tables from PDFs (CSV)
+|   |   |-- extracted_tables.json # Structured tables from PDFs (JSON)
+|   |   |-- pdf_documents.csv     # Extracted PDF passages (CSV)
+|   |   |-- pdf_documents.json    # Extracted PDF passages (JSON)
+|   |   |-- web_sections.csv      # Cleaned HTML section passages (CSV)
+|   |   |-- web_sections.json     # Cleaned HTML section passages (JSON)
+|   |   `-- dataset_summary.json  # Ingestion volume and token audits
+|   `-- processed/                # Vectorized training matrices and encoders
+|       |-- sputnik_ml_dataset.csv # 73-dim continuous and discrete matrix
+|       `-- label_mapping.json    # 5-class domain encoder (Academics..Research)
 |-- models/
-|   `-- sputnik_classifier.joblib        # Serialized production ensemble classifier bundle
-|-- results/                             # Empirical experiment artifacts and visualizations
-|   |-- classification/                  # Feature importance, decision tree, parameter sweeps
-|   |-- clustering/                      # 2D PCA topological projection and silhouette sweeps
-|   |-- confusion_matrices/              # Normalized confusion matrices for all 10 ML models
-|   |-- metrics/                         # model_benchmark_comparison.csv, experiment_summary.json
-|   `-- flowcharts/                      # Vector and PNG system architecture diagrams
-|-- scripts/                             # Data pipeline automation and extraction batch scripts
-|   |-- build_campus_map_data.py         # Extracts OpenStreetMap XML into topological GeoJSON
-|   |-- build_interim_datasets.py        # Aggregates raw harvests into interim CSV/JSON datasets
-|   |-- extract_pdf_texts_and_tables.py  # Executes PyMuPDF and OCR extraction on scraped PDFs
-|   |-- rebuild_pipeline.py              # End-to-end execution pipeline from raw data to models
-|   |-- rename_pdfs_and_clean_text.py    # Cleans filenames and scrubs encoding anomalies
-|   `-- segregate_html_sections.py       # Strips navigation boilerplate and segregates HTML
-|-- src/sputnik/                         # Core reusable Python package library
-|   |-- scraper/                         # crawler.py, config.py, utils.py
-|   |-- preprocessing/                   # cleaner.py, feature_extractor.py
-|   |-- ml/                              # train_models.py, generate_flowcharts.py
-|   |-- chatbot/                         # engine.py, cli.py, retriever.py, grounded_verifier.py
-|   |-- navigation/                      # campus_graph.py, router.py
-|   |-- rag/                             # pipeline.py, document_store.py
-|   `-- api/                             # server.py, routes.py, schemas.py, campus_map.html
+|   `-- sputnik_classifier.joblib # Serialized production ensemble bundle
+|-- results/                      # Empirical experiment artifacts
+|   |-- classification/           # Feature importance, decision tree, sweeps
+|   |-- clustering/               # 2D PCA projection and silhouette sweeps
+|   |-- confusion_matrices/       # Normalized CMs for all 10 ML models
+|   |-- metrics/                  # Benchmark CSV and experiment JSON
+|   `-- flowcharts/               # Vector and PNG architecture diagrams
+|-- scripts/                      # Data pipeline automation scripts
+|   |-- build_campus_map_data.py  # OSM XML to topological GeoJSON extractor
+|   |-- build_interim_datasets.py # Aggregates harvests into interim data
+|   |-- extract_pdf_texts_and_tables.py # PyMuPDF & OCR extraction on PDFs
+|   |-- rebuild_pipeline.py       # End-to-end pipeline execution runner
+|   |-- rename_pdfs_and_clean_text.py # Cleans filenames and scrubs encoding
+|   `-- segregate_html_sections.py # Strips boilerplate and segregates HTML
+|-- src/sputnik/                  # Core reusable Python package library
+|   |-- scraper/                  # crawler.py, config.py, utils.py
+|   |-- preprocessing/            # cleaner.py, feature_extractor.py
+|   |-- ml/                       # train_models.py, generate_flowcharts.py
+|   |-- chatbot/                  # engine.py, cli.py, retriever.py, verifier.py
+|   |-- navigation/               # campus_graph.py, router.py
+|   |-- rag/                      # pipeline.py, document_store.py
+|   `-- api/                      # server.py, routes.py, schemas.py, map.html
 `-- notebooks/
-    `-- sputnik_machine_learning_pipeline.ipynb # 26-cell documented Jupyter study notebook
+    `-- sputnik_machine_learning_pipeline.ipynb # Documented Jupyter study
 \end{lstlisting}
+
+\section{Document Outline and Chronological Pipeline Progression}
+\label{sec:doc_outline}
+The report is organized into the following chapters: Chapter 2 covers web scraping and real-world crawl failures. Chapter 3 explains text cleaning and table extraction. Chapter 4 describes mathematical feature extraction. Chapter 5 explores $K$-Means clustering and 2D PCA K-Map analysis. Chapter 6 details the supervised classification algorithms. Chapter 7 presents comparative benchmark tables, confusion matrices, and parameter sweeps. Chapter 8 presents the campus chatbot architecture. Chapter 9 presents topological campus navigation. Chapter 10 concludes the report. Finally, the Appendices provide complete Python source code listings.
 
 \subsection{Chronological Pipeline Progression}
 To understand how these directory assets interact, the system executes in a strict chronological sequence across the chapters of this report:
