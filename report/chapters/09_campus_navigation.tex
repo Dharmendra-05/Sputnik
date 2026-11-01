@@ -17,14 +17,18 @@ The campus geography is modeled as an undirected weighted topological graph:
 \end{equation}
 where:
 \begin{itemize}
-    \item $\mathcal{V} = \{v_1, v_2, \dots, v_{14}\}$ denotes the 14 primary institutional landmarks:
-    Institute Main Gate, Administrative Block, Academic Lecture Block, Central Library, Computer Center, Aravali Boys Hostel (BH-1), Nilgiri Boys Hostel (BH-2), Shivalik Boys Hostel (BH-3), Gangotri Girls Hostel (GH), Central Dining Mess, Campus Cafeteria, Health Center, Sports Complex, and the Management Development Programme (MDP) Center.
-    \item $\mathcal{E} \subset \mathcal{V} \times \mathcal{V}$ denotes the set of 20 walkable road and sidewalk segments connecting adjacent landmarks.
-    \item $\mathcal{W}: \mathcal{E} \to \mathbb{R}^+$ assigns an edge weight $w(u, v)$ equal to the measured walkway distance in meters.
+    \item $\mathcal{V} = \{v_1, v_2, \dots, v_{15}\}$ denotes the 15 primary institutional landmarks across three demarcated zones:
+    \begin{enumerate}
+        \item \textbf{Zone A (Main Academic \& Student Campus):} Institute Main Gate, Administrative Block, Academic Lecture Complex, Central Library (LRC), Computer Center, Aravali Boys Hostel (BH-1), Nilgiri Boys Hostel (BH-2), Shivalik Boys Hostel (BH-3), Boys Hostel 4 (BH-4), Gangotri Girls Hostel (GH-1), Central Dining Mess, Campus Cafeteria, Health Center, Open Air Amphitheatre (OAT), and the Sports Complex \& Swimming Pool.
+        \item \textbf{Zone B (Faculty \& Staff Residential Campus):} Eastern enclave across Tansen Road containing faculty quarters, senior officer housing, and Satpura block.
+        \item \textbf{Zone C (Centre for Disability Sports):} Northern adjacent national training facility with dedicated Paralympic athletic tracks.
+    \end{enumerate}
+    \item $\mathcal{E} \subset \mathcal{V} \times \mathcal{V}$ denotes the set of 28 walkable road and paved walkway segments connecting adjacent landmarks.
+    \item $\mathcal{W}: \mathcal{E} \to \mathbb{R}^+$ assigns an edge weight $w(u, v)$ equal to the measured ground-truth walkway distance in meters derived from high-resolution satellite geodesics.
 \end{itemize}
 
 \section{Topological Graph Visualization}
-Figure~\ref{fig:campus_topology} illustrates the topological landmark graph of ABV-IIITM Gwalior, displaying the 14 landmark vertices, the 20 pedestrian walkway edges with their measured distance weights, and the computed shortest-path traversal from the Institute Main Gate to the Sports Complex highlighted in green.
+Figure~\ref{fig:campus_topology} illustrates the topological landmark graph of ABV-IIITM Gwalior, displaying the calibrated landmark vertices, the pedestrian walkway edges with their measured distance weights, and the computed shortest-path traversal from the Institute Main Gate to the Sports Complex highlighted in green.
 
 \begin{figure}[H]
     \centering
@@ -58,12 +62,11 @@ The navigation router produces human-readable turn-by-turn walking directions:
 >>> router = CampusRouter()
 >>> nav = router.find_shortest_path("main_gate", "sports_complex")
 [Origin]      Institute Main Entrance Gate
-[Destination] Sports Complex, Gymnasium & Athletic Grounds
-[Distance]    700 meters (Estimated Walking Time: ~8.8 mins)
+[Destination] Sports Complex & Full-Sized Swimming Pool
+[Distance]    640 meters (Estimated Walking Time: ~8.0 mins)
 ----------------------------------------------------------------------
 Turn-by-Turn Route Guidance:
-  1. Walk 180m from Institute Main Entrance Gate to Institute Health Care Center.
-  2. Walk 240m from Institute Health Care Center to Gangotri Girls Hostel (GH).
-  3. Walk 280m from Gangotri Girls Hostel (GH) to Sports Complex & Grounds.
+  1. Walk 290m from Institute Main Entrance Gate to Gangotri Girls Hostel (GH-1).
+  2. Walk 350m from Gangotri Girls Hostel (GH-1) to Sports Complex & Full-Sized Swimming Pool.
 \end{lstlisting}
 This deterministic graph formulation guarantees mathematical optimality ($O(|E| + |V| \log |V|)$ complexity) with zero computational latency and zero navigational hallucinations.
