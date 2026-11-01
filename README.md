@@ -36,10 +36,27 @@ Developed as a semester project for **ES514 Machine Learning Techniques**.
 
 ## 🗺️ Architectural Flowcharts & Pipeline Schematics
 
+Sputnik decomposes its entire data, machine learning, retrieval, and topological navigation lifecycle into **10 publication-quality architectural flowcharts** located in [`results/flowcharts/`](results/flowcharts/):
+
+| Stage | Subsystem Architecture | High-Resolution Diagram | Focus & Operational Scope |
+|:---:|:---|:---:|:---|
+| **01** | **Web Crawling Engine** | [`01_web_crawling_architecture.png`](results/flowcharts/01_web_crawling_architecture.png) | Polite BFS crawl, FIFO queue, domain fence & HTTP failure triage |
+| **02** | **HTML Section Segregation** | [`02_html_cleaning_and_section_segregation.png`](results/flowcharts/02_html_cleaning_and_section_segregation.png) | Header/footer chrome stripping, heading split & noise filter |
+| **03** | **PDF OCR & Table Verbalization** | [`03_pdf_ocr_and_table_extraction.png`](results/flowcharts/03_pdf_ocr_and_table_extraction.png) | Multi-threaded pdfplumber, Tesseract OCR fallback & dual table synthesis |
+| **04** | **Interim Corpus Synthesis** | [`04_interim_dataset_synthesis.png`](results/flowcharts/04_interim_dataset_synthesis.png) | 20,463 passage fusion, SHA-256 deduplication & balanced distribution |
+| **05** | **Feature Engineering** | [`05_feature_engineering_and_preprocessing.png`](results/flowcharts/05_feature_engineering_and_preprocessing.png) | 73-dimensional mathematical vectorizer & StandardScaler pipeline |
+| **06** | **Unsupervised K-Means & K-Map** | [`06_unsupervised_kmap_clustering.png`](results/flowcharts/06_unsupervised_kmap_clustering.png) | Elbow/Silhouette optimization & 2D PCA semantic manifold projection |
+| **07** | **Supervised Classification Suite** | [`07_supervised_classification_suite.png`](results/flowcharts/07_supervised_classification_suite.png) | 10 algorithms benchmarked across 5-fold CV & normalized confusion heatmaps |
+| **08** | **Grounded RAG & Selective Abstention**| [`08_grounded_rag_and_selective_abstention.png`](results/flowcharts/08_grounded_rag_and_selective_abstention.png) | Aspect demand verification, OOD rejection & circular guidance |
+| **09** | **Campus Navigation Topology** | [`09_campus_navigation_dijkstra_topology.png`](results/flowcharts/09_campus_navigation_dijkstra_topology.png) | 14-vertex campus topological graph & Dijkstra shortest path routing |
+| **10** | **End-to-End System Master Flow** | [`10_end_to_end_system_architecture.png`](results/flowcharts/10_end_to_end_system_architecture.png) | Complete file-by-file interaction matrix from crawler to FastAPI |
+
+---
+
 ### 1. Breadth-First Search (BFS) Web Crawler Lifecycle
 The data collection engine operates an ethically bounded, resumable FIFO traversal with URL normalization, domain fencing, duplicate resolution, and automated failure taxonomy diagnostics:
 
-![BFS Web Crawler Architecture](results/crawler_bfs_flowchart.png)
+![BFS Web Crawler Architecture](results/flowcharts/01_web_crawling_architecture.png)
 
 ```mermaid
 flowchart TD
@@ -93,7 +110,7 @@ flowchart TD
 ### 2. Data Preprocessing, PDF Renaming & Document Extraction Pipeline
 The data ingestion engine converts raw HTML and heterogeneous institutional PDF circulars into standardized, machine-readable datasets through semantic slug renaming, tabular extraction, sliding-window chunking, and 76-dimensional mathematical representation:
 
-![Data Preprocessing Pipeline](results/preprocessing_flowchart.png)
+![Data Preprocessing Pipeline](results/flowcharts/05_feature_engineering_and_preprocessing.png)
 
 ```mermaid
 flowchart TD
@@ -138,7 +155,7 @@ flowchart TD
 ### 3. Machine Learning Training, Spatial Geometry & Model Evaluation Pipeline
 The machine learning engine evaluates 10 supervised model architectures under stratified 5-fold cross-validation and performs unsupervised spatial clustering:
 
-![Machine Learning Pipeline](results/ml_pipeline_flowchart.png)
+![Machine Learning Pipeline](results/flowcharts/07_supervised_classification_suite.png)
 
 ```mermaid
 flowchart TD
@@ -166,14 +183,14 @@ flowchart TD
     subgraph M4["4. Unsupervised Geometry & 2D PCA K-Map"]
         D3 --> K1["K-Means Clustering (K=5)<br/>Silhouette Score: 0.412"]
         K1 --> K2["Principal Component Analysis (PCA)<br/>Preserves 64% Latent Variance"]
-        K2 --> K3[("results/kmap_pca_clusters.png<br/>(2D Semantic Manifold)")]
+        K2 --> K3[("results/clustering/kmap_pca_clusters.png<br/>(2D Semantic Manifold)")]
     end
 
     subgraph M5["5. Model Persistence & Diagnostic Exports"]
         E1 & S6 --> R1[("models/*.joblib<br/>(Serialized Trained Models)")]
-        S3 --> R2[("results/decision_tree_visualization.png")]
+        S3 --> R2[("results/classification/decision_tree_visualization.png")]
         E1 & E3 --> R3[("results/confusion_matrices/")]
-        E1 & E3 --> R4[("results/model_benchmark_comparison.csv")]
+        E1 & E3 --> R4[("results/metrics/model_benchmark_comparison.csv")]
     end
 ```
 
@@ -182,7 +199,7 @@ flowchart TD
 ### 4. End-to-End System Architecture ("Which File Works How")
 The diagram below maps every component across data acquisition, document extraction, preprocessing, training, inference, and the FastAPI microservice:
 
-![End-to-End System Architecture](results/system_architecture_flowchart.png)
+![End-to-End System Architecture](results/flowcharts/10_end_to_end_system_architecture.png)
 
 ```mermaid
 flowchart TD
@@ -207,8 +224,8 @@ flowchart TD
         D2 --> E1["src/sputnik/ml/train_models.py<br/>(10 Classifiers, 5-Fold Stratified CV)"]
         D2 --> E2["notebooks/sputnik_machine_learning_pipeline.ipynb<br/>(Reproducible Interactive Notebook)"]
         E1 --> F1[("models/*.joblib<br/>(Trained Weights &amp; Scalers)")]
-        E1 --> F2[("results/kmap_pca_clusters.png<br/>(2D PCA K-Map Clustering)")]
-        E1 --> F3[("results/decision_tree_visualization.png<br/>(Gini Decision Hierarchy)")]
+        E1 --> F2[("results/clustering/kmap_pca_clusters.png<br/>(2D PCA K-Map Clustering)")]
+        E1 --> F3[("results/classification/decision_tree_visualization.png<br/>(Gini Decision Hierarchy)")]
     end
 
     subgraph RuntimeInference["4. Grounded Chatbot, Navigation & REST API"]
@@ -232,7 +249,7 @@ flowchart TD
 | [`build_interim_datasets.py`](scripts/build_interim_datasets.py) | Synthesizes web sections, PDF text, and dual verbalized tables into master interim corpus | Raw sectioned text & CSVs | `data/interim/cleaned_corpus.json` (20,463 records) |
 | [`cleaner.py`](src/sputnik/preprocessing/cleaner.py) | DOM boilerplate removal, empty-state stripping, hash deduplication, sliding-window chunking | Scraped HTML & extracted text | Clean text snippets |
 | [`feature_extractor.py`](src/sputnik/preprocessing/feature_extractor.py) | Mathematical 76-feature vectorization (structural stats, precompiled keyword densities, TF-IDF n-grams) | `cleaned_corpus.json` | `data/processed/sputnik_ml_dataset.csv` |
-| [`train_models.py`](src/sputnik/ml/train_models.py) | Trains 10 supervised models, runs 5-fold CV, generates 2D PCA K-Map and confusion heatmaps | `sputnik_ml_dataset.csv` | `models/*.joblib`, `results/*.png` |
+| [`train_models.py`](src/sputnik/ml/train_models.py) | Trains 10 supervised models, runs 5-fold CV, generates 2D PCA K-Map and confusion heatmaps | `sputnik_ml_dataset.csv` | `models/*.joblib`, `results/` |
 | [`intent_classifier.py`](src/sputnik/chatbot/intent_classifier.py) | Extracts query features and predicts domain class with calibrated confidence | User query string | Domain label & confidence score |
 | [`document_store.py`](src/sputnik/rag/document_store.py) | Manages TF-IDF vector space matrix and cosine similarity search | `cleaned_corpus.json` | Ranked relevant passages with URLs |
 | [`campus_graph.py`](src/sputnik/navigation/campus_graph.py) | Encodes 14 landmark vertices and 20 weighted pedestrian pathways | Physical campus map | Undirected weighted graph $G=(V, E, W)$ |
@@ -247,7 +264,7 @@ flowchart TD
 ### 5. Campus Topological Graph & Dijkstra Pathfinding
 The campus navigation module models the 160-acre institutional geography and resolves shortest walkable routes:
 
-![Campus Navigation Topology](results/campus_navigation_topology.png)
+![Campus Navigation Topology](results/flowcharts/09_campus_navigation_dijkstra_topology.png)
 
 ```mermaid
 flowchart LR
@@ -310,13 +327,15 @@ All models were evaluated on a stratified 80/20 train/test split with 5-fold cro
 | **Decision Tree (CART, Gini)** | **89.33%** | 86.24% | 0.893 | 6 ms |
 
 ### Visual Diagnostic Artifacts
-- **Decision Tree Architecture Visualization:** [`results/decision_tree_visualization.png`](results/decision_tree_visualization.png)
-- **2D PCA K-Map:** [`results/kmap_pca_clusters.png`](results/kmap_pca_clusters.png)
-- **Elbow & Silhouette Analysis:** [`results/kmeans_elbow_silhouette.png`](results/kmeans_elbow_silhouette.png)
-- **Model Comparison Bar Chart:** [`results/model_comparison_barchart.png`](results/model_comparison_barchart.png)
-- **Feature Importance:** [`results/feature_importance.png`](results/feature_importance.png)
-- **KNN K-Parameter Sweep:** [`results/knn_k_sweep.png`](results/knn_k_sweep.png)
-- **Confusion Matrices:** [`results/confusion_matrices/`](results/confusion_matrices/)
+- **Decision Tree Architecture Visualization:** [`results/classification/decision_tree_visualization.png`](results/classification/decision_tree_visualization.png)
+- **2D PCA K-Map:** [`results/clustering/kmap_pca_clusters.png`](results/clustering/kmap_pca_clusters.png)
+- **Elbow & Silhouette Analysis:** [`results/clustering/kmeans_elbow_silhouette.png`](results/clustering/kmeans_elbow_silhouette.png)
+- **Model Comparison Bar Chart:** [`results/classification/model_comparison_barchart.png`](results/classification/model_comparison_barchart.png)
+- **Feature Importance:** [`results/classification/feature_importance.png`](results/classification/feature_importance.png)
+- **KNN K-Parameter Sweep:** [`results/classification/knn_k_sweep.png`](results/classification/knn_k_sweep.png)
+- **Confusion Matrices (10 Heatmaps):** [`results/confusion_matrices/`](results/confusion_matrices/)
+- **10-Stage Pipeline Flowcharts:** [`results/flowcharts/`](results/flowcharts/)
+- **Benchmarking Metrics & Experiments:** [`results/metrics/`](results/metrics/)
 
 ---
 
@@ -405,19 +424,11 @@ sputnik/
 │   ├── appendices/                 # Python code listings appendix
 │   └── tables/                     # Fixed-width LaTeX benchmark & failure analysis tables
 ├── results/
-│   ├── crawler_bfs_flowchart.png   # High-resolution BFS crawler architecture flowchart
-│   ├── system_architecture_flowchart.png # High-resolution file-by-file system flowchart
-│   ├── campus_navigation_topology.png # 14-vertex campus topological graph
-│   ├── preprocessing_flowchart.png # High-resolution preprocessing & extraction flowchart
-│   ├── ml_pipeline_flowchart.png   # High-resolution ML training & clustering flowchart
-│   ├── model_benchmark_comparison.csv # Comprehensive test and 5-fold CV metrics
-│   ├── decision_tree_visualization.png # Interpretable decision hierarchy tree
-│   ├── kmap_pca_clusters.png       # 2D PCA K-Map visualization
-│   ├── kmeans_elbow_silhouette.png # Cluster validation metrics
-│   ├── model_comparison_barchart.png
-│   ├── feature_importance.png
-│   ├── knn_k_sweep.png
-│   └── confusion_matrices/         # Normalized confusion matrix heatmaps
+│   ├── classification/             # Model comparison bar chart, feature importance, KNN sweep, decision tree
+│   ├── clustering/                 # 2D PCA K-Map semantic manifold & Elbow/Silhouette optimization
+│   ├── confusion_matrices/         # 10 Normalized confusion matrix heatmaps
+│   ├── flowcharts/                 # 10 Publication-grade pipeline and architectural flowcharts
+│   └── metrics/                    # CSV benchmark scores and experiment summary JSON
 ├── scripts/
 │   ├── rename_pdfs_and_clean_text.py # PDF slug renaming & text noise stripper
 │   └── extract_pdf_texts_and_tables.py # Multi-threaded PDF body text & tabular CSV extractor

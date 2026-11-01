@@ -117,3 +117,4 @@ def test_rag_pipeline_routing_and_abstention():
     assert res["top_category"] == "Campus Facilities & Hostels"
     assert res["abstention"] is True
     assert "notice" in res["answer"].lower() or "offline" in res["answer"].lower()
+

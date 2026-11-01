@@ -75,10 +75,11 @@ Sputnik/
 │   ├── tables/               # Formatted LaTeX benchmark tables
 │   └── assets/               # System architecture flowcharts & figures
 ├── results/                  # ML experiment outputs & model evaluation diagnostics
+│   ├── classification/       # Decision tree viz, feature importances, KNN sweep, model comparison
+│   ├── clustering/           # 2D PCA K-Map semantic manifold & Elbow/Silhouette optimization
 │   ├── confusion_matrices/   # 10 normalized confusion matrix heatmaps
-│   ├── model_benchmark_comparison.csv
-│   ├── experiment_summary.json
-│   └── *.png                 # K-Map PCA, Elbow curve, Decision tree visualization
+│   ├── flowcharts/           # 10 publication-quality architectural flowcharts (01 to 10)
+│   └── metrics/              # Model benchmark comparison CSV & experiment summary JSON
 ├── docs/                     # Technical documentation & audits
 │   ├── README.md             # Documentation catalog
 │   ├── *.md                  # Active technical reports & institutional audits
@@ -95,7 +96,7 @@ Sputnik/
 │   ├── navigation/           # 160-acre campus topological graph & Dijkstra router
 │   ├── rag/                  # Grounded document store & citation formatter
 │   └── api/                  # FastAPI router, schemas, endpoints
-└── tests/                    # 34 automated unit and integration tests (100% passing)
+└── tests/                    # 40 automated unit and integration tests (100% passing)
 ```
 
 ---

@@ -47,7 +47,9 @@ def test_processed_dataset_integrity():
 
 
 def test_model_benchmark_results():
-    results_path = Path("results/model_benchmark_comparison.csv")
+    results_path = Path("results/metrics/model_benchmark_comparison.csv")
+    if not results_path.exists():
+        results_path = Path("results/model_benchmark_comparison.csv")
     assert results_path.exists(), "Model benchmark comparison CSV does not exist"
     df = pd.read_csv(results_path)
     assert len(df) >= 5, "Expected at least 5 benchmarked models"
@@ -64,8 +66,14 @@ def test_model_benchmark_results():
 
 
 def test_visual_artifacts_and_kmap():
-    kmap_fig = Path("results/kmap_pca_clusters.png")
-    elbow_fig = Path("results/kmeans_elbow_silhouette.png")
+    kmap_fig = Path("results/clustering/kmap_pca_clusters.png")
+    if not kmap_fig.exists():
+        kmap_fig = Path("results/kmap_pca_clusters.png")
+
+    elbow_fig = Path("results/clustering/kmeans_elbow_silhouette.png")
+    if not elbow_fig.exists():
+        elbow_fig = Path("results/kmeans_elbow_silhouette.png")
+
     cm_dir = Path("results/confusion_matrices")
     
     assert kmap_fig.exists() and kmap_fig.stat().st_size > 10000, "K-Map PCA plot missing or empty"
@@ -75,8 +83,30 @@ def test_visual_artifacts_and_kmap():
     cm_files = list(cm_dir.glob("*.png"))
     assert len(cm_files) >= 5, f"Expected >= 5 confusion matrix plots, found {len(cm_files)}"
 
-    dt_fig = Path("results/decision_tree_visualization.png")
+    dt_fig = Path("results/classification/decision_tree_visualization.png")
+    if not dt_fig.exists():
+        dt_fig = Path("results/decision_tree_visualization.png")
     assert dt_fig.exists() and dt_fig.stat().st_size > 10000, "Decision Tree visualization plot missing or empty"
+
+    barchart = Path("results/classification/model_comparison_barchart.png")
+    if not barchart.exists():
+        barchart = Path("results/model_comparison_barchart.png")
+    assert barchart.exists() and barchart.stat().st_size > 10000, "Model comparison bar chart missing"
+
+    feat_fig = Path("results/classification/feature_importance.png")
+    if not feat_fig.exists():
+        feat_fig = Path("results/feature_importance.png")
+    assert feat_fig.exists() and feat_fig.stat().st_size > 10000, "Feature importance plot missing"
+
+    summary_json = Path("results/metrics/experiment_summary.json")
+    if not summary_json.exists():
+        summary_json = Path("results/experiment_summary.json")
+    assert summary_json.exists() and summary_json.stat().st_size > 500, "Experiment summary JSON missing"
+
+    flowchart_dir = Path("results/flowcharts")
+    assert flowchart_dir.exists(), "Flowcharts directory missing in results/flowcharts"
+    flowcharts = list(flowchart_dir.glob("*.png"))
+    assert len(flowcharts) >= 10, f"Expected >= 10 flowcharts, found {len(flowcharts)}"
 
 
 

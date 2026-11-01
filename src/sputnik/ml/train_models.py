@@ -87,8 +87,16 @@ def train_and_evaluate_all_models(
     data_path = Path(data_path)
     results_dir = Path(results_dir)
     results_dir.mkdir(parents=True, exist_ok=True)
+    clustering_dir = results_dir / "clustering"
+    clustering_dir.mkdir(parents=True, exist_ok=True)
+    classification_dir = results_dir / "classification"
+    classification_dir.mkdir(parents=True, exist_ok=True)
+    metrics_dir = results_dir / "metrics"
+    metrics_dir.mkdir(parents=True, exist_ok=True)
     cm_dir = results_dir / "confusion_matrices"
     cm_dir.mkdir(parents=True, exist_ok=True)
+    flowcharts_dir = results_dir / "flowcharts"
+    flowcharts_dir.mkdir(parents=True, exist_ok=True)
 
     # 1. Load Dataset
     logger.info(f"Loading processed dataset from {data_path}...")
@@ -173,7 +181,7 @@ def train_and_evaluate_all_models(
 
     plt.suptitle("Sputnik Campus Corpus: 2D PCA Dimensionality Reduction & K-Map", fontsize=15)
     plt.tight_layout()
-    kmap_fig_path = results_dir / "kmap_pca_clusters.png"
+    kmap_fig_path = clustering_dir / "kmap_pca_clusters.png"
     plt.savefig(kmap_fig_path, dpi=300)
     plt.close()
 
@@ -193,7 +201,7 @@ def train_and_evaluate_all_models(
 
     plt.title("K-Means Parameter Optimization (Elbow & Silhouette Analysis)")
     plt.tight_layout()
-    elbow_fig_path = results_dir / "kmeans_elbow_silhouette.png"
+    elbow_fig_path = clustering_dir / "kmeans_elbow_silhouette.png"
     plt.savefig(elbow_fig_path, dpi=300)
     plt.close()
 
@@ -312,7 +320,7 @@ def train_and_evaluate_all_models(
 
     # Create Comparison DataFrame
     results_df = pd.DataFrame(results_records).sort_values(by="Accuracy", ascending=False)
-    results_csv_path = results_dir / "model_benchmark_comparison.csv"
+    results_csv_path = metrics_dir / "model_benchmark_comparison.csv"
     results_df.to_csv(results_csv_path, index=False)
     logger.info(f"Model benchmark results saved to {results_csv_path}")
 
@@ -335,7 +343,7 @@ def train_and_evaluate_all_models(
                         ha="center", va="bottom", fontsize=8, xytext=(0, 2),
                         textcoords="offset points")
     plt.tight_layout()
-    chart_path = results_dir / "model_comparison_barchart.png"
+    chart_path = classification_dir / "model_comparison_barchart.png"
     plt.savefig(chart_path, dpi=300)
     plt.close()
 
@@ -351,7 +359,7 @@ def train_and_evaluate_all_models(
     plt.title("Top 15 Most Informative Features (Random Forest Feature Importances)")
     plt.xlabel("Gini Importance Score")
     plt.tight_layout()
-    feat_path = results_dir / "feature_importance.png"
+    feat_path = classification_dir / "feature_importance.png"
     plt.savefig(feat_path, dpi=300)
     plt.close()
 
@@ -371,7 +379,7 @@ def train_and_evaluate_all_models(
     plt.xticks(k_vals)
     plt.grid(True, linestyle="--", alpha=0.6)
     plt.tight_layout()
-    knn_sweep_path = results_dir / "knn_k_sweep.png"
+    knn_sweep_path = classification_dir / "knn_k_sweep.png"
     plt.savefig(knn_sweep_path, dpi=250)
     plt.close()
 
@@ -393,7 +401,7 @@ def train_and_evaluate_all_models(
     )
     plt.title("Sputnik Decision Tree Architecture (Top 3 Decision Hierarchy Levels)", fontsize=16, pad=15)
     plt.tight_layout()
-    dt_viz_path = results_dir / "decision_tree_visualization.png"
+    dt_viz_path = classification_dir / "decision_tree_visualization.png"
     plt.savefig(dt_viz_path, dpi=300, bbox_inches="tight")
     plt.close()
 
@@ -415,7 +423,7 @@ def train_and_evaluate_all_models(
         "top_accuracy": results_records[0]["Accuracy"],
     }
 
-    with open(results_dir / "experiment_summary.json", "w", encoding="utf-8") as f:
+    with open(metrics_dir / "experiment_summary.json", "w", encoding="utf-8") as f:
         json.dump(summary_output, f, indent=2)
 
     # Persist top-performing model weights to models/

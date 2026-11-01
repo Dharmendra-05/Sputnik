@@ -8,10 +8,26 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) 
 ## [Unreleased] - 2026-11-01
 
 ### Added
+- **10 Hierarchical Publication Flowcharts (`results/flowcharts/` & `report/assets/`)**:
+  - `01_web_crawling_architecture.png`: Polite BFS crawling, frontier queue, domain fence, and HTTP triage.
+  - `02_html_cleaning_and_section_segregation.png`: DOM noise purging, header/footer strip, and section splitting.
+  - `03_pdf_ocr_and_table_extraction.png`: Multi-threaded extraction, Tesseract OCR fallback, and tabular verbalization.
+  - `04_interim_dataset_synthesis.png`: 20,463 passage corpus fusion, SHA-256 deduplication, and class balancing.
+  - `05_feature_engineering_and_preprocessing.png`: 73-dimensional feature vectorizer and StandardScaler scaling.
+  - `06_unsupervised_kmap_clustering.png`: K-Means Elbow/Silhouette analysis and 2D PCA K-Map manifold projection.
+  - `07_supervised_classification_suite.png`: 10-algorithm evaluation suite, 5-fold CV, and confusion heatmaps.
+  - `08_grounded_rag_and_selective_abstention.png`: Aspect demand verification, OOD rejection, and notice guidance.
+  - `09_campus_navigation_dijkstra_topology.png`: 14-vertex pedestrian topology and Dijkstra shortest path routing.
+  - `10_end_to_end_system_architecture.png`: Master end-to-end component flow and file-by-file interaction matrix.
+- **Categorized Results Directory Hierarchy**:
+  - Reorganized `results/` into dedicated subdirectories: `results/clustering/`, `results/classification/`, `results/confusion_matrices/`, `results/flowcharts/`, and `results/metrics/`.
+  - Purged loose files from `results/` root.
 - **`src/sputnik/chatbot/grounded_verifier.py`**: Generalized `SputnikGroundedVerifier` engine implementing lexical coordination coverage (>=35%), aspect demand verification (temporal, contact, financial, curriculum), and intelligent abstention.
 - **`tests/test_grounded_verifier.py`**: Unit test suite covering aspect detection, selective abstention on missing attributes, grounded acceptance, and out-of-distribution rejection.
 
 ### Fixed
+- **`src/sputnik/ml/train_models.py`**: Updated output artifact routing to save directly into `clustering/`, `classification/`, `metrics/`, and `confusion_matrices/`.
+- **`tests/test_ml_pipeline.py`**: Updated visual artifact and metric verification paths to check categorized directories (40 tests passing).
 - **`src/sputnik/rag/pipeline.py` & `src/sputnik/chatbot/engine.py`**: Integrated intent classifier domain routing and grounded verification gate, eliminating cross-domain leakage and hallucinated answers on unindexed operational details.
 - **`src/sputnik/chatbot/retriever.py`**: Enforced strict category-filtered candidate ranking to prevent unrelated administrative documents from overpowering domain-specific queries.
 - **`src/sputnik/chatbot/intent_classifier.py`**: Added multi-directory path resolution (`../models/...`) for seamless imports across root and notebook runtime environments.
