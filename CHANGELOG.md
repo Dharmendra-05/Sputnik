@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) 
 ## [Unreleased] - 2026-11-01
 
 ### Added
+- **Dataset Versioning & Clean Repository Structure Tracking**: Tracked curated interim datasets (`cleaned_corpus`, `pdf_documents`, `extracted_tables`, `web_sections`), processed ML feature matrix (`sputnik_ml_dataset.csv`, `label_mapping.json`), and system resources (`iiitm_osm_raw.xml`, `tessdata/eng.traineddata`), while establishing `.gitkeep` anchors across `data/raw/` and `data/archive/` to expose the institutional data lifecycle folder structure on GitHub without committing bulky raw scraping dumps.
 - **`src/sputnik/api/static/campus_map.html` & `/map` Endpoint**: Interactive standalone Leaflet web map featuring high-resolution Esri satellite photography, camera locked to campus bounds, and live Dijkstra route tracing across 166 real vector roads.
 - **`data/resources/iiitm_campus_clean.geojson`**: Cleaned, noise-free GeoJSON dataset encoding 166 internal campus walkways and avenues, 3 demarcated campus zones (Main Academic & Student Campus, Faculty & Staff Residences, Disability Sports Training Centre), and 15 calibrated GPS landmarks.
 - **`scripts/build_campus_map_data.py`**: Extraction pipeline processing raw OpenStreetMap vectors into curated campus road networks and boundary polygons.
