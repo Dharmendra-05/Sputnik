@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) 
 ## [Unreleased] - 2026-11-01
 
 ### Added
+- **`src/sputnik/api/static/campus_map.html` & `/map` Endpoint**: Interactive standalone Leaflet web map featuring high-resolution Esri satellite photography, camera locked to campus bounds, and live Dijkstra route tracing across 166 real vector roads.
+- **`data/resources/iiitm_campus_clean.geojson`**: Cleaned, noise-free GeoJSON dataset encoding 166 internal campus walkways and avenues, 3 demarcated campus zones (Main Academic & Student Campus, Faculty & Staff Residences, Disability Sports Training Centre), and 15 calibrated GPS landmarks.
+- **`scripts/build_campus_map_data.py`**: Extraction pipeline processing raw OpenStreetMap vectors into curated campus road networks and boundary polygons.
+- **Calibrated Geodetic Navigation (`src/sputnik/navigation/campus_graph.py` & `router.py`)**: Ground-measured distance matrix based on satellite geodesics, multi-zone crossing alerts, and turn-by-turn guidance.
 - **`scripts/rebuild_pipeline.py`**: Master Pipeline CLI Orchestrator providing unified stage-by-stage and end-to-end execution (`segregate`, `pdf-extract`, `interim`, `features`, `train`, `flowcharts`, `notebook`, `test`) with `--quick`, `--skip`, and `--dry-run` modes.
 - **10 Hierarchical Publication Flowcharts (`results/flowcharts/` & `report/assets/`)**:
   - `01_web_crawling_architecture.png`: Polite BFS crawling, frontier queue, domain fence, and HTTP triage.
