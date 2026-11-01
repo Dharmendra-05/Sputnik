@@ -1,6 +1,6 @@
-\chapter{Introduction \& System Overview}
+\chapter{Introduction and System Overview}
 
-\section{Campus Background \& Motivation}
+\section{Campus Background and Project Motivation}
 Atal Bihari Vajpayee Indian Institute of Information Technology and Management (ABV-IIITM) Gwalior is an institute of national importance established by the Ministry of Education, Government of India. The institute spans a 160-acre campus with residential hostels, academic lecture blocks, specialized research laboratories, computer centers, dining messes, and administrative complexes. 
 
 Campus information is naturally spread across diverse channels: website subpages, PDF notices, circulars, and departmental announcements. As a result, students, freshers, and visitors frequently struggle with basic campus inquiries, such as:
@@ -28,23 +28,31 @@ To understand how Sputnik functions without getting lost in technical abstractio
 \textit{When a student walks up and asks: ``What time does the boys hostel mess serve breakfast and where is it located?'', the receptionist does not try to invent an answer from imagination. First, the receptionist quickly identifies the topic: ``Aha, this is about hostel life and dining!'' Next, the receptionist pulls drawer \#3 (Campus Life), pulls out the official institute rules document, highlights the exact paragraph, and hands it over with the verified website reference.}
 \end{quote}
 
-In Sputnik, our \textbf{Supervised Classifiers} \cite{hastie2009elements} (particularly Ensemble Gradient Boosting \cite{friedman2001gradient}, Bagging, Random Forests \cite{breiman2001random}, and RBF Support Vector Machines \cite{cortes1995svm}) act as this receptionist, predicting which of the five domains the inquiry belongs to with over $91\%$ to $93.8\%$ accuracy (with fast linear baselines like Logistic Regression operating at $87.9\%$). Then, our \textbf{Vector Space Retrieval Engine} \cite{salton1988term,manning2008information} acts as the filing cabinet search, returning the exact verified text excerpt from the university website.
+In Sputnik, our \textbf{Supervised Classifiers} \cite{hastie2009elements} (particularly Ensemble Gradient Boosting \cite{friedman2001gradient}, Bagging, Random Forests \cite{breiman2001random}, and RBF Support Vector Machines \cite{cortes1995svm}) act as this receptionist, predicting which of the five domains the inquiry belongs to with over $91\%$ to $93.8\%$ accuracy (with fast linear baselines like Logistic Regression operating at $87.9\%$). Then, our \textbf{Vector Space Retrieval Engine} \cite{salton1988term,manning2008information} acts as the filing cabinet search, returning the exact verified text excerpt from the university website using \textbf{TF-IDF} (Term Frequency--Inverse Document Frequency).
+
+\paragraph{Understanding TF-IDF in Plain English}
+To search through hundreds of scraped campus documents without deep learning overhead, we convert text into numerical weights using TF-IDF. It balances two simple, intuitive ideas:
+\begin{itemize}
+    \item \textbf{Term Frequency (TF)}: How often a specific word occurs in a document. If the word \textit{``hostel''} appears 12 times in a dining notice, that notice is strongly relevant to hostels.
+    \item \textbf{Inverse Document Frequency (IDF)}: How rare the word is across the entire university collection. Common filler words like \textit{``the''}, \textit{``is''}, \textit{``and''}, or \textit{``institute''} appear in almost every document and tell us nothing about specific intent. IDF automatically lowers the volume on these omnipresent words while boosting unique, signature keywords (such as \textit{``mess''}, \textit{``syllabus''}, \textit{``GATE''}, or \textit{``tender''}) that act like distinct topical fingerprints.
+\end{itemize}
+Multiplying these two values $(\text{TF} \times \text{IDF})$ provides a clean mathematical fingerprint for every passage, allowing the retrieval engine to instantly find the exact paragraph answering the user's question.
 
 \section{Project Objectives}
 The core milestones of this project are:
 \begin{enumerate}
-    \item \textbf{Comprehensive Web Scraping \& Crawl Diagnosis:} Harvest real data from \href{https://www.iiitm.ac.in/}{\texttt{iiitm.ac.in}}, documenting why certain pages fail (dynamic client-side rendering and legacy timeouts).
-    \item \textbf{Text Preprocessing \& Deduplication:} Clean raw HTML boilerplate and deduplicate passages using content hashing \cite{broder1997syntactic}.
+    \item \textbf{Real-World Web Crawling:} Harvest authentic data from \href{https://www.iiitm.ac.in/}{\texttt{iiitm.ac.in}} and document why certain pages fail (dynamic client-side rendering and legacy timeouts).
+    \item \textbf{Text Preprocessing and Deduplication:} Clean raw HTML boilerplate and deduplicate passages using content hashing \cite{broder1997syntactic}.
     \item \textbf{Multi-Dimensional Feature Engineering:} Extract surface linguistic metrics, domain keyword frequencies, and TF-IDF representations \cite{salton1988term}.
-    \item \textbf{Unsupervised Geometric Clustering \& 2D K-Map:} Partition documents into natural topical clusters using $K$-Means \cite{macqueen1967kmeans,rousseeuw1987silhouettes} and visualize the cluster topology on a 2D PCA K-Map \cite{pearson1901pca}.
+    \item \textbf{Unsupervised Geometric Clustering and 2D K-Map:} Group documents into natural topical clusters using $K$-Means \cite{macqueen1967kmeans,rousseeuw1987silhouettes} and visualize the cluster topology on a 2D PCA K-Map \cite{pearson1901pca}.
     \item \textbf{Supervised Model Benchmarking:} Implement and compare ten machine learning models \cite{pedregosa2011scikit} (Logistic Regression, Decision Trees, Random Forests, $K$-Nearest Neighbors, Linear and RBF SVMs, and Ensemble methods) with 5-fold cross-validation.
-    \item \textbf{White-Box Interpretability:} Render the fitted Decision Tree hierarchy to visualize splitting criteria and feature boundaries.
+    \item \textbf{White-Box Model Interpretability:} Render the fitted Decision Tree hierarchy to visualize splitting criteria and feature boundaries.
     \item \textbf{Topological Campus Navigation:} Implement a campus graph with physical walking distances and Dijkstra's algorithm for shortest-path route planning \cite{dijkstra1959routing}.
-    \item \textbf{Campus Chatbot Application:} Assemble the query routing classifier, grounded retriever, and navigation engine into an interactive command-line interface \cite{lewis2020rag}.
+    \item \textbf{Interactive Campus Chatbot:} Assemble the query routing classifier, grounded retriever, and navigation engine into an interactive command-line interface \cite{lewis2020rag}.
 \end{enumerate}
 
 \section{Document Outline}
-The report is organized into the following chapters: Chapter 2 covers web scraping and empirical failure analysis. Chapter 3 explains preprocessing and deduplication. Chapter 4 describes mathematical feature extraction. Chapter 5 explores $K$-Means clustering and 2D PCA K-Map analysis. Chapter 6 details the supervised classification algorithms. Chapter 7 presents comparative benchmark tables, confusion matrices, and parameter sweeps. Chapter 8 presents the campus chatbot architecture. Chapter 9 presents topological campus navigation. Chapter 10 concludes the report. Finally, the Appendix provides complete Python source code listings.
+The report is organized into the following chapters: Chapter 2 covers web scraping and real-world crawl failures. Chapter 3 explains text cleaning and table extraction. Chapter 4 describes mathematical feature extraction. Chapter 5 explores $K$-Means clustering and 2D PCA K-Map analysis. Chapter 6 details the supervised classification algorithms. Chapter 7 presents comparative benchmark tables, confusion matrices, and parameter sweeps. Chapter 8 presents the campus chatbot architecture. Chapter 9 presents topological campus navigation. Chapter 10 concludes the report. Finally, the Appendices provide complete Python source code listings.
 
 \clearpage
 \section{Project Repository Architecture}
@@ -110,3 +118,16 @@ Sputnik/
 `-- notebooks/
     `-- sputnik_machine_learning_pipeline.ipynb # 26-cell documented Jupyter study notebook
 \end{lstlisting}
+
+\subsection{Chronological Pipeline Progression}
+To understand how these directory assets interact, the system executes in a strict chronological sequence across the chapters of this report:
+\begin{enumerate}
+    \item \textbf{Stage 1: Web Data Harvesting (Chapter 2)}: The crawler executes from root seed $u_0$ and stores raw HTML pages and PDF bulletins into \texttt{data/raw/}.
+    \item \textbf{Stage 2: Cleaning and Passage Segregation (Chapter 3)}: Boilerplate removal, HTML sectioning, and PDF table/text extraction produce deduplicated, structured files in \texttt{data/interim/}.
+    \item \textbf{Stage 3: Feature Engineering and Vectorization (Chapter 4)}: Surface linguistic metrics and TF-IDF vectors are extracted and saved into \texttt{data/processed/sputnik\_ml\_dataset.csv}.
+    \item \textbf{Stage 4: Supervised Benchmarking and Clustering (Chapters 5--7)}: Ten classifiers are benchmarked and saved into \texttt{models/sputnik\_classifier.joblib}, with evaluation artifacts saved in \texttt{results/}.
+    \item \textbf{Stage 5: Retrieval Chatbot and Campus Routing (Chapters 8--9)}: The trained models, knowledge retriever, and Dijkstra navigation graph are assembled into the interactive CLI and FastAPI service (\texttt{api.py}).
+\end{enumerate}
+
+\subsection{Milestone Summary and Next Pipeline Stage}
+Chapter 1 established the problem statement, system objectives, analogy, and chronological architecture of Sputnik. With the repository structure and conceptual foundations defined, the immediate next milestone is acquiring raw empirical data from the university domain. Chapter 2 details the web crawling implementation, networking parameters, and real-world failure modes encountered during data collection.
