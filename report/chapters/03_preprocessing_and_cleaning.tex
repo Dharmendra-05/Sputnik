@@ -1,42 +1,216 @@
-\chapter{Data Preprocessing \& Noise Reduction}
+\chapter{Data Preprocessing, Cleaning, and Corpus Synthesis}
 
-\section{The Noise Landscape of Scraped Web Data}
-Raw scraped web pages present significant non-semantic noise that distorts statistical text distributions. Institutional websites feature recurring navigation banners ("Home", "Skip to main content", "Menu"), footer breadcrumbs ("Quick Links", "Contact Us"), legal copyright notices ("Copyright 2026 ABV-IIITM All Rights Reserved"), and administrative contact lines. If left uncleaned, statistical feature extractors (such as TF-IDF) place excessive weight on these ubiquitous institutional tokens, destroying discriminative variance across campus domains.
+\section{The Noise Landscape of Scraped Campus Web Data}
+Raw scraped web data presents extensive non-semantic noise and structural irregularities that distort statistical text distributions. Institutional web portals are architected for interactive visual browsing by human visitors rather than algorithmic consumption by machine learning models. Consequently, scraped HTML pages and document streams are saturated with repetitive navigation bars (``Home'', ``About Us'', ``Academics'', ``Admissions''), header menus, footer breadcrumbs, legal copyright statements, accessibility font-resizers, and search query modals.
 
-\section{Noise Reduction Pipeline Architecture}
-The data preprocessing pipeline implemented in \texttt{src/sputnik/preprocessing/cleaner.py} applies a multi-stage deterministic cleaning protocol:
-\begin{enumerate}
-    \item \textbf{Line-Level Normalization}: Consecutive whitespace characters, carriage returns, and non-ASCII escape codes are collapsed using regular expression filters:
-    \begin{equation}
-        s_{\text{clean}} = \text{RegExSub}(\texttt{\textbackslash s+}, \text{" "}, s)
-    \end{equation}
-    
-    \item \textbf{Boilerplate Pattern Stripping}: Lines matching heuristic navigation signatures are excised:
-    \begin{equation}
-        \mathcal{B} = \{\text{\texttt{"\^{}IIITM Gwalior\$"}}, \text{\texttt{"\^{}Home\$"}}, \text{\texttt{"\^{}Skip to main.*"}}, \text{\texttt{"\^{}Copyright.*"}}\}
-    \end{equation}
-    
-    \item \textbf{Content-Hash Deduplication}: Duplicate and mirror pages (which frequently occur when the same academic notice is linked across departmental indices) are identified using integer hash fingerprints of the initial 500 characters:
-    \begin{equation}
-        h_d = \text{Hash}(T_d[0:500])
-    \end{equation}
-    Duplicate occurrences ($h_d \in \mathcal{H}_{\text{seen}}$) are discarded from the training set, eliminating data leakage and sample redundancy.
-    
-    \item \textbf{Minimum Word Thresholding}: Pages yielding fewer than 15 substantive words after stripping are eliminated as uninformative stubs.
-\end{enumerate}
+If uncleaned, statistical feature extractors (such as Term Frequency-Inverse Document Frequency, or TF-IDF) place disproportionate mathematical weight on these ubiquitous institutional tokens. Because words such as ``Gwalior'', ``Copyright'', ``Navigation'', or ``IIITM'' appear in virtually every institutional document, uncleaned feature matrices suffer severe variance collapse, obscuring the discriminative terminology that separates a computer science curriculum from a hostel mess allotment notice.
 
-\section{Thematic Passage Segmentation}
-Lengthy institutional rulebooks and departmental descriptions often span multiple distinct campus topics within a single page. To ensure high semantic granularity and preserve localized context, documents exceeding 180 words are segmented into overlapping sliding windows:
-\begin{equation}
-    \text{Chunk Size} = 120 \text{ words}, \quad \text{Stride} = 95 \text{ words}, \quad \text{Overlap} = 25 \text{ words}
-\end{equation}
-This segmentation protocol ensures that semantic concepts spanning boundary breaks remain contiguous. The preprocessing phase transformed the 675 raw documents into a balanced, deduplicated corpus of \textbf{1,780 curated knowledge passages} persisted in \texttt{data/interim/cleaned\_corpus.json}.
+\subsection{The Multi-Topic Document Dilemma}
+A critical structural failure identified during early data ingestion is the \textit{monolithic multi-topic document dilemma}. In campus portals, extensive administrative directories—such as the institutional directory (\texttt{whos-who.html}) or academic charters (\texttt{vision-and-mission.html})—concatenate vastly disparate subjects within a single URL. A single page may begin with the Director's strategic vision (Administration), transition into academic degree structures (Academics), detail faculty research profiles, and conclude with student hostel oversight committees (Facilities).
 
-Figure~\ref{fig:preprocessing_flowchart} illustrates the entire sequence of preprocessing transformations, tracking raw HTML/PDF ingestion, boilerplate DOM stripping, hash deduplication, sliding-window chunking, and final 76-feature extraction.
+If treated as an atomic training sample, such a page blurs domain decision boundaries. During supervised classification, the model receives contradictory gradient signals because a single document belongs simultaneously to multiple target classes. 
 
-\begin{figure}[H]
+To resolve this issue intuitively, consider the analogy of a campus information desk. If an institute archivist glues together the university charter, the hostel mess schedule, the B.Tech computer science syllabus, and faculty phone directories into a single monolithic 500-page scrapbook, a student inquiring about dining hall timings would be handed an unmanageable compendium dominated by unrelated administrative legalities. Data preprocessing serves as the disciplined archivist: it strips off repetitive institutional letterheads, cuts the monolithic scrapbook into self-contained topical folders (section segregation), transcribes scanned official paper circulars (OCR), translates tabular fee structures into legible natural language sentences, shreds duplicate photocopies (SHA-256 deduplication), and categorizes each record into its designated archival drawer.
+
+\section{Multi-Section HTML Segregation and DOM Sanitization}
+The web sanitization engine implemented in \texttt{scripts/segregate\_html\_sections.py} and supported by \texttt{src/sputnik/preprocessing/cleaner.py} operates directly on the raw HTML DOM tree to eliminate structural noise before plain-text conversion.
+
+\begin{figure}[!htbp]
     \centering
-    \includegraphics[width=\textwidth]{assets/preprocessing_flowchart.png}
-    \caption{Data Preprocessing, Text Sanitization, Content-Hash Deduplication, and Feature Extraction Pipeline.}
-    \label{fig:preprocessing_flowchart}
+    \includegraphics[width=0.85\textwidth]{assets/02_html_cleaning_and_section_segregation.png}
+    \caption{HTML Multi-Section Segregation and DOM Noise Filtering Pipeline. The pipeline purges navigation trees, parses heading boundaries, filters short stubs, executes cryptographic deduplication, and stages clean atomic topic chunks with source lineage.}
+    \label{fig:html_segregation_pipeline}
 \end{figure}
+
+As illustrated in Figure~\ref{fig:html_segregation_pipeline}, the DOM cleaning pipeline enforces a rigorous three-stage transformation:
+
+\subsection{Excision of Non-Semantic DOM Selectors}
+Rather than stripping HTML tags with generic regular expressions—which inadvertently merges navigation links with body paragraphs—the parser utilizes BeautifulSoup to isolate and remove non-semantic subtrees by explicit CSS selector targeting. More than 30 distinct interface elements are excised from the parse tree:
+\begin{itemize}
+    \item \textbf{Global Navigation and Menus}: \texttt{.top-header}, \texttt{.main-header}, \texttt{.offcanvas}, \texttt{.nav-tabs}, \texttt{.nav-pills}, and \texttt{[role=tablist]}.
+    \item \textbf{Breadcrumbs and Site Paths}: \texttt{.bread\_crumbs}, \texttt{.breadcrumbs}, \texttt{.breadcrumb}, and \texttt{ol.breadcrumb}.
+    \item \textbf{Interactive Modals and Overlays}: \texttt{.search-modal}, \texttt{\#searchModal}, \texttt{.gallery-modal}, and \texttt{.modal}.
+    \item \textbf{Footer and Legal Meta}: \texttt{.iitm-footer}, \texttt{.footer}, and copyright notices matching regex \texttt{\^{}Copyright\textbackslash s*©.*\$}.
+    \item \textbf{Carousel and Pagination Controls}: \texttt{.swiper-button-next}, \texttt{.swiper-button-prev}, \texttt{.owl-nav}, \texttt{.owl-dots}, and \texttt{.pagination}.
+    \item \textbf{Accessibility Utilities}: \texttt{.accessibility-controls}, \texttt{.font-resizer}, and \texttt{\#scroll-top}.
+\end{itemize}
+
+\subsection{Topical Section Boundary Detection}
+Following DOM sanitization, pages flagged as multi-section entities (such as administrative rosters, department directories, and strategic charters) are parsed into discrete topical units. The boundary parser identifies logical transitions marked by container tags (\texttt{<section>}, \texttt{<article>}), tab panes (\texttt{.tab-pane}), table containers with localized captions, and header tags (\texttt{<h2>}, \texttt{<h3>}).
+
+Each discovered section is saved as an independent semantic file in the \texttt{data/raw/sectioned\_web\_pages/text/} hierarchy (keyed by page stem and section slug), preserving full lineage to its parent URL while assigning a localized title (e.g., ``Who's Who - Dean of Academic Affairs''). Single-topic atomic pages are stored directly as \texttt{data/raw/sectioned\_web\_pages/text/<page\_stem>.txt}. This process expanded the 675 raw HTML pages into \textbf{1,453 granular, topic-coherent web sections}.
+
+\subsection{Stub Pruning and Surface Sanitization}
+Extracted text lines undergo strict surface filtering. Lines matching standalone user-interface artifacts (e.g., ``Read More'', ``Click Here'', ``Download PDF'', ``Map Location'', or empty bullet glyphs) are stripped. Documents yielding fewer than 20 substantive words after filtering are discarded as uninformative stubs, eliminating empty query redirects and broken placeholders.
+
+\section{Multimodal PDF Ingestion, OCR Fallback, and Table Verbalization}
+Campus administrative directives, examination schedules, fee structures, ordinances, and meeting minutes are published almost exclusively in Portable Document Format (PDF). As revealed during crawling, the Sputnik data repository acquired 344 institutional PDF files. Extracting high-fidelity machine learning training data from diverse PDF structures presents severe technical challenges: digital text layers may be corrupted, official circulars are frequently uploaded as scanned raster images, and critical quantitative data is locked in tabular matrices.
+
+The ingestion engine in \texttt{scripts/extract\_pdf\_texts\_and\_tables.py} resolves these challenges through a dual-mode multimodal processing architecture, illustrated in Figure~\ref{fig:pdf_ocr_pipeline}.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{assets/03_pdf_ocr_and_table_extraction.png}
+    \caption{Multimodal PDF Document Ingestion, Tesseract OCR Fallback, and Table Extraction Pipeline. The system audits native character density, invokes Tesseract OCR for scanned notices, and converts tabular matrices into dual Markdown and natural language verbalizations.}
+    \label{fig:pdf_ocr_pipeline}
+\end{figure}
+
+\subsection{Digital Stream Extraction and Scanned Document OCR Guard}
+For standard digitally composed documents, the extractor utilizes \texttt{pdfplumber} to parse native font glyphs, character coordinates, and line breaks with high typographical fidelity. However, university circulars signed by administrative authorities are frequently scanned physical paper sheets containing zero native digital text.
+
+To prevent silent information loss, the extractor incorporates an automated \textit{Scanned Document Guard}. For every processed PDF page, the character density is evaluated:
+\begin{equation}
+    \text{Density}(p) = \text{Count}(\text{Characters on Page } p)
+\end{equation}
+If $\text{Density}(p) < 50$ characters per page, the document is flagged as a non-searchable raster image. The engine immediately routes the page to an Optical Character Recognition (OCR) fallback routine:
+\begin{enumerate}
+    \item The target page is rasterized into a high-resolution lossless PNG image at 150 DPI using Poppler's \texttt{pdftoppm} utility.
+    \item The raster image is passed to the Tesseract OCR engine~\cite{smith2007overview} using language training models located in \texttt{data/resources/tessdata/eng.traineddata}.
+    \item Extracted OCR text strings are normalized, validated for minimum lexical coherence, and merged back into the document text stream.
+\end{enumerate}
+This safeguard extracted complete textual records from 344 institutional circulars, yielding \textbf{15,552 verified text passages}.
+
+\subsection{Relational Table Extraction and Dual Verbalization}
+Academic syllabi, tuition fee structures, and course credit distributions are structured as two-dimensional tables. If a table is processed by naive line-by-line text flattening, column-header associations are destroyed (e.g., column headers ``Course Code'', ``Subject Name'', and ``Credits'' become disconnected from their respective numerical row values).
+
+To preserve two-dimensional semantic relationships for downstream NLP and machine learning algorithms, the table extraction pipeline implements a \textit{Dual-Mode Table Verbalizer}:
+\begin{itemize}
+    \item \textbf{Mode A: Markdown Pipe Grid Representation}:
+    Tables detected via structural cell boundary analysis are formatted as clean Markdown tables with header separators, capped at 8 representative rows to prevent token explosion. This mode provides clean visual structure and human interpretability:
+    \begin{center}
+    \begin{tabular}{|l|l|c|}
+    \hline
+    \textbf{Course Code} & \textbf{Subject Name} & \textbf{Credits} \\
+    \hline
+    CS301 & Operating Systems & 4 \\
+    CS302 & Database Management Systems & 4 \\
+    CS303 & Machine Learning Techniques & 3 \\
+    \hline
+    \end{tabular}
+    \end{center}
+
+    \item \textbf{Mode B: Row-Tuple Natural Language Verbalization}:
+    For statistical feature extractors (such as TF-IDF) and embedding models, the table is converted into synthetic natural language sentences via row-tuple entity-attribute linearization:
+    \begin{equation}
+        \nu(r_i) = \text{Entry } i\text{: } h_1\text{: } v_{i,1}\text{; } h_2\text{: } v_{i,2}\text{; } \dots \text{; } h_m\text{: } v_{i,m}\text{.}
+    \end{equation}
+    For example, the first row of the course matrix above is verbalized as:
+    \begin{center}
+    \small\texttt{Entry 1: Course Code: CS301; Subject Name: Operating Systems; Credits: 4.}
+    \end{center}
+\end{itemize}
+This dual representation generated \textbf{3,458 structured tabular passages}, allowing linear classifiers and tree ensembles to learn associations between column schemas and quantitative values.
+
+\section{Preprocessing Mechanisms and Terminology Glossary}
+To provide an unambiguous reference for the technical mechanisms executed across the preprocessing codebase, Table~\ref{tab:preprocessing_glossary} defines each core term, its algorithmic purpose, and the practical failure it prevents.
+
+\begin{table}[!htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.35}
+\caption{Data Preprocessing Terminology and Core Engineering Mechanisms Glossary.}
+\label{tab:preprocessing_glossary}
+\begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}p{5.0cm} >{\raggedright\arraybackslash}X}
+\toprule
+Mechanism / Term & Plain-English Meaning & Failure Prevented / Engineering Rationale \\
+\midrule
+Null-Byte Purge & Eliminates binary $\backslash\text{x00}$ and $\backslash\text{u0000}$ characters from extracted PDF streams. & Prevents database insertion crashes, C-string truncation bugs in Python regex, and CSV delimiter corruption. \\
+\hdashline
+DOM Boilerplate Purge & Removes header, footer, navigation, and modal tags via BeautifulSoup CSS selectors. & Prevents high-frequency site-wide UI tokens from overpowering discriminative domain terminology in TF-IDF matrices. \\
+\hdashline
+Multi-Section Segregation & Slices composite pages (e.g., institute directories) into discrete topic units using headings and tab containers. & Prevents topic blurring and multi-label confusion in supervised classifiers by isolating distinct subjects into separate files. \\
+\hdashline
+Scanned Document OCR Guard & Evaluates page character density ($<50$ chars/page) and triggers Tesseract OCR on rendered 150 DPI bitmaps. & Recovers critical campus directives and circulars published as scanned image PDFs that yield zero text via digital parsers. \\
+\hdashline
+Row-Tuple Table Verbalization & Converts 2D tabular cells into structured descriptive natural language sentences. & Enables statistical text extractors and vectorizers to capture tabular schema associations without flattening tables into gibberish. \\
+\hdashline
+SHA-256 Content Deduplication & Computes cryptographic hash digests over normalized text to eliminate exact duplicate records. & Eliminates data leakage between train/test splits and stops duplicate notices from artificially inflating class frequencies. \\
+\hdashline
+Sliding-Window Chunking & Partitions lengthy text documents ($>180$ words) into 140-word passages with a 25-word stride overlap. & Binds sequence lengths for machine learning algorithms while preventing loss of contextual meaning across chunk boundary splits. \\
+\hdashline
+Weighted Category Inference & Assigns campus class labels using weighted token matches across URLs (8x), Titles (5x), and Body text (1x). & Provides deterministic, multi-signal supervised ground-truth annotations across 5 campus domains without manual labeling labor. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Formal Preprocessing and Passage Segmentation Model}
+Following raw text and table extraction, the corpus undergoes unified sanitization, deduplication, and passage chunking implemented in \texttt{scripts/build\_interim\_datasets.py}.
+
+\begin{tcolorbox}[definitionbox, title=\textbf{Definition 3.1: Deterministic Corpus Sanitization and Passage Segmentation Tuple}]
+Let $\mathcal{D}_{\text{raw}} = \{d_1, d_2, \dots, d_N\}$ denote the set of raw ingested documents from web sections, extracted PDF texts, and tabular sheets. The deterministic sanitization pipeline is a functional mapping:
+\begin{equation}
+    \Phi_{\text{sanitize}}: \mathcal{D}_{\text{raw}} \longrightarrow \mathcal{T}_{\text{clean}}
+\end{equation}
+where each clean document $T \in \mathcal{T}_{\text{clean}}$ satisfies four operational invariants:
+\begin{enumerate}
+    \item \textbf{Null-Byte \& Control Invariant}: $T$ contains zero binary null bytes (\texttt{\textbackslash x00}), escaped Unicode nulls (\texttt{\textbackslash u0000}), replacement characters (\texttt{\textbackslash ufffd}), or ASCII control characters in range $[\texttt{\textbackslash x01}-\texttt{\textbackslash x1f}]$ (preserving only $\backslash\text{n}, \backslash\text{t}, \backslash\text{r}$).
+    \item \textbf{Unicode Canonical Form}: $T = \text{NFKC}(T)$, enforcing compatibility composition.
+    \item \textbf{Cryptographic Uniqueness}: For every document $T_a, T_b \in \mathcal{T}_{\text{clean}}$ with normalized lexical sequences $\hat{T}_a, \hat{T}_b$:
+    \begin{equation}
+        \text{SHA-256}(\hat{T}_a) \neq \text{SHA-256}(\hat{T}_b) \quad \forall a \neq b
+    \end{equation}
+    Any document whose digest matches an existing entry in the hash set $\mathcal{H}_{\text{seen}}$ is pruned.
+    \item \textbf{Bounded Passage Sequence}: Every document exceeding length threshold $W_{\text{max}} = 180$ words is mapped by sliding-window operator $\Psi_{\text{chunk}}$ into overlapping passages:
+    \begin{equation}
+        \Psi_{\text{chunk}}(T) = \{p_0, p_1, \dots, p_k\}, \quad |p_j| = 140 \text{ words}, \quad \text{Stride} = 115 \text{ words}
+    \end{equation}
+    yielding an overlap of 25 words ($\approx 17.8\%$) between adjacent windows to preserve semantic continuity across sentence boundaries.
+\end{enumerate}
+\end{tcolorbox}
+
+\subsection{Cryptographic Hash Deduplication}
+In university web ecosystems, identical notices, circulars, and announcements are frequently mirrored across multiple subpages (e.g., an admission extension notice linked under both ``Admissions'', ``News'', and ``Department Notice Boards''). Retaining identical documents introduces significant data leakage between training and testing partitions and biases clustering centroids toward repetitive texts~\cite{broder1997syntactic}.
+
+The pipeline enforces cryptographic deduplication using SHA-256 digests over whitespace-normalized text. This automated gate filtered out \textbf{1,125 redundant duplicate chunks}, guaranteeing that every record in the interim dataset represents unique information.
+
+\section{Multi-Signal Category Inference and Ground-Truth Corpus Distribution}
+To train supervised machine learning models, each synthesized interim passage must receive a reliable ground-truth target label. Manually annotating over 20,000 passages is labor-prohibitive and susceptible to annotator drift. The Sputnik interim pipeline resolves this through a \textit{Weighted Multi-Signal Category Inference Engine} (\texttt{infer\_category} in \texttt{src/sputnik/preprocessing/cleaner.py} and \texttt{scripts/build\_interim\_datasets.py}).
+
+The algorithm evaluates five canonical campus categories, sorted alphabetically to guarantee strict 1:1 deterministic compatibility with \texttt{LabelEncoder}: \textbf{0:}~\texttt{Academics \& Curriculum}, \textbf{1:}~\texttt{Administration \& Governance}, \textbf{2:}~\texttt{Admissions \& Careers}, \textbf{3:}~\texttt{Campus Facilities \& Hostels}, and \textbf{4:}~\texttt{Events \& Notices}.
+
+\subsection{Weighted Signal Scoring Mechanics}
+For each passage, candidate category scores are calculated according to evidence source reliability:
+\begin{equation}
+    \text{Score}(c) = 8 \cdot \sum_{w \in \mathcal{K}_c} \mathbb{I}(w \in \text{URL}) + 5 \cdot \sum_{w \in \mathcal{K}_c} \mathbb{I}(w \in \text{Title}) + \sum_{w \in \mathcal{K}_c} \min\Big(\text{Freq}(w, \text{Body}), 4\Big)
+\end{equation}
+where $\mathcal{K}_c$ represents the curated domain vocabulary for category $c$, and body keyword contributions are clamped at 4 to prevent keyword stuffing from skewing labels. If all scores evaluate to zero, a structural URL heuristic applies before defaulting to Administration, ensuring robust classification across all subdomains.
+
+\subsection{Interim Dataset Composition}
+The synthesis pipeline merged web sections, extracted PDF texts, and verbalized tables into the master interim dataset stored at \texttt{data/interim/cleaned\_corpus.csv} and \texttt{data/interim/cleaned\_corpus.json}. Table~\ref{tab:interim_corpus_distribution} reports the exact empirical breakdown across input sources and target categories.
+
+\begin{table}[!htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.2}
+\caption{Empirical Composition and Category Distribution of the Cleaned Interim Corpus.}
+\label{tab:interim_corpus_distribution}
+\begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{4.2cm} >{\centering\arraybackslash}p{2.2cm} >{\centering\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}X}
+\toprule
+Campus Category & Record Count & Percentage & Primary Source Modalities \\
+\midrule
+Academics \& Curriculum & 11,145 & 54.46\% & Course syllabi, departmental pages, degree ordinances, lab schedules \\
+\hdashline
+Administration \& Governance & 6,491 & 31.72\% & Senate minutes, BOG resolutions, officer rosters, RTI filings, annual reports \\
+\hdashline
+Admissions \& Careers & 1,552 & 7.58\% & Seat matrices, fee schedules, placement statistics, admission brochures \\
+\hdashline
+Events \& Notices & 972 & 4.75\% & Academic calendars, holiday lists, conference announcements, tender notices \\
+\hdashline
+Campus Facilities \& Hostels & 303 & 1.48\% & Hostel allotments, dining rules, sports complex guides, medical center notices \\
+\midrule
+\textbf{Total Master Records} & \textbf{20,463} & \textbf{100.0\%} & \textbf{1,453 Web Sections + 15,552 PDF Texts + 3,458 Tables} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+As documented in Table~\ref{tab:interim_corpus_distribution}, the data exhibits an authentic class imbalance reflecting natural institutional operations: academic coursework and administrative governance generate the overwhelming majority of institutional documentation, whereas campus facilities generate concise, static rules. Preserving this natural distribution without synthetic artificial oversampling (such as SMOTE) tests the robustness of supervised classifiers under real-world conditions.
+
+\section{Milestone Artifacts and Pipeline Progression}
+The data preprocessing and corpus synthesis phase represents Milestone 2 in the Sputnik system architecture. The pipeline converted unorganized, noisy web scrapes and binary PDF documents into structured, reproducible artifacts persisted in \texttt{data/interim/}:
+(1)~\texttt{web\_sections.csv} (1,453 deduplicated web section documents),
+(2)~\texttt{pdf\_documents.csv} (15,552 sanitized PDF passages),
+(3)~\texttt{extracted\_tables.csv} (3,458 dual-verbalized tabular matrices),
+(4)~\texttt{cleaned\_corpus.csv} (unified master corpus of 20,463 annotated passages), and
+(5)~\texttt{dataset\_summary.json} (audit manifest).
+
+Production source code is provided in Appendix~\ref{app:preprocessing}. With the verified 20,463-passage corpus assembled, Chapter 4 details the mathematical feature extraction pipeline that transforms these natural language passages into a 73-dimensional continuous numerical matrix for machine learning classification.
