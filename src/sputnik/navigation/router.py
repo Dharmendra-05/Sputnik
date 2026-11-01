@@ -1,6 +1,7 @@
 """
 ABV-IIITM Campus Pathfinding Router
 Implements Dijkstra's Shortest Path Algorithm for optimal route finding between campus landmarks.
+Returns calibrated geodesic distances, walking duration, turn-by-turn guidance, and GPS coordinates.
 """
 
 from __future__ import annotations
@@ -10,7 +11,7 @@ from typing import Any
 
 from src.sputnik.navigation.campus_graph import CampusGraph, IIITM_CAMPUS_LANDMARKS
 
-AVERAGE_WALKING_SPEED_M_PER_MIN = 80.0  # Approx. 4.8 km/h
+AVERAGE_WALKING_SPEED_M_PER_MIN = 80.0  # Approx. 4.8 km/h pedestrian velocity
 
 
 class CampusRouter:
@@ -32,16 +33,23 @@ class CampusRouter:
         if destination not in landmarks:
             raise ValueError(f"Unknown destination landmark '{destination}'. Valid: {list(landmarks.keys())}")
 
+        orig_coords = self.graph.get_coordinates(origin)
+        dest_coords = self.graph.get_coordinates(destination)
+
         if origin == destination:
             return {
                 "origin": origin,
                 "origin_name": landmarks[origin],
+                "origin_coords": orig_coords,
                 "destination": destination,
                 "destination_name": landmarks[destination],
+                "destination_coords": dest_coords,
                 "distance_meters": 0,
                 "estimated_minutes": 0.0,
                 "path_nodes": [origin],
                 "path_names": [landmarks[origin]],
+                "path_coordinates": [{"id": origin, "name": landmarks[origin], "coords": orig_coords}],
+                "zones_traversed": [self.graph.get_zone(origin)],
                 "instructions": ["You are already at your destination."],
             }
 
@@ -76,6 +84,7 @@ class CampusRouter:
                 "destination": destination,
                 "distance_meters": -1,
                 "path_nodes": [],
+                "path_coordinates": [],
                 "instructions": ["No walkable pathway connects these landmarks."],
             }
 
@@ -84,19 +93,38 @@ class CampusRouter:
 
         # Generate human-friendly step-by-step instructions
         instructions: list[str] = []
+        path_coords: list[dict[str, Any]] = []
+        zones: list[str] = []
+
+        for node in best_path:
+            coords = self.graph.get_coordinates(node)
+            path_coords.append({"id": node, "name": landmarks[node], "coords": coords})
+            z = self.graph.get_zone(node)
+            if z not in zones:
+                zones.append(z)
+
         for i in range(len(best_path) - 1):
             u, v = best_path[i], best_path[i + 1]
             seg_dist = next(w for n, w in self.graph.get_neighbors(u) if n == v)
-            instructions.append(f"Walk {seg_dist}m from {landmarks[u]} to {landmarks[v]}.")
+            u_zone = self.graph.get_zone(u)
+            v_zone = self.graph.get_zone(v)
+            if u_zone != v_zone:
+                instructions.append(f"Walk {seg_dist}m from {landmarks[u]} crossing boundary to {landmarks[v]} ({v_zone.replace('_', ' ').title()}).")
+            else:
+                instructions.append(f"Walk {seg_dist}m from {landmarks[u]} to {landmarks[v]}.")
 
         return {
             "origin": origin,
             "origin_name": landmarks[origin],
+            "origin_coords": orig_coords,
             "destination": destination,
             "destination_name": landmarks[destination],
+            "destination_coords": dest_coords,
             "distance_meters": int(shortest_distance),
             "estimated_minutes": est_minutes,
             "path_nodes": best_path,
             "path_names": path_names,
+            "path_coordinates": path_coords,
+            "zones_traversed": zones,
             "instructions": instructions,
         }
