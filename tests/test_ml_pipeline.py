@@ -151,6 +151,20 @@ def test_campus_navigation_router():
     assert nav["distance_meters"] > 0
     assert len(nav["path_nodes"]) >= 2
     assert len(nav["instructions"]) >= 1
+    assert "path_coordinates" in nav
+    assert len(nav["path_coordinates"]) >= 2
+    assert "zones_traversed" in nav
+    assert "main_campus" in nav["zones_traversed"]
+
+    # Test multi-campus route across Tansen Road to faculty residences
+    nav_fac = router.find_shortest_path("main_gate", "faculty_apartments")
+    assert nav_fac["distance_meters"] > 0
+    assert "faculty_campus" in nav_fac["zones_traversed"]
+
+    # Test route to disability sports center
+    nav_dis = router.find_shortest_path("bh1", "disability_sports_center")
+    assert nav_dis["distance_meters"] > 0
+    assert "disability_sports_campus" in nav_dis["zones_traversed"]
 
 
 def test_latex_report_pdf():
