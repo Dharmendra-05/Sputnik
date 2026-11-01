@@ -15,7 +15,25 @@
 \usepackage{titlesec}
 \usepackage{float}
 \usepackage{parskip}
+\usepackage{cite}
+\usepackage[most]{tcolorbox}
 \usepackage{hyperref}
+
+% Shaded Mathematical Definition Box
+\tcbset{
+    definitionbox/.style={
+        colback=blue!2!white,
+        colframe=black!75!blue,
+        coltitle=white,
+        fonttitle=\bfseries,
+        arc=2mm,
+        boxrule=0.9pt,
+        top=6pt,
+        bottom=6pt,
+        left=8pt,
+        right=8pt
+    }
+}
 
 % Typography Polish & Prominent Bold Headings
 \setlength{\emergencystretch}{2.5em}
@@ -115,5 +133,11 @@
 \clearpage
 \appendix
 \input{appendices/code_listings.tex}
+
+% Literature References & Bibliography
+\clearpage
+\addcontentsline{toc}{chapter}{Bibliography}
+\bibliographystyle{plain}
+\bibliography{references}
 
 \end{document}
