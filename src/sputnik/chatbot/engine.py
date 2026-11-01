@@ -105,17 +105,18 @@ class SputnikChatbot:
 
         if audit["should_abstain"]:
             answer = audit["abstention_message"]
-            sources = (
-                list(dict.fromkeys([d["url"] for d in retrieved_docs]))
-                if retrieved_docs
-                else ["https://www.iiitm.ac.in"]
+            sources = audit.get("citations", [])
+            retrieved_excerpts = (
+                [] if audit["reason"] in {"insufficient_content_coverage", "insufficient_similarity"}
+                else retrieved_docs
             )
         else:
             answer = (
                 f"**Domain:** {predicted_category} (Confidence: {confidence*100:.1f}%)\n\n"
                 f"{top_match['text']}"
             )
-            sources = list(dict.fromkeys([d["url"] for d in retrieved_docs]))
+            sources = audit.get("citations") or list(dict.fromkeys([d["url"] for d in retrieved_docs]))
+            retrieved_excerpts = retrieved_docs
 
         return {
             "query": clean_q,
@@ -124,5 +125,5 @@ class SputnikChatbot:
             "confidence": confidence,
             "sources": sources,
             "routing_details": routing_info,
-            "retrieved_excerpts": retrieved_docs,
+            "retrieved_excerpts": retrieved_excerpts,
         }
