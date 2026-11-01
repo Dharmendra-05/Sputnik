@@ -34,8 +34,13 @@ logger = logging.getLogger("sputnik.classifier")
 class SputnikIntentClassifier:
     """Statistical Machine Learning Classifier for routing student campus queries."""
 
-    def __init__(self, dataset_path: Path | str = "data/processed/sputnik_ml_dataset.csv"):
+    def __init__(
+        self,
+        dataset_path: Path | str = "data/processed/sputnik_ml_dataset.csv",
+        model_path: Path | str = "models/sputnik_classifier.joblib",
+    ):
         self.dataset_path = Path(dataset_path)
+        self.model_path = Path(model_path)
         self.is_trained = False
         self.categories = CATEGORIES
         self.scaler = StandardScaler()
@@ -45,7 +50,26 @@ class SputnikIntentClassifier:
         self.feature_columns: list[str] = []
 
     def fit(self) -> SputnikIntentClassifier:
-        """Trains the classifier on the preprocessed campus dataset."""
+        """Loads serialized model if available, or trains on the preprocessed campus dataset."""
+        # 1. Fast load from pre-trained serialized weights
+        if self.model_path.exists():
+            try:
+                import joblib
+
+                artifact = joblib.load(self.model_path)
+                self.model = artifact.get("model", self.model)
+                self.svm_model = artifact.get("svm_model", self.svm_model)
+                self.scaler = artifact.get("scaler", self.scaler)
+                self.feature_columns = artifact.get("feature_columns", self.feature_columns)
+                if "categories" in artifact:
+                    self.categories = artifact["categories"]
+                self.is_trained = True
+                logger.info(f"Loaded pre-trained classifier from {self.model_path} (<50ms cold start).")
+                return self
+            except Exception as e:
+                logger.warning(f"Could not load serialized model from {self.model_path}: {e}. Training from CSV.")
+
+        # 2. Train from processed CSV dataset
         if not self.dataset_path.exists():
             raise FileNotFoundError(f"Processed dataset not found at {self.dataset_path}")
 
@@ -61,6 +85,26 @@ class SputnikIntentClassifier:
         self.svm_model.fit(X_scaled, y)
         self.is_trained = True
         logger.info(f"IntentClassifier trained on {len(df)} samples across {len(self.feature_columns)} features.")
+
+        # Save model checkpoint for future sub-50ms cold starts
+        try:
+            import joblib
+
+            self.model_path.parent.mkdir(parents=True, exist_ok=True)
+            joblib.dump(
+                {
+                    "model": self.model,
+                    "svm_model": self.svm_model,
+                    "scaler": self.scaler,
+                    "feature_columns": self.feature_columns,
+                    "categories": self.categories,
+                },
+                self.model_path,
+            )
+            logger.info(f"Persisted trained model weights to {self.model_path}")
+        except Exception as e:
+            logger.warning(f"Failed to cache model to {self.model_path}: {e}")
+
         return self
 
     def extract_query_features(self, query: str) -> np.ndarray:

@@ -130,7 +130,7 @@ def train_and_evaluate_all_models(
         km_test = KMeans(n_clusters=k, random_state=random_state, n_init=10)
         km_labels = km_test.fit_predict(X_all_scaled)
         inertias.append(float(km_test.inertia_))
-        silhouettes.append(float(silhouette_score(X_all_scaled, km_labels)))
+        silhouettes.append(float(silhouette_score(X_all_scaled, km_labels, sample_size=3000, random_state=random_state)))
 
     # Optimal K-Means (K=5)
     optimal_k = 5
@@ -139,7 +139,7 @@ def train_and_evaluate_all_models(
 
     # Cluster vs Ground Truth Evaluation
     cluster_metrics = {
-        "silhouette_score": round(float(silhouette_score(X_all_scaled, cluster_labels)), 4),
+        "silhouette_score": round(float(silhouette_score(X_all_scaled, cluster_labels, sample_size=3000, random_state=random_state)), 4),
         "homogeneity_score": round(float(homogeneity_score(y, cluster_labels)), 4),
         "completeness_score": round(float(completeness_score(y, cluster_labels)), 4),
         "v_measure_score": round(float(v_measure_score(y, cluster_labels)), 4),
@@ -239,7 +239,7 @@ def train_and_evaluate_all_models(
     from sklearn.calibration import CalibratedClassifierCV
     from sklearn.svm import LinearSVC, SVC
     svm_linear = CalibratedClassifierCV(LinearSVC(C=1.0, random_state=random_state), cv=3)
-    svm_rbf = CalibratedClassifierCV(SVC(kernel="rbf", C=1.0, random_state=random_state), cv=3)
+    svm_rbf = CalibratedClassifierCV(SVC(kernel="rbf", C=1.0, max_iter=2500, random_state=random_state), cv=3)
 
     models: dict[str, Any] = {
         "Logistic Regression": (lr_model, X_train_scaled, X_test_scaled),
@@ -264,7 +264,7 @@ def train_and_evaluate_all_models(
         y_pred = clf.predict(test_x)
 
         # Cross Validation on Training Split
-        cv_scores = cross_val_score(clf, train_x, y_train, cv=cv_kfold, scoring="accuracy")
+        cv_scores = cross_val_score(clf, train_x, y_train, cv=cv_kfold, scoring="accuracy", n_jobs=-1)
 
         acc = accuracy_score(y_test, y_pred)
         prec_macro = precision_score(y_test, y_pred, average="macro", zero_division=0)
@@ -418,8 +418,35 @@ def train_and_evaluate_all_models(
     with open(results_dir / "experiment_summary.json", "w", encoding="utf-8") as f:
         json.dump(summary_output, f, indent=2)
 
+    # Persist top-performing model weights to models/
+    try:
+        import joblib
+
+        models_dir = Path("models")
+        models_dir.mkdir(parents=True, exist_ok=True)
+        top_name = summary_output["top_model"]
+        top_clf = models[top_name][0]
+        joblib.dump(
+            {
+                "top_model_name": top_name,
+                "model": top_clf,
+                "scaler": scaler,
+                "feature_columns": feature_cols,
+                "categories": categories,
+                "accuracy": summary_output["top_accuracy"],
+            },
+            models_dir / "sputnik_classifier.joblib",
+        )
+        logger.info(f"Top model '{top_name}' serialized to {models_dir / 'sputnik_classifier.joblib'}")
+    except Exception as e:
+        logger.warning(f"Failed to serialize top model: {e}")
+
     logger.info(f"Execution complete! Best model: {summary_output['top_model']} ({summary_output['top_accuracy']*100:.2f}%)")
     return summary_output
+
+
+# Alias for backward compatibility
+train_and_evaluate = train_and_evaluate_all_models
 
 
 if __name__ == "__main__":
