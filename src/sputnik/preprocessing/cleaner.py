@@ -18,13 +18,13 @@ from typing import Any
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger("sputnik.cleaner")
 
-# Canonical Campus Categories
+# Canonical Campus Categories (alphabetically sorted to ensure deterministic 1:1 LabelEncoder alignment)
 CATEGORIES = [
     "Academics & Curriculum",
-    "Campus Facilities & Hostels",
-    "Admissions & Careers",
-    "Events & Notices",
     "Administration & Governance",
+    "Admissions & Careers",
+    "Campus Facilities & Hostels",
+    "Events & Notices",
 ]
 
 # Keyword rules for inferring document category from URL and text

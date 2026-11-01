@@ -40,10 +40,10 @@ PDF_MANIFEST = RAW_DIR / "pdf_extraction_manifest.json"
 
 CATEGORIES = [
     "Academics & Curriculum",
-    "Campus Facilities & Hostels",
+    "Administration & Governance",
     "Admissions & Careers",
-    "Events & Notices",
-    "Administration & Governance"
+    "Campus Facilities & Hostels",
+    "Events & Notices"
 ]
 
 CATEGORY_RULES = {
