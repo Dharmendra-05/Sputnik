@@ -272,7 +272,7 @@ for k in k_values:
     km = KMeans(n_clusters=k, random_state=42, n_init=10)
     km_labels = km.fit_predict(X_all_scaled)
     inertias.append(km.inertia_)
-    silhouette_scores.append(silhouette_score(X_all_scaled, km_labels))
+    silhouette_scores.append(silhouette_score(X_all_scaled, km_labels, sample_size=3000, random_state=42))
 
 # Plot Elbow and Silhouette Curves
 fig, ax1 = plt.subplots(figsize=(8, 4.5))
@@ -322,7 +322,7 @@ plt.suptitle("Sputnik Campus Corpus: 2D PCA Dimensionality Reduction & K-Map", f
 plt.show()
 
 # Clustering Quality Evaluation Metrics
-print(f"📊 K-Means Silhouette Score:    {silhouette_score(X_all_scaled, cluster_preds):.4f}")
+print(f"📊 K-Means Silhouette Score:    {silhouette_score(X_all_scaled, cluster_preds, sample_size=3000, random_state=42):.4f}")
 print(f"📊 Homogeneity Score:           {homogeneity_score(y, cluster_preds):.4f}")
 print(f"📊 Completeness Score:          {completeness_score(y, cluster_preds):.4f}")
 print(f"📊 V-Measure Score:             {v_measure_score(y, cluster_preds):.4f}")
@@ -352,7 +352,7 @@ knn = KNeighborsClassifier(n_neighbors=5, weights='distance', metric='euclidean'
 
 # Support Vector Machines (Linear & RBF with probability calibration)
 svm_lin = CalibratedClassifierCV(LinearSVC(C=1.0, random_state=42, max_iter=2000))
-svm_rbf = SVC(kernel='rbf', C=2.0, gamma='scale', probability=True, random_state=42)
+svm_rbf = SVC(kernel='rbf', C=2.0, gamma='scale', probability=True, max_iter=2500, random_state=42)
 
 voting_soft = VotingClassifier(estimators=[('lr', lr), ('rf', rf), ('knn', knn)], voting='soft')
 voting_hard = VotingClassifier(estimators=[('lr', lr), ('rf', rf), ('knn', knn)], voting='hard')
@@ -380,7 +380,7 @@ for name, (clf, train_x, test_x) in model_dict.items():
     clf.fit(train_x, y_train)
     y_pred = clf.predict(test_x)
     
-    cv_scores = cross_val_score(clf, train_x, y_train, cv=cv, scoring='accuracy')
+    cv_scores = cross_val_score(clf, train_x, y_train, cv=cv, scoring='accuracy', n_jobs=-1)
     acc = accuracy_score(y_test, y_pred)
     f1_m = f1_score(y_test, y_pred, average='macro', zero_division=0)
     f1_w = f1_score(y_test, y_pred, average='weighted', zero_division=0)
