@@ -86,32 +86,36 @@ class SputnikKnowledgeRetriever:
         # If category is provided, prioritize matching domain
         ranked_indices = np.argsort(sim_scores)[::-1]
 
-        results = []
+        category_results = []
+        global_results = []
+
         for idx in ranked_indices:
             score = float(sim_scores[idx])
-            if score < min_similarity and len(results) > 0:
-                break
+            if score < min_similarity:
+                continue
 
             doc = self.documents[idx]
-            # Category match bonus
-            if category and doc.get("category") == category:
-                adjusted_score = score * 1.25
-            else:
-                adjusted_score = score
-
-            results.append({
+            doc_cat = doc.get("category", "")
+            
+            entry = {
                 "doc_id": doc.get("doc_id", ""),
-                "category": doc.get("category", ""),
+                "category": doc_cat,
                 "url": doc.get("url", "https://www.iiitm.ac.in"),
                 "text": doc.get("clean_text", ""),
                 "similarity_score": round(score, 4),
-                "adjusted_score": round(adjusted_score, 4),
+                "adjusted_score": round(score, 4),
                 "cluster_id": doc.get("cluster_id", 0),
-            })
+            }
 
-            if len(results) >= top_k:
-                break
+            if category and doc_cat.lower() == category.lower():
+                category_results.append(entry)
+                if len(category_results) >= top_k:
+                    break
+            else:
+                if len(global_results) < top_k:
+                    global_results.append(entry)
 
-        # Re-sort by adjusted score
-        results.sort(key=lambda r: r["adjusted_score"], reverse=True)
-        return results[:top_k]
+        # Prefer strictly category-matched passages; fallback to global if none found
+        if category_results:
+            return category_results[:top_k]
+        return global_results[:top_k]

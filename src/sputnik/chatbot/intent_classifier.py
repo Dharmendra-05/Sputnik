@@ -39,8 +39,21 @@ class SputnikIntentClassifier:
         dataset_path: Path | str = "data/processed/sputnik_ml_dataset.csv",
         model_path: Path | str = "models/sputnik_classifier.joblib",
     ):
-        self.dataset_path = Path(dataset_path)
-        self.model_path = Path(model_path)
+        d_path = Path(dataset_path)
+        if not d_path.exists():
+            if (Path("..") / d_path).exists():
+                d_path = Path("..") / d_path
+            elif (Path(__file__).resolve().parent.parent.parent.parent / d_path).exists():
+                d_path = Path(__file__).resolve().parent.parent.parent.parent / d_path
+        self.dataset_path = d_path
+
+        m_path = Path(model_path)
+        if not m_path.exists():
+            if (Path("..") / m_path).exists():
+                m_path = Path("..") / m_path
+            elif (Path(__file__).resolve().parent.parent.parent.parent / m_path).exists():
+                m_path = Path(__file__).resolve().parent.parent.parent.parent / m_path
+        self.model_path = m_path
         self.is_trained = False
         self.categories = CATEGORIES
         self.scaler = StandardScaler()
