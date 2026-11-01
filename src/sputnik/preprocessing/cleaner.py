@@ -29,32 +29,48 @@ CATEGORIES = [
 
 # Keyword rules for inferring document category from URL and text
 CATEGORY_RULES: dict[str, list[str]] = {
-    "Academics & Curriculum": [
-        "department", "curriculum", "syllabus", "course", "b.tech", "m.tech", "phd", "mba",
-        "faculty", "professor", "lab", "research", "scientific computing", "electronics",
-        "computer science", "information technology", "teaching", "semester", "credit",
-        "academic", "study program", "degree"
+    "Admissions & Careers": [
+        "admission", "admissions", "eligibility", "seat matrix", "seat", "seats", "counselling",
+        "entrance", "gate", "cat", "application form", "apply online", "spot round",
+        "fee structure", "tuition fee", "fees", "placement", "placements", "recruitment",
+        "interview", "vacancy", "vacancies", "tender", "tenders", "quotation", "fellowship",
+        "internship", "career", "careers", "advertisement", "applicant", "applicants",
+        "recruiter", "salary package", "package", "intern", "phd admission", "mba admission"
     ],
     "Campus Facilities & Hostels": [
-        "hostel", "mess", "dining", "cafeteria", "canteen", "library", "sports", "gym",
-        "hospital", "health centre", "medical", "campus", "guest house", "residential",
-        "shuttle", "bank", "atm", "post office", "security", "gate", "map", "navigation"
-    ],
-    "Admissions & Careers": [
-        "admission", "eligibility", "seat", "application form", "spot round", "fee structure",
-        "selection", "shortlist", "placement", "recruitment", "interview", "fellowship",
-        "tender", "quotation", "procurement", "vacancy", "career"
-    ],
-    "Events & Notices": [
-        "event", "conference", "workshop", "seminar", "webinar", "convocation", "aurora",
-        "infotsav", "calendar", "notice", "circular", "holiday", "celebration", "schedule",
-        "news", "press release", "announcement"
+        "hostel", "hostels", "aravali", "nilgiri", "shivalik", "gangotri", "bh-1", "bh-2", "gh-1",
+        "mess", "dining", "cafeteria", "canteen", "library", "sports", "gym", "gymnasium",
+        "hospital", "health centre", "dispensary", "medical", "residential", "quarters",
+        "guest house", "shuttle", "transport", "bank", "atm", "post office", "security",
+        "green cell", "visitor guide", "campus map", "amenities", "swimming pool", "badminton",
+        "basketball", "squash", "lawn tennis", "sac", "student activity centre", "oat",
+        "open air theatre", "mdp", "mdp centre", "warden", "caretaker", "hostel warden",
+        "mess committee", "maintenance", "estate office", "campus life"
     ],
     "Administration & Governance": [
-        "director", "registrar", "dean", "board of governors", "senate", "committee",
-        "minutes", "finance committee", "grievance", "nirf", "ranking", "annual report",
-        "ordinance", "statute", "autonomous", "mhrd", "ministry of education", "policy", "act"
+        "director", "dean", "deans", "associate dean", "head of department", "hod",
+        "faculty incharge", "fic", "registrar", "board of governors", "bog", "senate",
+        "finance committee", "building works committee", "bwc", "annual report",
+        "annual accounts", "minutes of meeting", "audit report", "rti", "suo moto",
+        "grievance", "nirf", "ariia", "ordinance", "ordinances", "statute", "statutes",
+        "act", "policy", "policies", "administration", "officer", "staff", "administration & governance",
+        "whos who", "official", "governance", "committee", "vigilance", "icc", "internal complaints"
     ],
+    "Events & Notices": [
+        "event", "events", "conference", "conferences", "workshop", "workshops",
+        "seminar", "webinar", "symposium", "convocation", "aurora", "infotsav",
+        "hackathon", "academic calendar", "holiday", "holidays", "schedule",
+        "circular", "circulars", "notification", "announcement", "announcements",
+        "press release", "newsletter", "notice", "notices", "celebration", "ceremony"
+    ],
+    "Academics & Curriculum": [
+        "curriculum", "syllabus", "course outline", "b.tech", "btech", "m.tech", "mtech",
+        "ph.d", "phd", "mba", "integrated post graduate", "ipg", "scientific computing",
+        "information technology", "computer science", "electrical", "management studies",
+        "engineering sciences", "credit", "credits", "grading system", "examination",
+        "course code", "laboratory", "degree requirements", "academics", "academic",
+        "semester", "program", "programme", "course structure", "department", "faculty"
+    ]
 }
 
 # Common boilerplate phrases to strip out
