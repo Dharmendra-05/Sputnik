@@ -1,14 +1,9 @@
-\chapter{Complete Source Code Manual \& Production Implementations}
-\label{ch:code_manual}
-
-This appendix provides the full, unabridged production source code implementations developed for the Sputnik machine learning, data engineering, retrieval, and navigation subsystems. The codebase is organized modularly to enable complete end-to-end reproducibility.
-
-\section{Appendix A: Web Data Harvesting \& Crawler Engine (Chapter 2)}
-\label{sec:app_crawler}
+\chapter{Web Data Harvesting \& Crawler Engine (Chapter 2)}
+\label{app:crawler}
 
 The web data harvesting subsystem implements an ethically compliant, resumable Breadth-First Search (BFS) crawler equipped with TCP timeout protection, dead subdomain gating, and multi-threaded PDF streaming.
 
-\subsection{Listing A.1: Scraper Configuration \& Domain Blacklisting (\texttt{config.py})}
+\section{Listing A.1: Scraper Configuration \& Domain Blacklisting (\texttt{config.py})}
 \begin{lstlisting}[language=Python, caption={Scraper Configuration and Domain Blacklist (src/sputnik/scraper/config.py)}]
 """Scraper configuration constants and domain isolation fences."""
 from pathlib import Path
@@ -58,7 +53,7 @@ MAX_PAGES = 2500
 MAX_PDF_SIZE_MB = 50
 \end{lstlisting}
 
-\subsection{Listing A.2: Resumable BFS Crawler Core \& HTTP Ingestion (\texttt{crawler.py})}
+\section{Listing A.2: Resumable BFS Crawler Core \& HTTP Ingestion (\texttt{crawler.py})}
 \begin{lstlisting}[language=Python, caption={Resumable BFS Crawler Loop and Error Triage (src/sputnik/scraper/crawler.py)}]
 """Sputnik Web Scraper — Resumable BFS Academic Crawler."""
 import json, time, random, logging, requests
@@ -145,7 +140,7 @@ def crawl_bfs(start_url=ROOT_URL, max_pages=MAX_PAGES):
         time.sleep(delay)
 \end{lstlisting}
 
-\subsection{Listing A.3: URL Normalization \& Domain Gating Utilities (\texttt{utils.py})}
+\section{Listing A.3: URL Normalization \& Domain Gating Utilities (\texttt{utils.py})}
 \begin{lstlisting}[language=Python, caption={URL Normalization and Domain Whitelist/Blacklist Utilities (src/sputnik/scraper/utils.py)}]
 """URL normalization and domain validation utilities."""
 import re, hashlib
@@ -186,9 +181,10 @@ def url_to_filename(url: str) -> str:
     return f"{slug}_{url_hash}"
 \end{lstlisting}
 
-\section{Appendix B: Text Preprocessing \& Feature Extraction (Chapters 3--4)}
-\label{sec:app_features}
+\chapter{Text Preprocessing \& Feature Extraction (Chapters 3--4)}
+\label{app:features}
 
+\section{Listing B.1: Continuous Linguistic Metrics \& Feature Extraction (\texttt{feature\_extractor.py})}
 \begin{lstlisting}[language=Python, caption={Continuous Linguistic Metrics and Domain Keyword Extraction (src/sputnik/preprocessing/feature\_extractor.py)}]
 import numpy as np
 import pandas as pd
@@ -223,9 +219,10 @@ def compute_keyword_densities(text: str, domain_ontologies: dict) -> dict[str, f
     return densities
 \end{lstlisting}
 
-\section{Appendix C: Supervised Model Training \& Evaluation Suite (Chapters 6--7)}
-\label{sec:app_models}
+\chapter{Supervised Model Training \& Evaluation Suite (Chapters 6--7)}
+\label{app:models}
 
+\section{Listing C.1: Supervised Model Benchmarking \& 5-Fold Cross-Validation (\texttt{train\_models.py})}
 \begin{lstlisting}[language=Python, caption={Supervised Model Benchmarking and 5-Fold Stratified Cross-Validation (src/sputnik/ml/train\_models.py)}]
 from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import GradientBoostingClassifier, RandomForestClassifier, VotingClassifier
@@ -265,9 +262,10 @@ def train_campus_classifiers(X_train, y_train, X_test, y_test):
     return pd.DataFrame(benchmark_results).sort_values("Accuracy", ascending=False)
 \end{lstlisting}
 
-\section{Appendix D: Campus Topological Dijkstra Router (Chapter 9)}
-\label{sec:app_navigation}
+\chapter{Campus Topological Dijkstra Router (Chapter 9)}
+\label{app:navigation}
 
+\section{Listing D.1: Campus Topological Graph \& Dijkstra Shortest Path Navigation (\texttt{router.py})}
 \begin{lstlisting}[language=Python, caption={Campus Topological Graph and Dijkstra Shortest Path Navigation (src/sputnik/navigation/router.py)}]
 import heapq
 
