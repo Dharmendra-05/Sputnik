@@ -579,7 +579,9 @@ demo_df
 To prevent hallucination, Sputnik pairs the statistical classifier with:
 1. **Domain-Filtered Vector Space Retriever**: Incoming queries are first routed to their predicted domain (`Campus Facilities & Hostels`, `Academics`, etc.) via `SputnikIntentClassifier` before retrieval, eliminating cross-domain leakage from unrelated administrative/financial minutes.
 2. **Selective Abstention & Lexical Grounding Gate (Knowing When to Say NO)**:
-   - **Lexical Coordination Coverage**: If a query has low content-word overlap (<50%) with the corpus, it is rejected as Out-of-Distribution (OOD).
+   - **Core Entity Gating**: Demands that candidate passages genuinely discuss the requested semantic entity (e.g. food/mess/dining or medical care) rather than matching an isolated administrative keyword on a clearance form.
+   - **Zero Spurious Citations on Abstention**: Suppresses irrelevant document URLs and PDF links when abstaining, preventing false authority claims on unverified topics.
+   - **Lexical Coordination Coverage**: If a query has low content-word overlap (<35%) with the corpus, it is rejected as Out-of-Distribution (OOD) with zero citations.
    - **Aspect Demand Verification**: If a query specifically asks for operational attributes (such as daily dining timings, personal contact numbers, or exact fee amounts) that are not published online, Sputnik **abstains gracefully**. Rather than serving irrelevant rent or audit records, it directs the student to the physical notice board or authorized committee.
 3. **Topological Campus Navigation**: Uses Dijkstra's algorithm over the physical IIITM campus graph to calculate walking distances and turn-by-turn guidance.
 """))
@@ -607,9 +609,12 @@ for q in demo_queries:
     print(f"ABSTENTION TRIGGERED: {res.get('abstention', False)} (Reason: {res.get('audit_reason', 'Grounded')})")
     print("-" * 75)
     print(res['answer'])
-    print("VERIFIED CITATIONS:")
-    for cite in res['citations']:
-        print(f" - {cite}")
+    if res['citations']:
+        print("VERIFIED CITATIONS:")
+        for cite in res['citations']:
+            print(f" - {cite}")
+    else:
+        print("VERIFIED CITATIONS: None (Out-of-Distribution query rejected without hallucinated citations)")
     print("=" * 75 + "\\n")
 """))
 
