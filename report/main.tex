@@ -11,12 +11,30 @@
 \usepackage{xcolor}
 \usepackage{microtype}
 \usepackage{caption}
+\captionsetup{labelfont=bf,textfont=normalfont}
+\usepackage{titlesec}
 \usepackage{float}
 \usepackage{parskip}
 \usepackage{hyperref}
 
-% Typography Polish
+% Typography Polish & Prominent Bold Headings
 \setlength{\emergencystretch}{2.5em}
+
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries}{\chaptertitlename\ \thechapter}{14pt}{\Huge\bfseries}
+\titlespacing*{\chapter}{0pt}{10pt}{24pt}
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries}{\thesection}{1em}{}
+\titlespacing*{\section}{0pt}{16pt}{8pt}
+
+\titleformat{\subsection}
+  {\normalfont\large\bfseries}{\thesubsection}{1em}{}
+\titlespacing*{\subsection}{0pt}{12pt}{6pt}
+
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\bfseries}{\thesubsubsection}{1em}{}
+\titlespacing*{\subsubsection}{0pt}{10pt}{4pt}
 
 % Hyperlink Styling
 \hypersetup{
