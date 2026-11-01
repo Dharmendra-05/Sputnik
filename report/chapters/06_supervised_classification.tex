@@ -21,7 +21,7 @@ The model weights are learned by minimizing the regularized negative log-likelih
 \begin{equation}
     \mathcal{L}(\mathbf{W}) = -\sum_{i=1}^N \sum_{k=1}^K \mathbb{I}(y_i = k) \log P(y_i = k \mid \vec{x}_i) + \frac{1}{2C} \sum_{k=1}^K ||\vec{w}_k||_2^2
 \end{equation}
-Optimization was executed using the quasi-Newton Broyden--Fletcher--Goldfarb--Shanno (L-BFGS) solver with maximum iterations set to $1000$.
+Optimization was executed using the quasi-Newton Broyden-Fletcher-Goldfarb-Shanno (L-BFGS) solver with maximum iterations set to $1000$.
 
 \section{Decision Tree Classifier}
 Decision trees construct a hierarchical partition of the feature space through recursive binary splitting. At each internal node $m$, the algorithm selects the feature $j$ and split threshold $\theta$ that maximizes the reduction in Gini Impurity $I_G(m)$:
