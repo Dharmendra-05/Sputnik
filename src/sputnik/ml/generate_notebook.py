@@ -574,32 +574,43 @@ demo_df
 """))
 
     # Section 8.2: Grounded RAG & Navigation Systems
-    cells.append(nbf.v4.new_markdown_cell("""### 8.2 Grounded Vector Space Knowledge Retrieval (RAG) & Campus Navigation
+    cells.append(nbf.v4.new_markdown_cell("""### 8.2 Grounded Vector Space Knowledge Retrieval (RAG) & Selective Abstention
 
 To prevent hallucination, Sputnik pairs the statistical classifier with:
-1. **Classical TF-IDF Vector Space Retriever**: Queries are matched against verified `iiitm.ac.in` documents with direct URL citations.
-2. **Topological Campus Navigation**: Uses Dijkstra's algorithm over the physical IIITM campus graph to calculate walking distances and turn-by-turn guidance.
+1. **Domain-Filtered Vector Space Retriever**: Incoming queries are first routed to their predicted domain (`Campus Facilities & Hostels`, `Academics`, etc.) via `SputnikIntentClassifier` before retrieval, eliminating cross-domain leakage from unrelated administrative/financial minutes.
+2. **Selective Abstention & Lexical Grounding Gate (Knowing When to Say NO)**:
+   - **Lexical Coordination Coverage**: If a query has low content-word overlap (<50%) with the corpus, it is rejected as Out-of-Distribution (OOD).
+   - **Aspect Demand Verification**: If a query specifically asks for operational attributes (such as daily dining timings, personal contact numbers, or exact fee amounts) that are not published online, Sputnik **abstains gracefully**. Rather than serving irrelevant rent or audit records, it directs the student to the physical notice board or authorized committee.
+3. **Topological Campus Navigation**: Uses Dijkstra's algorithm over the physical IIITM campus graph to calculate walking distances and turn-by-turn guidance.
 """))
 
-    cells.append(nbf.v4.new_code_cell("""# 1. Classical Grounded RAG Knowledge Retrieval Demo
+    cells.append(nbf.v4.new_code_cell("""# 1. Grounded RAG Retrieval with Selective Abstention
 from src.sputnik.rag import CampusRAGPipeline
 
 rag_engine = CampusRAGPipeline()
 rag_engine.initialize()
 
-test_query = "What are the hostel dining mess facilities and timings?"
-rag_res = rag_engine.answer_query(test_query)
+demo_queries = [
+    # Query 1: Missing Operational Aspect (Mess Timings) -> Triggers Selective Abstention
+    "What are the hostel dining mess facilities and timings?",
+    # Query 2: Grounded Campus Facility Location -> Directly Answered with Citations
+    "Where is the health centre located on campus?",
+    # Query 3: Out-of-Distribution Query -> Rejected by Content Coverage Gate
+    "How do I bake chocolate chip cookies?"
+]
 
-print("=" * 70)
-print(f"QUERY: {rag_res['query']}")
-print(f"IDENTIFIED DOMAIN: {rag_res['top_category']} (Score: {rag_res['confidence']:.4f})")
-print("=" * 70)
-print(rag_res['answer'])
-print("-" * 70)
-print("VERIFIED CITATIONS:")
-for cite in rag_res['citations']:
-    print(f"- {cite}")
-print("=" * 70)
+for q in demo_queries:
+    res = rag_engine.answer_query(q)
+    print("=" * 75)
+    print(f"QUERY: {res['query']}")
+    print(f"ROUTED DOMAIN: {res['top_category']} | SCORE: {res['confidence']:.4f}")
+    print(f"ABSTENTION TRIGGERED: {res.get('abstention', False)} (Reason: {res.get('audit_reason', 'Grounded')})")
+    print("-" * 75)
+    print(res['answer'])
+    print("VERIFIED CITATIONS:")
+    for cite in res['citations']:
+        print(f" - {cite}")
+    print("=" * 75 + "\\n")
 """))
 
     cells.append(nbf.v4.new_code_cell("""# 2. Campus Topological Navigation Graph & Dijkstra Pathfinding

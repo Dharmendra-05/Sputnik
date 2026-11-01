@@ -8,19 +8,33 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) 
 ## [Unreleased] - 2026-11-01
 
 ### Added
-- **`models/sputnik_classifier.joblib`**: Serialized production voting ensemble classifier, scaler parameters, and label mapping enabling sub-2ms cold-start query routing.
-- **`notebooks/sputnik_machine_learning_pipeline.ipynb`**: Fully executed ML pipeline notebook embedding 20,463-sample training curves, 2D PCA K-Map, and normalized confusion matrices.
-- **`ARCHITECTURE.md`**: Dedicated architectural specification documenting system data flows, module boundaries, and invariant contracts.
-- **`CHANGELOG.md`**: Centralized change tracker mapping atomic git commits to milestone deliverables.
-- **`docs/README.md`**: Curated catalog indexing active technical audits vs archived initial brainstorms.
-- **`docs/archive/`**: Preserved early October planning documents and session transcripts.
-- **`data/resources/tessdata/`**: Relocated OCR dictionary from `data/models/tessdata/` to eliminate folder misnomers.
+- **`src/sputnik/chatbot/grounded_verifier.py`**: Generalized `SputnikGroundedVerifier` engine implementing lexical coordination coverage (>=35%), aspect demand verification (temporal, contact, financial, curriculum), and intelligent abstention.
+- **`tests/test_grounded_verifier.py`**: Unit test suite covering aspect detection, selective abstention on missing attributes, grounded acceptance, and out-of-distribution rejection.
 
 ### Fixed
-- **`src/sputnik/preprocessing/cleaner.py` & `scripts/build_interim_datasets.py`**: Alphabetized `CATEGORIES` list to resolve label misalignment between Scikit-Learn `LabelEncoder` and category string mappings.
-- **`src/sputnik/chatbot/intent_classifier.py`**: Added fast model deserialization path (<2ms) from `models/sputnik_classifier.joblib` and fallback training path.
-- **`src/sputnik/ml/train_models.py` & `src/sputnik/ml/generate_notebook.py`**: Fixed `train_and_evaluate` import alias, added parallel CV (`n_jobs=-1`), bounded RBF SVM iterations (`max_iter=2500`), and sampled silhouette score computation (`sample_size=3000`).
-- **`report/tables/model_benchmarks.tex`**: Synchronized LaTeX benchmark tables with 20,463-document experimental metrics across all 10 algorithms (Top: Ensemble Gradient Boosting at 93.26% accuracy, 0.8533 F1-Macro).
+- **`src/sputnik/rag/pipeline.py` & `src/sputnik/chatbot/engine.py`**: Integrated intent classifier domain routing and grounded verification gate, eliminating cross-domain leakage and hallucinated answers on unindexed operational details.
+- **`src/sputnik/chatbot/retriever.py`**: Enforced strict category-filtered candidate ranking to prevent unrelated administrative documents from overpowering domain-specific queries.
+- **`src/sputnik/chatbot/intent_classifier.py`**: Added multi-directory path resolution (`../models/...`) for seamless imports across root and notebook runtime environments.
+- **`notebooks/sputnik_machine_learning_pipeline.ipynb`**: Updated Section 8.2 RAG demonstration cells showcasing intent routing, selective abstention on mess timings, grounded location retrieval, and out-of-distribution rejection.
+
+---
+
+## [2.5.0] - 2026-11-01
+
+### Added
+- **`models/sputnik_classifier.joblib`**: Serialized production voting ensemble classifier, scaler parameters, and label mapping enabling sub-2ms cold-start query routing (`c5ee6a2`).
+- **`notebooks/sputnik_machine_learning_pipeline.ipynb`**: Fully executed ML pipeline notebook embedding 20,463-sample training curves, 2D PCA K-Map, and normalized confusion matrices (`9e488a8`).
+- **`ARCHITECTURE.md`**: Dedicated architectural specification documenting system data flows, module boundaries, and invariant contracts (`3ab378a`).
+- **`CHANGELOG.md`**: Centralized change tracker mapping atomic git commits to milestone deliverables.
+- **`docs/README.md`**: Curated catalog indexing active technical audits vs archived initial brainstorms (`3ab378a`).
+- **`docs/archive/`**: Preserved early October planning documents and session transcripts (`3ab378a`).
+- **`data/resources/tessdata/`**: Relocated OCR dictionary from `data/models/tessdata/` to eliminate folder misnomers (`3ab378a`).
+
+### Fixed
+- **`src/sputnik/preprocessing/cleaner.py` & `scripts/build_interim_datasets.py`**: Alphabetized `CATEGORIES` list to resolve label misalignment between Scikit-Learn `LabelEncoder` and category string mappings (`2b0ec89`).
+- **`src/sputnik/chatbot/intent_classifier.py`**: Added fast model deserialization path (<2ms) from `models/sputnik_classifier.joblib` and fallback training path (`c5ee6a2`).
+- **`src/sputnik/ml/train_models.py` & `src/sputnik/ml/generate_notebook.py`**: Fixed `train_and_evaluate` import alias, added parallel CV (`n_jobs=-1`), bounded RBF SVM iterations (`max_iter=2500`), and sampled silhouette score computation (`sample_size=3000`) (`c5ee6a2`, `9e488a8`).
+- **`report/tables/model_benchmarks.tex`**: Synchronized LaTeX benchmark tables with 20,463-document experimental metrics across all 10 algorithms (Top: Ensemble Gradient Boosting at 93.26% accuracy, 0.8533 F1-Macro) (`5113808`).
 
 ### Changed
 - **`scripts/extract_pdf_texts_and_tables.py`**: Updated OCR dictionary path to `data/resources/tessdata`.
