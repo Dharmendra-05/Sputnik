@@ -95,6 +95,28 @@ def extract_single_pdf(pdf_path: Path) -> dict[str, Any]:
     txt_out_file = TEXT_OUT_DIR / f"{stem}.txt"
     tables_dir = TABLE_OUT_DIR / stem
 
+    # Resume check: if text file already exists and is non-empty, reuse it
+    if txt_out_file.exists() and txt_out_file.stat().st_size > 0:
+        existing_tables = []
+        if tables_dir.exists():
+            for csv_f in sorted(list(tables_dir.glob("table_*_p*.csv"))):
+                existing_tables.append(f"data/raw/pdf_tables/{stem}/{csv_f.name}")
+        single_csv = TABLE_OUT_DIR / f"{stem}.csv"
+        if single_csv.exists() and not existing_tables:
+            existing_tables.append(f"data/raw/pdf_tables/{stem}.csv")
+        text_content = txt_out_file.read_text(encoding="utf-8")
+        return {
+            "pdf_filename": pdf_path.name,
+            "relative_pdf_path": f"data/raw/scraped_pdfs/{pdf_path.name}",
+            "pages": max(1, text_content.count("=== Page ")),
+            "is_scanned": "(OCR)" in text_content,
+            "text_file": f"data/raw/pdf_texts/{stem}.txt",
+            "text_char_count": len(text_content),
+            "text_word_count": len(text_content.split()),
+            "tables_count": len(existing_tables),
+            "table_files": existing_tables
+        }
+
     page_texts: list[str] = []
     extracted_tables: list[str] = []
     is_scanned = False
