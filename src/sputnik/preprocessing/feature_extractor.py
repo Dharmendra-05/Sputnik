@@ -67,8 +67,19 @@ def compute_linguistic_features(text: str) -> dict[str, float]:
     }
 
 
+# Precompiled regex patterns for each campus category, ordered by phrase length descending
+_COMPILED_CATEGORY_PATTERNS: dict[str, re.Pattern[str]] = {
+    cat_name: re.compile(
+        r"\b(?:" + "|".join(re.escape(kw) for kw in sorted(kws, key=len, reverse=True)) + r")\b",
+        re.IGNORECASE,
+    )
+    for cat_name, kws in CATEGORY_RULES.items()
+    if kws
+}
+
+
 def compute_keyword_densities(text: str) -> dict[str, float]:
-    """Compute frequency density for each of the 5 campus thematic domains."""
+    """Compute frequency density for each of the 5 campus thematic domains using precompiled regex."""
     text_lower = text.lower()
     words = text_lower.split()
     safe_word_count = max(len(words), 1)
@@ -83,10 +94,8 @@ def compute_keyword_densities(text: str) -> dict[str, float]:
     }
 
     for cat_name, col_name in key_mapping.items():
-        kws = CATEGORY_RULES.get(cat_name, [])
-        match_count = 0
-        for kw in kws:
-            match_count += len(re.findall(r"\b" + re.escape(kw) + r"\b", text_lower))
+        pat = _COMPILED_CATEGORY_PATTERNS.get(cat_name)
+        match_count = len(pat.findall(text_lower)) if pat else 0
         densities[col_name] = round((match_count / safe_word_count) * 100.0, 3)
 
     return densities
