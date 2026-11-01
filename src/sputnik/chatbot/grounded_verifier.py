@@ -1,17 +1,22 @@
 """
 Sputnik Grounded Knowledge Verifier & Abstention Engine
-Selective Classification, Lexical Coordination & Grounding Verification
+Selective Classification, Entity Gating, Lexical Coordination & Grounding Verification
 
 Prevents hallucinations and ungrounded 'rubbish' answers across all queries by verifying:
-1. Lexical Coordination / Content Coverage: The candidate passage must cover at least 50%
+1. Core Entity Gating: If a query asks for specific concepts (e.g. dining/mess,
+   medical/dispensary, sports/gym, placement CTC), the candidate passage must
+   actually discuss that semantic entity, not merely contain an accidental keyword
+   in an administrative form (e.g., rejecting PhD clearance forms for mess queries).
+2. Lexical Coordination / Content Coverage: The candidate passage must cover at least 35%
    of the query's non-stopword content words (prevents spurious single-token matches like
    'chip' in 'chocolate chip cookies' matching a microchip patent).
-2. Minimum semantic similarity threshold (>= 0.14) to prevent forced false matches.
-3. Domain alignment between query intent and retrieved passages.
+3. Minimum semantic similarity threshold (>= 0.14) to prevent forced false matches.
 4. Aspect evidence verification: if a query specifically asks for temporal
    schedules/timings, contact numbers, fee amounts, or curriculum syllabi,
    the candidate passage must actually contain verifiable evidence of that aspect.
-5. Intelligent Abstention: Gracefully explains what is officially published vs
+5. Zero Citation Leakage on Abstention: When abstaining (e.g. out-of-distribution or
+   unlisted notice board circulars), never return misleading document URLs or PDFs.
+6. Intelligent Abstention: Cleanly explains what is officially published vs
    what is managed offline on physical campus notice boards or out-of-domain.
 """
 
@@ -41,6 +46,84 @@ STOP_WORDS = {
     "which", "while", "who", "who's", "whom", "why", "why's", "with", "won't", "would", "wouldn't",
     "you", "you'd", "you'll", "you're", "you've", "your", "yours", "yourself", "yourselves",
     "tell", "give", "know", "please", "detail", "details", "info", "information"
+}
+
+# Semantic Entity clusters: require candidate passage to actually contain core concepts
+ENTITY_CONCEPTS: dict[str, dict[str, Any]] = {
+    "mess_dining": {
+        "query_triggers": [
+            "mess", "dining", "meal", "meals", "food", "canteen", "cafeteria",
+            "breakfast", "lunch", "dinner", "snacks", "menu"
+        ],
+        "passage_required": [
+            "mess", "dining", "meal", "meals", "canteen", "cafeteria", "food",
+            "breakfast", "lunch", "dinner", "caterer", "catering", "snacks", "menu"
+        ],
+        "entity_name": "hostel dining & mess facilities",
+        "offline_guidance": (
+            "Official ABV-IIITM online web records do not contain published documentation "
+            "for hostel dining, mess facilities, or daily meal schedules. Daily mess operations, "
+            "weekly food menus, and meal timings are managed locally on campus by the student "
+            "Mess Committee and Hostel Wardens, and are posted physically on bulletin boards inside "
+            "each hostel block (BH-1 to BH-4, GH-1)."
+        ),
+    },
+    "hostel_accommodation": {
+        "query_triggers": [
+            "hostel room", "hostel allotment", "room allotment", "hostel rules",
+            "boys hostel", "girls hostel", "warden contact"
+        ],
+        "passage_required": [
+            "hostel", "hostels", "warden", "accommodation", "hall of residence", "bh-", "gh-", "boys hostel", "girls hostel"
+        ],
+        "entity_name": "hostel accommodation and residential administration",
+        "offline_guidance": (
+            "Hostel room allotments, check-in clearances, and daily residential administration are handled "
+            "directly by the Chief Warden's Office and respective hostel care-takers."
+        ),
+    },
+    "gym_sports": {
+        "query_triggers": [
+            "gym", "gymnasium", "workout", "fitness centre", "swimming pool",
+            "cricket ground", "football ground", "badminton court", "tennis court"
+        ],
+        "passage_required": [
+            "gym", "gymnasium", "sports", "swimming", "fitness", "ground", "court", "athletics"
+        ],
+        "entity_name": "sports complex, gymnasium, or recreational facilities",
+        "offline_guidance": (
+            "Sports equipment allocation and coach schedules are coordinated directly at the Sports Complex "
+            "office and Student Activity Council (SAC)."
+        ),
+    },
+    "medical_health": {
+        "query_triggers": [
+            "health centre", "doctor", "dispensary", "physician", "ambulance",
+            "medical emergency", "health center", "consultation timings"
+        ],
+        "passage_required": [
+            "health centre", "health center", "medical", "doctor", "dispensary", "hospital", "physician"
+        ],
+        "entity_name": "campus Health Centre and medical facilities",
+        "offline_guidance": (
+            "Emergency medical support and doctor consulting hours are posted directly at the Health Centre "
+            "in Block A of the campus."
+        ),
+    },
+    "placement_recruitment": {
+        "query_triggers": [
+            "highest package", "average package", "placement statistics",
+            "internship ctc", "top recruiter", "salary package"
+        ],
+        "passage_required": [
+            "placement", "placements", "recruiter", "recruiters", "package", "ctc", "internship"
+        ],
+        "entity_name": "placement statistics and corporate recruitment reports",
+        "offline_guidance": (
+            "Official recruitment statistics and brochures are released through the Training and Placement Cell "
+            "(T&P Cell) portal."
+        ),
+    },
 }
 
 # Aspect definitions: query trigger words and required evidence patterns in retrieved passage
@@ -118,7 +201,7 @@ MIN_CONTENT_COVERAGE = 0.35
 class SputnikGroundedVerifier:
     """
     Evaluates whether a retrieved knowledge passage genuinely answers a query,
-    enforcing selective retrieval and abstention to prevent misleading answers.
+    enforcing selective retrieval, entity gating, and abstention to prevent misleading answers.
     """
 
     @staticmethod
@@ -139,6 +222,18 @@ class SputnikGroundedVerifier:
                     break
         return detected
 
+    @staticmethod
+    def detect_requested_entities(query: str) -> list[str]:
+        """Identifies semantic domain entity clusters required by the query."""
+        q_lower = query.lower()
+        detected = []
+        for entity_id, config in ENTITY_CONCEPTS.items():
+            for trigger in config["query_triggers"]:
+                if re.search(r"\b" + re.escape(trigger) + r"\b", q_lower):
+                    detected.append(entity_id)
+                    break
+        return detected
+
     @classmethod
     def verify_passage_grounding(
         cls,
@@ -155,12 +250,14 @@ class SputnikGroundedVerifier:
             - should_abstain (bool): True if system should say NO or abstain.
             - reason (str): Verification outcome explanation.
             - abstention_message (str | None): Tailored abstention guidance.
+            - citations (list[str]): Sanitized URLs (empty on OOD, general portal on offline, or doc URL).
         """
         if not top_passage:
             return {
                 "is_grounded": False,
                 "should_abstain": True,
                 "reason": "no_documents_found",
+                "citations": ["https://www.iiitm.ac.in"],
                 "abstention_message": (
                     f"I could not locate any indexed documents matching your query under **{category}**. "
                     "The requested topic may not be covered in public online campus documentation. "
@@ -171,6 +268,7 @@ class SputnikGroundedVerifier:
         sim_score = top_passage.get("similarity_score", 0.0)
         passage_text = top_passage.get("text", "")
         passage_lower = passage_text.lower()
+        passage_url = top_passage.get("url", "https://www.iiitm.ac.in")
 
         # 1. Similarity score floor check
         if sim_score < MIN_ACCEPTABLE_SIMILARITY:
@@ -179,6 +277,7 @@ class SputnikGroundedVerifier:
                 "should_abstain": True,
                 "reason": "insufficient_similarity",
                 "similarity_score": sim_score,
+                "citations": [],
                 "abstention_message": (
                     f"While your query was routed to **{category}**, our verified records do not contain "
                     f"a sufficiently strong match (best similarity: {sim_score:.2f} < {MIN_ACCEPTABLE_SIMILARITY:.2f}). "
@@ -187,13 +286,40 @@ class SputnikGroundedVerifier:
                 ),
             }
 
-        # 2. Lexical Coordination / Content Word Coverage Check (OOD Rejection)
+        # 2. Core Entity Gating Check (Prevents false matches like No Dues Form for Dining Mess)
+        demanded_entities = cls.detect_requested_entities(query)
+        for entity_id in demanded_entities:
+            entity_cfg = ENTITY_CONCEPTS[entity_id]
+            required_tokens = entity_cfg["passage_required"]
+            
+            # Check if passage contains ANY of the required tokens for this entity
+            entity_present = any(
+                re.search(r"\b" + re.escape(tok) + r"\b", passage_lower)
+                for tok in required_tokens
+            )
+            
+            if not entity_present:
+                return {
+                    "is_grounded": False,
+                    "should_abstain": True,
+                    "reason": "missing_core_entity",
+                    "unmet_entity": entity_id,
+                    "citations": ["https://www.iiitm.ac.in"],  # Only portal link, NO spurious PDF URLs!
+                    "abstention_message": (
+                        f"**Domain: {category}**\n\n"
+                        f"⚠️ **Information Notice (Offline / Internal Notice Board):**\n"
+                        f"{entity_cfg['offline_guidance']}\n\n"
+                        f"*(Source: verified ABV-IIITM campus documentation)*"
+                    ),
+                }
+
+        # 3. Lexical Coordination / Content Word Coverage Check (OOD Rejection)
         q_content_words = cls.extract_content_words(query)
         if q_content_words:
             matched_words = [w for w in q_content_words if w in passage_lower]
             coverage = len(matched_words) / len(q_content_words)
 
-            # If user specified 2 or more content words, require at least 50% coverage and >= 2 words
+            # If user specified 2 or more content words, require at least MIN_CONTENT_COVERAGE and >= 2 words
             if len(q_content_words) >= 2 and (coverage < MIN_CONTENT_COVERAGE or len(matched_words) < 2):
                 return {
                     "is_grounded": False,
@@ -201,6 +327,7 @@ class SputnikGroundedVerifier:
                     "reason": "insufficient_content_coverage",
                     "coverage": round(coverage, 2),
                     "matched_words": matched_words,
+                    "citations": [],  # Zero spurious citations for out-of-distribution queries!
                     "abstention_message": (
                         "This question does not appear to match ABV-IIITM Gwalior institutional campus records "
                         f"(keyword coverage is only {coverage*100:.0f}% with matched term: {matched_words}). "
@@ -210,7 +337,7 @@ class SputnikGroundedVerifier:
                     ),
                 }
 
-        # 3. Aspect demand verification
+        # 4. Aspect Demand Verification (When entity matches, but specific attribute like timing is missing)
         requested_aspects = cls.detect_requested_aspects(query)
         unmet_aspects = []
 
@@ -222,12 +349,17 @@ class SputnikGroundedVerifier:
 
         if unmet_aspects:
             guidance_notes = " ".join([ASPECT_PATTERNS[a]["guidance"] for a in unmet_aspects])
-            clean_snippet = passage_text[:220].strip().replace("\n", " ")
             
+            # If passage is a structured table dump, do not output raw table markdown
+            if "structured table" in passage_lower or "| s.no." in passage_lower or passage_text.startswith("### Table"):
+                passage_preview = ""
+            else:
+                clean_snippet = passage_text[:220].strip().replace("\n", " ")
+                passage_preview = f"**General Campus Record:**\n> \"{clean_snippet}...\"\n\n"
+
             abstention_message = (
                 f"**Domain: {category}**\n\n"
-                f"**General Campus Record:**\n"
-                f"> \"{clean_snippet}...\"\n\n"
+                f"{passage_preview}"
                 f"⚠️ **Information Notice (Offline / Internal Notice Board):**\n"
                 f"{guidance_notes}\n\n"
                 f"*(Source: verified ABV-IIITM campus documentation)*"
@@ -238,14 +370,17 @@ class SputnikGroundedVerifier:
                 "should_abstain": True,
                 "reason": "missing_salient_aspect",
                 "unmet_aspects": unmet_aspects,
+                "citations": ["https://www.iiitm.ac.in"],  # General portal link, never misleading PDFs
                 "abstention_message": abstention_message,
             }
 
         # Passed all checks - passage genuinely answers query!
+        valid_citations = [passage_url] if passage_url else ["https://www.iiitm.ac.in"]
         return {
             "is_grounded": True,
             "should_abstain": False,
             "reason": "verified_grounded_answer",
             "similarity_score": sim_score,
+            "citations": valid_citations,
             "abstention_message": None,
         }
