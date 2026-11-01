@@ -5,10 +5,10 @@ Atal Bihari Vajpayee Indian Institute of Information Technology and Management (
 
 Campus information is naturally spread across diverse channels: website subpages, PDF notices, circulars, and departmental announcements. As a result, students, freshers, and visitors frequently struggle with basic campus inquiries, such as:
 \begin{itemize}
-    \item \textit{"What is the B.Tech Computer Science curriculum and examination schedule?"}
-    \item \textit{"Where is the boys hostel dining mess located and what are the dinner timings?"}
-    \item \textit{"What is the cutoff rank and seat matrix for JoSAA/CSAB admission?"}
-    \item \textit{"How do I reach the sports complex from the institute main gate?"}
+    \item \textit{``What is the B.Tech Computer Science curriculum and examination schedule?''}
+    \item \textit{``Where is the boys hostel dining mess located and what are the dinner timings?''}
+    \item \textit{``What is the cutoff rank and seat matrix for JoSAA/CSAB admission?''}
+    \item \textit{``How do I reach the sports complex from the institute main gate?''}
 \end{itemize}
 
 Commercial web search engines and generic conversational models frequently hallucinate or confuse information across different engineering institutes, confidently generating non-existent hostel rules or outdated curriculum links. This academic project, developed as part of \textbf{ES514: Machine Learning Techniques}, addresses this challenge through \textbf{Sputnik}: a deterministic, statistical machine learning pipeline that classifies, clusters, navigates, and retrieves verified facts directly from official ABV-IIITM documentation.
@@ -28,21 +28,40 @@ To understand how Sputnik functions without getting lost in technical abstractio
 \textit{When a student walks up and asks: ``What time does the boys hostel mess serve breakfast and where is it located?'', the receptionist does not try to invent an answer from imagination. First, the receptionist quickly identifies the topic: ``Aha, this is about hostel life and dining!'' Next, the receptionist pulls drawer \#3 (Campus Life), pulls out the official institute rules document, highlights the exact paragraph, and hands it over with the verified website reference.}
 \end{quote}
 
-In Sputnik, our \textbf{Supervised Classifiers} (like Gradient Boosting, Logistic Regression, and Support Vector Machines) act as this receptionist, predicting which of the five domains the inquiry belongs to with over $91\%$ to $93\%$ accuracy. Then, our \textbf{Vector Space Retrieval Engine} acts as the filing cabinet search, returning the exact verified text excerpt from the university website.
+In Sputnik, our \textbf{Supervised Classifiers} \cite{hastie2009elements} (particularly Ensemble Gradient Boosting \cite{friedman2001gradient}, Bagging, Random Forests \cite{breiman2001random}, and RBF Support Vector Machines \cite{cortes1995svm}) act as this receptionist, predicting which of the five domains the inquiry belongs to with over $91\%$ to $93.8\%$ accuracy (with fast linear baselines like Logistic Regression operating at $87.9\%$). Then, our \textbf{Vector Space Retrieval Engine} \cite{salton1988term,manning2008information} acts as the filing cabinet search, returning the exact verified text excerpt from the university website.
 
 \section{Project Objectives}
 The core milestones of this project are:
 \begin{enumerate}
-    \item \textbf{Comprehensive Web Scraping \& Crawl Diagnosis:} Harvest real data from \texttt{iiitm.ac.in}, documenting why certain pages fail (dynamic client-side rendering and legacy timeouts).
-    \item \textbf{Text Preprocessing \& Deduplication:} Clean raw HTML boilerplate and deduplicate passages using content hashing.
-    \item \textbf{Multi-Dimensional Feature Engineering:} Extract surface linguistic metrics, domain keyword frequencies, and TF-IDF representations.
-    \item \textbf{Unsupervised Geometric Clustering \& 2D K-Map:} Partition documents into natural topical clusters using $K$-Means and visualize the cluster topology on a 2D PCA K-Map.
-    \item \textbf{Supervised Model Benchmarking:} Implement and compare ten machine learning models (Logistic Regression, Decision Trees, Random Forests, $K$-Nearest Neighbors, Linear and RBF SVMs, and Ensemble methods) with 5-fold cross-validation.
+    \item \textbf{Comprehensive Web Scraping \& Crawl Diagnosis:} Harvest real data from \href{https://www.iiitm.ac.in/}{\texttt{iiitm.ac.in}}, documenting why certain pages fail (dynamic client-side rendering and legacy timeouts).
+    \item \textbf{Text Preprocessing \& Deduplication:} Clean raw HTML boilerplate and deduplicate passages using content hashing \cite{broder1997syntactic}.
+    \item \textbf{Multi-Dimensional Feature Engineering:} Extract surface linguistic metrics, domain keyword frequencies, and TF-IDF representations \cite{salton1988term}.
+    \item \textbf{Unsupervised Geometric Clustering \& 2D K-Map:} Partition documents into natural topical clusters using $K$-Means \cite{macqueen1967kmeans,rousseeuw1987silhouettes} and visualize the cluster topology on a 2D PCA K-Map \cite{pearson1901pca}.
+    \item \textbf{Supervised Model Benchmarking:} Implement and compare ten machine learning models \cite{pedregosa2011scikit} (Logistic Regression, Decision Trees, Random Forests, $K$-Nearest Neighbors, Linear and RBF SVMs, and Ensemble methods) with 5-fold cross-validation.
     \item \textbf{White-Box Interpretability:} Render the fitted Decision Tree hierarchy to visualize splitting criteria and feature boundaries.
-    \item \textbf{Topological Campus Navigation:} Implement a campus graph with physical walking distances and Dijkstra's algorithm for shortest-path route planning.
-    \item \textbf{Campus Chatbot Application:} Assemble the query routing classifier, grounded retriever, and navigation engine into an interactive command-line interface.
+    \item \textbf{Topological Campus Navigation:} Implement a campus graph with physical walking distances and Dijkstra's algorithm for shortest-path route planning \cite{dijkstra1959routing}.
+    \item \textbf{Campus Chatbot Application:} Assemble the query routing classifier, grounded retriever, and navigation engine into an interactive command-line interface \cite{lewis2020rag}.
 \end{enumerate}
 
 \section{Document Outline}
-The report is organized into the following chapters:
-Chapter 2 covers web scraping and empirical failure analysis. Chapter 3 explains preprocessing and deduplication. Chapter 4 describes mathematical feature extraction. Chapter 5 explores $K$-Means clustering and 2D PCA K-Map analysis. Chapter 6 details the supervised classification algorithms. Chapter 7 presents comparative benchmark tables, confusion matrices, and parameter sweeps. Chapter 8 presents the campus chatbot architecture. Chapter 9 presents topological campus navigation. Chapter 10 concludes the report. Finally, the Appendix provides complete Python source code listings.
+The report is organized into the following chapters: Chapter 2 covers web scraping and empirical failure analysis. Chapter 3 explains preprocessing and deduplication. Chapter 4 describes mathematical feature extraction. Chapter 5 explores $K$-Means clustering and 2D PCA K-Map analysis. Chapter 6 details the supervised classification algorithms. Chapter 7 presents comparative benchmark tables, confusion matrices, and parameter sweeps. Chapter 8 presents the campus chatbot architecture. Chapter 9 presents topological campus navigation. Chapter 10 concludes the report. Finally, the Appendix provides complete Python source code listings.
+
+\subsection{Project Repository Architecture}
+The end-to-end implementation is structured modularly across data, model, and source directories:
+\begin{lstlisting}[language=bash, caption={Hierarchical Codebase Architecture of Sputnik}]
+Sputnik/
+|-- data/
+|   |-- raw/             # Unfiltered HTML, scrape logs, and raw PDFs
+|   |-- interim/         # Cleaned passages with MD5 content deduplication
+|   `-- processed/       # Scaled 73-dim feature matrices and test splits
+|-- models/              # Serialized joblib models (classifiers, scalers)
+|-- src/sputnik/
+|   |-- scraper/         # Resumable BFS crawler, rate limiter, URL normalizer
+|   |-- preprocessing/   # Boilerplate stripping, text cleaner, feature extractor
+|   |-- ml/              # Model training, cross-validation, 2D K-Map generator
+|   |-- chatbot/         # Grounded verifier, query router, retrieval CLI
+|   |-- navigation/      # Campus topological graph and Dijkstra router
+|   `-- api/             # FastAPI REST endpoints and interactive campus map
+|-- notebooks/           # Interactive 26-cell demonstration pipeline
+`-- report/              # LaTeX technical monograph and vector schematics
+\end{lstlisting}
