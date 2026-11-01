@@ -88,12 +88,7 @@ Table~\ref{tab:crawler_glossary} summarizes these five essential mechanisms, the
 \end{tabularx}
 \end{table}
 
-The complete production source code for this ingestion engine is provided in Appendix~\ref{app:crawler}:
-\begin{itemize}
-    \item \textbf{Listing~A.1 (\texttt{config.py})}: Scraper configuration constants, timeouts, and domain blacklist.
-    \item \textbf{Listing~A.2 (\texttt{crawler.py})}: BFS crawler loop, resumability loader, and PDF streaming pipeline.
-    \item \textbf{Listing~A.3 (\texttt{utils.py})}: URL normalization, fragment stripping, and MD5 slug generators.
-\end{itemize}
+The complete production source code for this web ingestion engine is provided in Appendix~\ref{app:crawler}.
 
 \section{Real-World Challenges: Dead Sites and Legacy Subdomains}
 During the early phases of crawling, our simple BFS implementation encountered critical real-world failure modes that revealed the messy nature of university web infrastructure:
