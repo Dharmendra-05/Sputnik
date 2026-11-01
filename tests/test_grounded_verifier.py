@@ -99,22 +99,89 @@ def test_abstention_on_low_similarity_ood():
     assert audit["reason"] == "insufficient_similarity"
 
 
+def test_entity_gating_rejects_phd_clearance_form_for_dining_mess():
+    # Passage contains "hostel" in clearance table, but zero words regarding mess/dining/food
+    phd_clearance_passage = {
+        "text": (
+            "### Table from No Dues Form Clearance Form For Phd Scholars (Page 1) "
+            "Source: no-dues-form-clearance-form-for-phd-scholars.pdf | Dimensions: 16 rows × 4 columns "
+            "| S.No. | Section | Remarks | Signature | "
+            "| 1 | Hostel Warden | Room keys returned and dues cleared | Signature |"
+        ),
+        "url": "https://www.iiitm.ac.in/public/uploads/media_uploads/1770272862_No-Dues.pdf",
+        "category": "Campus Facilities & Hostels",
+        "similarity_score": 0.38,
+    }
+
+    audit = SputnikGroundedVerifier.verify_passage_grounding(
+        query="What are the hostel dining mess facilities and timings?",
+        category="Campus Facilities & Hostels",
+        top_passage=phd_clearance_passage,
+    )
+
+    assert audit["should_abstain"] is True
+    assert audit["reason"] == "missing_core_entity"
+    assert audit["unmet_entity"] == "mess_dining"
+    # Citations must NOT contain the No-Dues PDF URL!
+    assert "no-dues" not in str(audit["citations"]).lower()
+    assert audit["citations"] == ["https://www.iiitm.ac.in"]
+    # Abstention message must be clean and not leak clearance table markdown
+    assert "table from" not in audit["abstention_message"].lower()
+    assert "notice board" in audit["abstention_message"].lower()
+
+
+def test_zero_citations_on_out_of_distribution_query():
+    # Candidate passage weakly matched by a single token
+    mock_passage = {
+        "text": "Dr. Manisha Pattanaik is a professor in the Department of Information Technology working on VLSI chip design.",
+        "url": "https://www.iiitm.ac.in/staff/Faculty/prof-manisha-pattanaik",
+        "category": "Academics & Curriculum",
+        "similarity_score": 0.28,
+    }
+
+    audit = SputnikGroundedVerifier.verify_passage_grounding(
+        query="How do I bake chocolate chip cookies?",
+        category="Academics & Curriculum",
+        top_passage=mock_passage,
+    )
+
+    assert audit["should_abstain"] is True
+    assert audit["reason"] == "insufficient_content_coverage"
+    # Zero citations! Must NOT cite Dr. Manisha Pattanaik for chocolate chip cookies!
+    assert audit["citations"] == []
+
+
 def test_chatbot_abstention_integration():
     bot = SputnikChatbot()
     bot.initialize()
     
+    # 1. Mess Query: Must abstain without leaking No-Dues PDF links
     res = bot.ask("What are the hostel dining mess facilities and timings?")
     assert res["category"] == "Campus Facilities & Hostels"
-    # Must NOT return irrelevant room rent / audit text blindly
     assert "notice" in res["answer"].lower() or "offline" in res["answer"].lower()
+    assert not any(".pdf" in s.lower() for s in res["sources"])
+    assert not any("no-dues" in s.lower() for s in res["sources"])
+
+    # 2. OOD Query: Must abstain with completely empty sources
+    res_ood = bot.ask("How do I bake chocolate chip cookies?")
+    assert res_ood["sources"] == []
 
 
 def test_rag_pipeline_routing_and_abstention():
     rag = CampusRAGPipeline()
     rag.initialize()
     
+    # 1. Mess Query: Must abstain without leaking No-Dues PDF links
     res = rag.answer_query("What are the hostel dining mess facilities and timings?")
     assert res["top_category"] == "Campus Facilities & Hostels"
     assert res["abstention"] is True
     assert "notice" in res["answer"].lower() or "offline" in res["answer"].lower()
+    assert not any(".pdf" in c.lower() for c in res["citations"])
+    assert not any("no-dues" in c.lower() for c in res["citations"])
+
+    # 2. OOD Query: Must abstain with completely empty citations
+    res_ood = rag.answer_query("How do I bake chocolate chip cookies?")
+    assert res_ood["abstention"] is True
+    assert res_ood["citations"] == []
+
 
