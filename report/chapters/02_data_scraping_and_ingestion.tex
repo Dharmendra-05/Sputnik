@@ -44,11 +44,11 @@ Figure~\ref{fig:crawler_flowchart} details the interaction between the FIFO fron
     \label{fig:crawler_flowchart}
 \end{figure}
 
-The complete production source code for this ingestion engine is provided in the Appendix:
+The complete production source code for this ingestion engine is provided in Appendix~\ref{app:crawler}:
 \begin{itemize}
-    \item \textbf{Appendix~A.1}: Scraper configuration constants, timeouts, and domain blacklist (\texttt{config.py}).
-    \item \textbf{Appendix~A.2}: BFS crawler loop, resumability loader, and PDF streaming pipeline (\texttt{crawler.py}).
-    \item \textbf{Appendix~A.3}: URL normalization, fragment stripping, and MD5 slug generators (\texttt{utils.py}).
+    \item \textbf{Listing~A.1 (\texttt{config.py})}: Scraper configuration constants, timeouts, and domain blacklist.
+    \item \textbf{Listing~A.2 (\texttt{crawler.py})}: BFS crawler loop, resumability loader, and PDF streaming pipeline.
+    \item \textbf{Listing~A.3 (\texttt{utils.py})}: URL normalization, fragment stripping, and MD5 slug generators.
 \end{itemize}
 
 \section{Real-World Engineering Challenges: Dead Sites \& Legacy Subdomains}
@@ -61,7 +61,7 @@ During the early phases of crawling, our simple BFS implementation encountered c
     \begin{lstlisting}[language=Python]
     BLOCKED_DOMAINS = ["old.iiitm.ac.in"]
     \end{lstlisting}
-    and updated \texttt{normalize\_url()} to immediately reject any URI where $\text{host} \in \text{BLOCKED\_DOMAINS}$ or $\text{host.startswith("old.")}$ before enqueueing.
+    and updated \texttt{normalize\_url()} to immediately reject any URI where $\text{host} \in \text{BLOCKED\_DOMAINS}$ or $\text{host}$ begins with \texttt{\textquotesingle old.\textquotesingle} before enqueueing.
     
     \item \textbf{Dynamic JavaScript DOM Emptiness}:
     Certain institutional routes (such as \texttt{/course-learning.php} and \texttt{/aric}) returned standard HTTP 200 OK status headers, yet their response bodies contained 0 bytes or an empty shell:
