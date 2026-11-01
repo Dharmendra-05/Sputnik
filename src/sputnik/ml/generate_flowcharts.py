@@ -559,47 +559,47 @@ def draw_stage8_grounded_rag_abstention():
 # =============================================================================
 def draw_stage9_campus_navigation():
     fig, ax = create_canvas(
-        "Stage 9: Campus Topological Navigation Graph & Dijkstra Shortest Path",
-        "src/sputnik/navigation/router.py — Landmark Node Network, Adjacency Weights & Turn-by-Turn Wayfinding"
+        "Stage 9: Campus Geodetic Navigation Network, Dijkstra Routing & Multi-Zone Topology",
+        "src/sputnik/navigation/router.py — 3 Demarcated Zones, 166 Paved Walkways, Real Geodesic Distances & Leaflet Map"
     )
 
-    draw_card(ax, 2.5, 7.0, 3.6, 1.4, "1. Campus Landmark Nodes",
-              ["12 Physical locations mapped:", "• Main Gate, Admin Block, Library", "• Hostels (BH-1..4, GH-1), Sports Complex", "• Open Air Theatre, Health Centre"],
+    draw_card(ax, 2.5, 7.0, 3.6, 1.4, "1. Tri-Zone Campus Vertices",
+              ["15 Calibrated GPS landmarks:", "• Zone A: Main Student & Academic Campus", "• Zone B: Faculty & Staff Residences (East)", "• Zone C: Disability Sports Centre (North)"],
               bg="#EFF6FF", border="#3B82F6", text_color="#1E3A8A")
 
-    draw_arrow(ax, 4.3, 7.0, 5.5, 7.0, "Constructs")
+    draw_arrow(ax, 4.3, 7.0, 5.5, 7.0, "Network")
 
-    draw_card(ax, 7.5, 7.0, 3.8, 1.4, "2. Weighted Adjacency Graph",
-              ["Undirected graph G = (V, E)", "Edges weighted by measured walking meters", "Accounts for campus pathways and turns"],
+    draw_card(ax, 7.5, 7.0, 3.8, 1.4, "2. 166-Road Vector Graph",
+              ["166 OpenStreetMap vector segments", "Edges weighted by true ground-measured meters", "Paved avenues, footpaths, crosswalks"],
               bg="#F0FDF4", border="#16A34A", text_color="#14532D")
 
     draw_arrow(ax, 9.4, 7.0, 10.6, 7.0, "Pathfinding")
 
     draw_card(ax, 12.8, 7.0, 3.8, 1.4, "3. Dijkstra's Algorithm",
-              ["Priority queue with min-heap", "Finds optimal shortest path from origin", "Guaranteed lowest walking distance"],
+              ["Min-heap priority queue (O(|E| + |V| log |V|))", "Finds mathematically optimal shortest route", "Multi-zone boundary crossing detection"],
               bg="#FAF5FF", border="#9333EA", text_color="#581C87")
 
     # Downward
-    draw_arrow(ax, 12.8, 6.3, 12.8, 5.0, "Calculates")
+    draw_arrow(ax, 12.8, 6.3, 12.8, 5.0, "Pacing")
 
-    draw_card(ax, 12.8, 3.8, 3.8, 1.6, "4. Walking Time Estimation",
-              ["Average campus walking pace: ~1.2 m/s", "Calculates total travel duration in minutes", "Outputs step-by-step waypoint node list"],
+    draw_card(ax, 12.8, 3.8, 3.8, 1.6, "4. Walking Time & Geodesics",
+              ["Calibrated pedestrian velocity: 80 m/min", "Outputs GPS coordinates list [lat, lon]", "Computes true walking duration in minutes"],
               bg="#FEF3C7", border="#D97706", text_color="#78350F")
 
-    draw_arrow(ax, 10.9, 3.8, 9.5, 3.8, "Synthesizes")
+    draw_arrow(ax, 10.9, 3.8, 9.5, 3.8, "Guidance")
 
     draw_card(ax, 7.5, 3.8, 3.8, 1.6, "5. Turn-by-Turn Wayfinding",
-              ["Natural language directions:", "1. Head north from Main Gate towards Admin Block", "2. Turn right past Central Library to Sports Complex"],
+              ["Natural language directions:", "1. Walk 290m from Main Gate to Girls Hostel", "2. Walk 350m to Sports Complex & Swimming Pool", "Total: 640m (8.0 mins walking duration)"],
               bg="#F0FDF4", border="#16A34A", text_color="#14532D")
 
     draw_arrow(ax, 5.6, 3.8, 4.2, 3.8, "Serves")
 
-    draw_card(ax, 2.5, 3.8, 3.4, 1.6, "6. Navigation API Endpoint",
-              ["FastAPI route: /navigate", "Params: origin, destination", "Returns JSON distance, nodes, instructions"],
+    draw_card(ax, 2.5, 3.8, 3.4, 1.6, "6. Interactive Web Map & API",
+              ["FastAPI: /map & /api/navigate", "High-res Esri satellite imagery layer", "Glowing neon route on 166 real roads"],
               bg="#EFF6FF", border="#3B82F6", text_color="#1E3A8A")
 
     # Bottom summary
-    draw_card(ax, 7.5, 1.4, 13.5, 1.2, "Integration: Sputnik combines statistical domain classification with physical graph routing for complete campus assistance.",
+    draw_card(ax, 7.5, 1.4, 13.5, 1.2, "Integration: Sputnik combines statistical domain routing with real physical geodetic navigation across all 160 acres of campus.",
               [], bg="#F8FAFC", border="#64748B", text_color="#0F172A")
 
     save_and_mirror(fig, "09_campus_navigation_dijkstra_topology.png", "campus_navigation_topology.png")
