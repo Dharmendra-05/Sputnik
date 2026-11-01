@@ -4,7 +4,9 @@ Implements endpoints for chatbot query answering and campus pathfinding.
 """
 
 from __future__ import annotations
+import json
 import time
+from pathlib import Path
 from typing import Any
 from fastapi import APIRouter, HTTPException, Query, Request
 
@@ -17,14 +19,16 @@ from src.sputnik.api.schemas import (
     RetrievedExcerpt,
     TurnInstruction,
 )
-from src.sputnik.navigation.campus_graph import IIITM_CAMPUS_LANDMARKS
+from src.sputnik.navigation.campus_graph import IIITM_CAMPUS_LANDMARKS, LANDMARK_COORDINATES, LANDMARK_ZONES
 
 router = APIRouter(prefix="/api", tags=["Sputnik Campus Companion"])
+
+ROOT_DIR = Path(__file__).resolve().parents[3]
 
 LANDMARK_METADATA: dict[str, dict[str, Any]] = {
     "main_gate": {"short": "Main Gate", "cat": "gate", "x": 100, "y": 390, "code": "NODE_01", "desc": "Main security checkpoint, visitor registry, vehicular access control, and auto stand."},
     "admin_block": {"short": "Admin Block", "cat": "admin", "x": 210, "y": 340, "code": "NODE_02", "desc": "Director office, Registrar desk, Finance & Accounts, and Academic Administration."},
-    "academic_block": {"short": "Academic Block", "cat": "academic", "x": 350, "y": 330, "code": "NODE_03", "desc": "Classroom complex (LT-1 to LT-6), faculty chambers, department seminar halls."},
+    "academic_block": {"short": "Academic Block", "cat": "academic", "x": 350, "y": 330, "code": "NODE_03", "desc": "Classroom complex (LT-1 to LT-4), faculty chambers, department seminar halls."},
     "library": {"short": "Central Library", "cat": "academic", "x": 170, "y": 220, "code": "NODE_04", "desc": "Multi-storey knowledge repository, digital IEEE/ACM research terminal, reading halls."},
     "computer_center": {"short": "Computer Center", "cat": "academic", "x": 390, "y": 190, "code": "NODE_05", "desc": "High-performance computing cluster, institute network NOC, student workstation labs."},
     "health_center": {"short": "Health Center", "cat": "facility", "x": 220, "y": 405, "code": "NODE_06", "desc": "24/7 emergency medical outpatient clinic, dispensary, and on-call ambulance station."},
@@ -32,12 +36,17 @@ LANDMARK_METADATA: dict[str, dict[str, Any]] = {
     "bh1": {"short": "BH-1 (Aravali)", "cat": "hostel", "x": 650, "y": 345, "code": "NODE_08", "desc": "Undergraduate residential hall with student recreation common hall and reading room."},
     "bh2": {"short": "BH-2 (Nilgiri)", "cat": "hostel", "x": 670, "y": 270, "code": "NODE_09", "desc": "Senior undergraduate hall equipped with high-speed LAN per room and table tennis arena."},
     "bh3": {"short": "BH-3 (Shivalik)", "cat": "hostel", "x": 650, "y": 190, "code": "NODE_10", "desc": "Postgraduate residential hall with study lounges and green courtyard."},
-    "central_mess": {"short": "Central Mess", "cat": "facility", "x": 520, "y": 290, "code": "NODE_11", "desc": "Multi-counter student dining facility serving daily rotating vegetarian meals."},
-    "sports_complex": {"short": "Sports Complex", "cat": "facility", "x": 560, "y": 450, "code": "NODE_12", "desc": "Floodlit basketball, lawn tennis, badminton arena, gymnasium, and athletic tracks."},
-    "guest_house": {"short": "Guest House (MDP)", "cat": "facility", "x": 120, "y": 140, "code": "NODE_13", "desc": "Executive MDP suites, VIP conference rooms, and visiting faculty accommodations."},
-    "mdp_center": {"short": "Guest House (MDP)", "cat": "facility", "x": 120, "y": 140, "code": "NODE_13", "desc": "Executive MDP suites, VIP conference rooms, and visiting faculty accommodations."},
-    "open_air_theatre": {"short": "Open Air Theatre", "cat": "facility", "x": 270, "y": 270, "code": "NODE_14", "desc": "Tiered amphitheatre for Aurora cultural nights, student convocations, and hackathon ceremonies."},
-    "cafeteria": {"short": "Cafeteria", "cat": "facility", "x": 270, "y": 270, "code": "NODE_14", "desc": "Campus dining commons, beverage kiosks, and quick-service student cafeteria."},
+    "bh4": {"short": "BH-4 (Boys Hostel)", "cat": "hostel", "x": 630, "y": 150, "code": "NODE_11", "desc": "Modern postgraduate and research scholars residential hostel wing."},
+    "central_mess": {"short": "Central Mess", "cat": "facility", "x": 520, "y": 290, "code": "NODE_12", "desc": "Multi-counter student dining facility serving daily rotating vegetarian meals."},
+    "sports_complex": {"short": "Sports Complex & Pool", "cat": "facility", "x": 560, "y": 450, "code": "NODE_13", "desc": "Full-sized swimming pool, badminton, squash courts, gymnasium, and athletic tracks."},
+    "cricket_ground": {"short": "Cricket Ground", "cat": "sports", "x": 480, "y": 320, "code": "NODE_14", "desc": "Full-sized manicured cricket pitch and 400m athletic running track."},
+    "guest_house": {"short": "Guest House (MDP)", "cat": "facility", "x": 120, "y": 140, "code": "NODE_15", "desc": "Executive MDP suites, VIP conference rooms, and visiting faculty accommodations."},
+    "mdp_center": {"short": "Guest House (MDP)", "cat": "facility", "x": 120, "y": 140, "code": "NODE_15", "desc": "Executive MDP suites, VIP conference rooms, and visiting faculty accommodations."},
+    "oat": {"short": "Open Air Theatre", "cat": "cultural", "x": 270, "y": 270, "code": "NODE_16", "desc": "Tiered amphitheatre for Aurora cultural nights, student convocations, and festivals."},
+    "post_office": {"short": "Post Office", "cat": "services", "x": 600, "y": 380, "code": "NODE_17", "desc": "India Post Office branch (PIN 474015) handling campus courier and parcel services."},
+    "cafeteria": {"short": "Cafeteria", "cat": "facility", "x": 290, "y": 250, "code": "NODE_18", "desc": "Campus dining commons, beverage kiosks, and quick-service student cafeteria."},
+    "faculty_apartments": {"short": "Faculty Apartments", "cat": "residence", "x": 80, "y": 480, "code": "NODE_19", "desc": "Eastern residential enclave across Tansen Road housing faculty quarters and staff colony."},
+    "disability_sports_center": {"short": "Disability Sports Centre", "cat": "sports", "x": 750, "y": 100, "code": "NODE_20", "desc": "Atal Bihari Vajpayee Training Centre for Disability Sports with Paralympic athletic track."},
 }
 
 CATEGORY_ID_MAP = {
@@ -66,6 +75,15 @@ def health_check(request: Request):
         landmarks_count=len(IIITM_CAMPUS_LANDMARKS),
         model_type="Dual Classical ML (Logistic Regression + Calibrated SVM)",
     )
+
+
+@router.get("/map/geojson")
+def get_campus_geojson():
+    """Returns the curated ABV-IIITM campus vector GeoJSON dataset."""
+    geojson_path = ROOT_DIR / "data" / "resources" / "iiitm_campus_clean.geojson"
+    if geojson_path.exists():
+        return json.loads(geojson_path.read_text(encoding="utf-8"))
+    raise HTTPException(status_code=404, detail="Campus GeoJSON dataset not found")
 
 
 @router.get("/landmarks", response_model=list[LandmarkNode])
