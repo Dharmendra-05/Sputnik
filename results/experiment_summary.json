@@ -1,5 +1,5 @@
 {
-  "dataset_samples": 1780,
+  "dataset_samples": 20463,
   "num_features": 73,
   "categories": [
     "Academics & Curriculum",
@@ -9,114 +9,114 @@
     "Events & Notices"
   ],
   "cluster_metrics": {
-    "silhouette_score": 0.0762,
-    "homogeneity_score": 0.2236,
-    "completeness_score": 0.1005,
-    "v_measure_score": 0.1387,
-    "adjusted_rand_index": 0.0491
+    "silhouette_score": 0.1089,
+    "homogeneity_score": 0.2342,
+    "completeness_score": 0.1745,
+    "v_measure_score": 0.1999,
+    "adjusted_rand_index": 0.123
   },
   "results": [
     {
       "Model": "Logistic Regression",
-      "Accuracy": 0.9101,
-      "F1-Macro": 0.7296,
-      "F1-Weighted": 0.9052,
-      "Precision-Macro": 0.7721,
-      "Recall-Macro": 0.7116,
-      "CV-Mean": 0.9206,
-      "CV-Std": 0.0153
+      "Accuracy": 0.8791,
+      "F1-Macro": 0.7381,
+      "F1-Weighted": 0.8768,
+      "Precision-Macro": 0.7885,
+      "Recall-Macro": 0.7166,
+      "CV-Mean": 0.8849,
+      "CV-Std": 0.0064
     },
     {
       "Model": "Decision Tree",
-      "Accuracy": 0.8933,
-      "F1-Macro": 0.6853,
-      "F1-Weighted": 0.8892,
-      "Precision-Macro": 0.7125,
-      "Recall-Macro": 0.6803,
-      "CV-Mean": 0.8624,
-      "CV-Std": 0.0249
+      "Accuracy": 0.9277,
+      "F1-Macro": 0.8359,
+      "F1-Weighted": 0.9258,
+      "Precision-Macro": 0.8961,
+      "Recall-Macro": 0.7929,
+      "CV-Mean": 0.9196,
+      "CV-Std": 0.0022
     },
     {
       "Model": "Random Forest",
-      "Accuracy": 0.8989,
-      "F1-Macro": 0.6054,
-      "F1-Weighted": 0.8763,
-      "Precision-Macro": 0.8703,
-      "Recall-Macro": 0.5168,
-      "CV-Mean": 0.9087,
-      "CV-Std": 0.0153
+      "Accuracy": 0.9301,
+      "F1-Macro": 0.8151,
+      "F1-Weighted": 0.9263,
+      "Precision-Macro": 0.9556,
+      "Recall-Macro": 0.7485,
+      "CV-Mean": 0.9312,
+      "CV-Std": 0.0039
     },
     {
       "Model": "K-Nearest Neighbors (KNN)",
-      "Accuracy": 0.9129,
-      "F1-Macro": 0.7473,
-      "F1-Weighted": 0.9098,
-      "Precision-Macro": 0.7667,
-      "Recall-Macro": 0.7442,
-      "CV-Mean": 0.9087,
-      "CV-Std": 0.0063
+      "Accuracy": 0.8913,
+      "F1-Macro": 0.7779,
+      "F1-Weighted": 0.89,
+      "Precision-Macro": 0.8084,
+      "Recall-Macro": 0.7566,
+      "CV-Mean": 0.892,
+      "CV-Std": 0.004
     },
     {
       "Model": "Support Vector Machine (Linear SVM)",
-      "Accuracy": 0.9045,
-      "F1-Macro": 0.6994,
-      "F1-Weighted": 0.8903,
-      "Precision-Macro": 0.8234,
-      "Recall-Macro": 0.6363,
-      "CV-Mean": 0.9129,
-      "CV-Std": 0.0121
+      "Accuracy": 0.8756,
+      "F1-Macro": 0.7177,
+      "F1-Weighted": 0.8717,
+      "Precision-Macro": 0.8156,
+      "Recall-Macro": 0.6869,
+      "CV-Mean": 0.8801,
+      "CV-Std": 0.0053
     },
     {
       "Model": "Support Vector Machine (RBF SVM)",
-      "Accuracy": 0.9073,
-      "F1-Macro": 0.6329,
-      "F1-Weighted": 0.8844,
-      "Precision-Macro": 0.7067,
-      "Recall-Macro": 0.5831,
-      "CV-Mean": 0.9101,
-      "CV-Std": 0.0123
+      "Accuracy": 0.913,
+      "F1-Macro": 0.7883,
+      "F1-Weighted": 0.9096,
+      "Precision-Macro": 0.9036,
+      "Recall-Macro": 0.7411,
+      "CV-Mean": 0.9173,
+      "CV-Std": 0.0035
     },
     {
       "Model": "Ensemble (Voting Soft)",
-      "Accuracy": 0.9185,
-      "F1-Macro": 0.7477,
-      "F1-Weighted": 0.9111,
-      "Precision-Macro": 0.8001,
-      "Recall-Macro": 0.7341,
-      "CV-Mean": 0.9326,
-      "CV-Std": 0.0119
+      "Accuracy": 0.9213,
+      "F1-Macro": 0.8102,
+      "F1-Weighted": 0.9187,
+      "Precision-Macro": 0.9024,
+      "Recall-Macro": 0.7655,
+      "CV-Mean": 0.9249,
+      "CV-Std": 0.0039
     },
     {
       "Model": "Ensemble (Voting Hard)",
-      "Accuracy": 0.9129,
-      "F1-Macro": 0.7126,
-      "F1-Weighted": 0.9026,
-      "Precision-Macro": 0.8114,
-      "Recall-Macro": 0.6654,
-      "CV-Mean": 0.9256,
-      "CV-Std": 0.0061
+      "Accuracy": 0.9194,
+      "F1-Macro": 0.7996,
+      "F1-Weighted": 0.9161,
+      "Precision-Macro": 0.9071,
+      "Recall-Macro": 0.7486,
+      "CV-Mean": 0.9232,
+      "CV-Std": 0.004
     },
     {
       "Model": "Ensemble (Bagging)",
-      "Accuracy": 0.9157,
-      "F1-Macro": 0.7077,
-      "F1-Weighted": 0.9039,
-      "Precision-Macro": 0.9164,
-      "Recall-Macro": 0.6164,
-      "CV-Mean": 0.9094,
-      "CV-Std": 0.0127
+      "Accuracy": 0.9326,
+      "F1-Macro": 0.8439,
+      "F1-Weighted": 0.9306,
+      "Precision-Macro": 0.911,
+      "Recall-Macro": 0.7976,
+      "CV-Mean": 0.9324,
+      "CV-Std": 0.0012
     },
     {
       "Model": "Ensemble (Gradient Boosting)",
-      "Accuracy": 0.9298,
-      "F1-Macro": 0.7654,
-      "F1-Weighted": 0.9228,
-      "Precision-Macro": 0.8831,
-      "Recall-Macro": 0.6949,
-      "CV-Mean": 0.9108,
-      "CV-Std": 0.0093
+      "Accuracy": 0.9326,
+      "F1-Macro": 0.8533,
+      "F1-Weighted": 0.9314,
+      "Precision-Macro": 0.8928,
+      "Recall-Macro": 0.8216,
+      "CV-Mean": 0.9385,
+      "CV-Std": 0.0024
     }
   ],
   "top_model": "Logistic Regression",
-  "top_accuracy": 0.9101
+  "top_accuracy": 0.8791
 }
