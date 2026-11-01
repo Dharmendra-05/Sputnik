@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) 
 ## [Unreleased] - 2026-11-01
 
 ### Added
+- **`scripts/rebuild_pipeline.py`**: Master Pipeline CLI Orchestrator providing unified stage-by-stage and end-to-end execution (`segregate`, `pdf-extract`, `interim`, `features`, `train`, `flowcharts`, `notebook`, `test`) with `--quick`, `--skip`, and `--dry-run` modes.
 - **10 Hierarchical Publication Flowcharts (`results/flowcharts/` & `report/assets/`)**:
   - `01_web_crawling_architecture.png`: Polite BFS crawling, frontier queue, domain fence, and HTTP triage.
   - `02_html_cleaning_and_section_segregation.png`: DOM noise purging, header/footer strip, and section splitting.

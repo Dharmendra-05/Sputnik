@@ -85,6 +85,7 @@ Sputnik/
 │   ├── *.md                  # Active technical reports & institutional audits
 │   └── archive/              # Preserved early-October brainstorming logs
 ├── scripts/                  # Batch ETL and compilation entrypoints
+│   ├── rebuild_pipeline.py          # Master Pipeline CLI Orchestrator (end-to-end execution)
 │   ├── segregate_html_sections.py   # Decomposes multi-topic pages into sections
 │   ├── extract_pdf_texts_and_tables.py # OCR text & table extraction
 │   └── build_interim_datasets.py    # Master interim dataset builder
@@ -96,7 +97,7 @@ Sputnik/
 │   ├── navigation/           # 160-acre campus topological graph & Dijkstra router
 │   ├── rag/                  # Grounded document store & citation formatter
 │   └── api/                  # FastAPI router, schemas, endpoints
-└── tests/                    # 40 automated unit and integration tests (100% passing)
+└── tests/                    # 42 automated unit and integration tests (100% passing)
 ```
 
 ---

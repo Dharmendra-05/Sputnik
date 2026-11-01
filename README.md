@@ -258,6 +258,7 @@ flowchart TD
 | [`cli.py`](src/sputnik/chatbot/cli.py) | Interactive terminal session with colorized prompts & fallback handlers | Keyboard inputs | Formatted terminal output |
 | [`api.py`](api.py) | FastAPI REST API backend with CORS support and OpenAPI interactive docs | HTTP requests | JSON intent, RAG & route responses |
 | [`start_api.sh`](start_api.sh) | Portable launcher script with virtualenv detection and host binding | Shell command | Running daemon at `http://0.0.0.0:8000` |
+| [`rebuild_pipeline.py`](scripts/rebuild_pipeline.py) | Master Pipeline CLI Orchestrator (executes ETL, features, ML training, flowcharts & tests) | CLI stage flags (`--quick`, `--stages all`) | Complete pipeline execution & diagnostic reports |
 
 ---
 
@@ -430,6 +431,7 @@ sputnik/
 │   ├── flowcharts/                 # 10 Publication-grade pipeline and architectural flowcharts
 │   └── metrics/                    # CSV benchmark scores and experiment summary JSON
 ├── scripts/
+│   ├── rebuild_pipeline.py         # Master Pipeline CLI Orchestrator (end-to-end execution)
 │   ├── rename_pdfs_and_clean_text.py # PDF slug renaming & text noise stripper
 │   └── extract_pdf_texts_and_tables.py # Multi-threaded PDF body text & tabular CSV extractor
 ├── src/sputnik/
