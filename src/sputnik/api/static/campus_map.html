@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sputnik — ABV-IIITM Gwalior Interactive Campus Map</title>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-dark: #0a0f1d;
+      --panel-bg: rgba(15, 23, 42, 0.88);
+      --panel-border: rgba(255, 255, 255, 0.1);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-blue: #38bdf8;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-purple: #c084fc;
+      --accent-rose: #f43f5e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body, html {
+      height: 100%;
+      width: 100%;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-main);
+      overflow: hidden;
+    }
+
+    #map {
+      height: 100%;
+      width: 100%;
+      background: #0f172a;
+      z-index: 1;
+    }
+
+    /* Floating Header Overlay */
+    .header-bar {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      z-index: 1000;
+      background: var(--panel-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--panel-border);
+      border-radius: 12px;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+    }
+
+    .header-badge {
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .header-title h1 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-title p {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Floating Route Planning Panel */
+    .route-panel {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 380px;
+      max-height: calc(100% - 32px);
+      z-index: 1000;
+      background: var(--panel-bg);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--panel-border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.6);
+      overflow-y: auto;
+    }
+
+    .panel-section-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-blue);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .select-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .select-group label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    select {
+      width: 100%;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    select:focus {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      flex: 1;
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      border: none;
+      border-radius: 8px;
+      padding: 10px 14px;
+      color: #fff;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: rgba(51, 65, 85, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 10px 14px;
+      color: var(--text-main);
+      font-weight: 500;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(71, 85, 105, 0.9);
+    }
+
+    /* Route Results Card */
+    .route-card {
+      background: rgba(30, 41, 59, 0.7);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 10px;
+      padding: 14px;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .metric-box {
+      background: rgba(15, 23, 42, 0.6);
+      border-radius: 8px;
+      padding: 8px 12px;
+      text-align: center;
+    }
+
+    .metric-val {
+      font-size: 18px;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent-emerald);
+    }
+
+    .metric-lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .steps-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 180px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .step-item {
+      font-size: 12px;
+      padding: 6px 10px;
+      background: rgba(15, 23, 42, 0.4);
+      border-left: 3px solid var(--accent-blue);
+      border-radius: 4px;
+      line-height: 1.4;
+    }
+
+    /* Zone Legend */
+    .legend-box {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    /* Leaflet popup customization */
+    .leaflet-popup-content-wrapper {
+      background: var(--panel-bg) !important;
+      color: #fff !important;
+      border: 1px solid var(--panel-border);
+      border-radius: 10px;
+      backdrop-filter: blur(10px);
+    }
+
+    .leaflet-popup-tip {
+      background: var(--panel-bg) !important;
+    }
+
+    .popup-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent-blue);
+      margin-bottom: 4px;
+    }
+
+    .popup-zone {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    .popup-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .popup-btn {
+      margin-top: 8px;
+      background: rgba(56, 189, 248, 0.2);
+      border: 1px solid var(--accent-blue);
+      color: var(--accent-blue);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    /* Scrollbars */
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.1);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Header Bar -->
+  <div class="header-bar">
+    <div class="header-badge">🛰️</div>
+    <div class="header-title">
+      <h1>Sputnik Campus Geodetic Navigator</h1>
+      <p>ABV-IIITM Gwalior — 160-Acre Topological & Satellite Road Network</p>
+    </div>
+  </div>
+
+  <!-- Floating Route Planning Panel -->
+  <div class="route-panel">
+    <div class="panel-section-title">🧭 Campus Route Guidance</div>
+
+    <div class="select-group">
+      <label for="select-origin">From (Starting Landmark):</label>
+      <select id="select-origin">
+        <option value="main_gate">🚪 Institute Main Entrance Gate</option>
+        <option value="academic_block">🏛️ Academic Complex & Lecture Theatres</option>
+        <option value="library">📚 Central Library (LRC) & Auditorium Dome</option>
+        <option value="admin_block">🏢 Administrative Block & Director Office</option>
+        <option value="bh1">🛏️ Aravali Boys Hostel (BH-1)</option>
+        <option value="bh2">🛏️ Nilgiri Boys Hostel (BH-2)</option>
+        <option value="bh3">🛏️ Shivalik Boys Hostel (BH-3)</option>
+        <option value="bh4">🛏️ Boys Hostel 4 (BH-4)</option>
+        <option value="gh">🛏️ Gangotri Girls Hostel (GH-1)</option>
+        <option value="sports_complex">🏊 Swimming Pool & Sports Complex</option>
+        <option value="cricket_ground">🏏 Cricket Ground & Athletic Oval</option>
+        <option value="oat">🎭 Open Air Amphitheatre (OAT)</option>
+        <option value="mdp_center">🏨 IIITM Guest House & MDP Center</option>
+        <option value="post_office">📮 India Post Office</option>
+        <option value="faculty_apartments">🏡 Faculty & Staff Apartments (East Enclave)</option>
+        <option value="disability_sports_center">♿ Disability Sports Training Centre (North)</option>
+      </select>
+    </div>
+
+    <div class="select-group">
+      <label for="select-destination">To (Destination Landmark):</label>
+      <select id="select-destination">
+        <option value="academic_block">🏛️ Academic Complex & Lecture Theatres</option>
+        <option value="main_gate">🚪 Institute Main Entrance Gate</option>
+        <option value="library">📚 Central Library (LRC) & Auditorium Dome</option>
+        <option value="admin_block">🏢 Administrative Block & Director Office</option>
+        <option value="bh1">🛏️ Aravali Boys Hostel (BH-1)</option>
+        <option value="bh2">🛏️ Nilgiri Boys Hostel (BH-2)</option>
+        <option value="bh3">🛏️ Shivalik Boys Hostel (BH-3)</option>
+        <option value="bh4">🛏️ Boys Hostel 4 (BH-4)</option>
+        <option value="gh">🛏️ Gangotri Girls Hostel (GH-1)</option>
+        <option value="sports_complex" selected>🏊 Swimming Pool & Sports Complex</option>
+        <option value="cricket_ground">🏏 Cricket Ground & Athletic Oval</option>
+        <option value="oat">🎭 Open Air Amphitheatre (OAT)</option>
+        <option value="mdp_center">🏨 IIITM Guest House & MDP Center</option>
+        <option value="post_office">📮 India Post Office</option>
+        <option value="faculty_apartments">🏡 Faculty & Staff Apartments (East Enclave)</option>
+        <option value="disability_sports_center">♿ Disability Sports Training Centre (North)</option>
+      </select>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-primary" id="btn-find-route">
+        <span>Find Shortest Route</span> ➔
+      </button>
+      <button class="btn-secondary" id="btn-swap-route" title="Swap Origin & Destination">
+        ⇄
+      </button>
+    </div>
+
+    <!-- Live Route Card -->
+    <div class="route-card" id="route-card">
+      <div class="panel-section-title" style="color: var(--accent-emerald);">
+        ✓ Dijkstra Optimal Traversal
+      </div>
+      <div class="metrics-grid">
+        <div class="metric-box">
+          <div class="metric-val" id="metric-dist">-- m</div>
+          <div class="metric-lbl">Total Distance</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val" id="metric-time">-- min</div>
+          <div class="metric-lbl">Walking Duration</div>
+        </div>
+      </div>
+      <div style="font-size: 11px; font-weight: 600; color: var(--text-muted); margin-top: 4px;">
+        TURN-BY-TURN WALKING GUIDANCE:
+      </div>
+      <ul class="steps-list" id="steps-list"></ul>
+    </div>
+
+    <!-- Campus Zones Legend -->
+    <div class="legend-box">
+      <div class="panel-section-title">🗺️ Demarcated Campus Zones</div>
+      <div class="legend-item">
+        <span class="legend-dot" style="background: #0288d1; border: 1px solid #38bdf8;"></span>
+        <span>Main Academic & Student Campus (West)</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-dot" style="background: #f57c00; border: 1px solid #fbbf24;"></span>
+        <span>Faculty & Staff Residences (East across Tansen Rd)</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-dot" style="background: #7b1fa2; border: 1px solid #c084fc;"></span>
+        <span>Disability Sports Training Centre (North)</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-dot" style="background: #10b981;"></span>
+        <span>Internal Walkways & Paved Campus Roads</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Leaflet Map Canvas -->
+  <div id="map"></div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <script>
+    // -------------------------------------------------------------------------
+    // 1. Initial Map & Base Layers Setup (Camera Locked to IIITM)
+    // -------------------------------------------------------------------------
+    const campusCenter = [26.2488, 78.1735];
+    const campusBounds = [
+      [26.2435, 26.2435 ? 78.1650 : 78.1650],
+      [26.2545, 78.1835]
+    ];
+
+    const map = L.map('map', {
+      center: campusCenter,
+      zoom: 16,
+      minZoom: 15,
+      maxZoom: 19,
+      maxBounds: campusBounds,
+      maxBoundsViscosity: 0.9,
+      zoomControl: false
+    });
+
+    L.control.zoom({ position: 'bottomright' }).addTo(map);
+
+    // High-Resolution Esri Satellite Layer (Zero API keys, high fidelity)
+    const esriSatellite = L.tileLayer(
+      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+      {
+        attribution: 'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community',
+        maxZoom: 19
+      }
+    ).addTo(map);
+
+    // CartoDB Dark Matter for Street Mode
+    const cartoDark = L.tileLayer(
+      'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
+      {
+        attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+        subdomains: 'abcd',
+        maxZoom: 19
+      }
+    );
+
+    const baseMaps = {
+      "Satellite Photography": esriSatellite,
+      "Dark Vector Streets": cartoDark
+    };
+    L.control.layers(baseMaps, null, { position: 'bottomleft' }).addTo(map);
+
+    // -------------------------------------------------------------------------
+    // 2. Embedded Curated Data & Coordinates
+    // -------------------------------------------------------------------------
+    const LANDMARKS = {
+      "main_gate": { name: "Institute Main Entrance Gate", lat: 26.2486, lon: 78.1782, zone: "Main Campus", cat: "🚪 Entrance", desc: "Primary security checkpoint and vehicular entrance on Bhadroli / Tansen Road, facing ISBT Gwalior." },
+      "guest_house": { name: "IIITM Guest House / MDP Center", lat: 26.2480, lon: 78.1768, zone: "Main Campus", cat: "🏨 Hospitality", desc: "Executive visitor guesthouse suites with landscaped gardens." },
+      "admin_block": { name: "Administrative Block & Director Office", lat: 26.2495, lon: 78.1740, zone: "Main Campus", cat: "🏢 Admin", desc: "Central administration, Director's Secretariat, Registrar, and Academic Affairs offices." },
+      "library": { name: "Central Library (LRC) & Auditorium Dome", lat: 26.2491, lon: 78.1726, zone: "Main Campus", cat: "📚 Library", desc: "Three-tier Learning Resource Centre with central architectural dome and digital labs." },
+      "academic_block": { name: "Academic Complex & Lecture Theatres", lat: 26.2496, lon: 78.1724, zone: "Main Campus", cat: "🏛️ Academics", desc: "Tiered smart lecture theatres (LT-1 to LT-4) and department wings." },
+      "computer_center": { name: "Computer Center & Server Infrastructure", lat: 26.2494, lon: 78.1718, zone: "Main Campus", cat: "💻 IT", desc: "High-performance campus compute servers and dedicated coding labs." },
+      "cricket_ground": { name: "Cricket Ground & Athletic Oval Track", lat: 26.2486, lon: 78.1712, zone: "Main Campus", cat: "🏏 Sports", desc: "Full-sized manicured cricket pitch, 400m running track, and pavilion." },
+      "bh1": { name: "Aravali Boys Hostel (BH-1)", lat: 26.2498, lon: 78.1705, zone: "Main Campus", cat: "🛏️ Hostel", desc: "Residential student hostel with internal courtyards and study halls." },
+      "bh2": { name: "Nilgiri Boys Hostel (BH-2)", lat: 26.2495, lon: 78.1700, zone: "Main Campus", cat: "🛏️ Hostel", desc: "Undergraduate residential hostel blocks with recreational room." },
+      "bh3": { name: "Shivalik Boys Hostel (BH-3)", lat: 26.2490, lon: 78.1690, zone: "Main Campus", cat: "🛏️ Hostel", desc: "Senior student hostel wing with high-speed campus LAN." },
+      "bh4": { name: "Boys Hostel 4 (BH-4)", lat: 26.2485, lon: 78.1685, zone: "Main Campus", cat: "🛏️ Hostel", desc: "Modern postgraduate hostel wing." },
+      "gh": { name: "Gangotri Girls Hostel (GH-1)", lat: 26.2470, lon: 78.1760, zone: "Main Campus", cat: "🛏️ Hostel", desc: "Dedicated secure female student hostel with in-house dining hall and lawn." },
+      "sports_complex": { name: "IIITM Swimming Pool & Sports Complex", lat: 26.2468, lon: 78.1729, zone: "Main Campus", cat: "🏊 Sports", desc: "Full-sized aquatic sports pool, indoor badminton, squash courts, and gymnasium." },
+      "oat": { name: "Open Air Amphitheatre (OAT)", lat: 26.2463, lon: 78.1721, zone: "Main Campus", cat: "🎭 Cultural", desc: "Semi-circular open-air stepped amphitheatre for cultural fests (Aurora) and convocations." },
+      "post_office": { name: "India Post Office & Courier Center", lat: 26.2505, lon: 78.1715, zone: "Main Campus", cat: "📮 Services", desc: "Campus post office branch handling institutional and student mail." },
+      "faculty_apartments": { name: "Faculty & Staff Residential Apartments", lat: 26.2470, lon: 78.1802, zone: "Faculty Campus", cat: "🏡 Residences", desc: "Eastern residential enclave across Tansen Road housing faculty quarters and parks." },
+      "disability_sports_center": { name: "Atal Bihari Vajpayee Disability Sports Centre", lat: 26.2522, lon: 78.1684, zone: "Disability Sports", cat: "♿ Training", desc: "Northern adjacent specialized training facility with dedicated Paralympic running track." }
+    };
+
+    // Topological adjacency graph with ground-measured distances in meters
+    const GRAPH_EDGES = [
+      ["main_gate", "guest_house", 160],
+      ["guest_house", "admin_block", 300],
+      ["main_gate", "admin_block", 460],
+      ["admin_block", "academic_block", 170],
+      ["admin_block", "library", 150],
+      ["academic_block", "library", 60],
+      ["academic_block", "computer_center", 70],
+      ["academic_block", "cricket_ground", 160],
+      ["academic_block", "bh1", 210],
+      ["bh1", "bh2", 80],
+      ["bh2", "bh3", 90],
+      ["bh3", "bh4", 80],
+      ["bh1", "post_office", 110],
+      ["bh4", "cricket_ground", 200],
+      ["cricket_ground", "sports_complex", 270],
+      ["library", "oat", 320],
+      ["oat", "sports_complex", 110],
+      ["library", "sports_complex", 260],
+      ["main_gate", "gh", 290],
+      ["gh", "sports_complex", 350],
+      ["main_gate", "faculty_apartments", 240],
+      ["bh1", "disability_sports_center", 360]
+    ];
+
+    // Build adjacency list
+    const adjacency = {};
+    for (const key in LANDMARKS) adjacency[key] = [];
+    for (const [u, v, w] of GRAPH_EDGES) {
+      if (adjacency[u] && adjacency[v]) {
+        adjacency[u].push({ node: v, weight: w });
+        adjacency[v].push({ node: u, weight: w });
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. Render Campus Boundaries & Landmarks
+    // -------------------------------------------------------------------------
+    // Load GeoJSON vector features
+    fetch('/api/map/geojson')
+      .then(res => res.json())
+      .then(data => {
+        L.geoJSON(data, {
+          style: function(feature) {
+            if (feature.properties.kind === 'campus_zone') {
+              return {
+                color: feature.properties.stroke || '#0288d1',
+                weight: feature.properties['stroke-width'] || 2,
+                fillColor: feature.properties.fill || '#0288d1',
+                fillOpacity: feature.properties['fill-opacity'] || 0.12
+              };
+            }
+            if (feature.properties.kind && feature.properties.kind.includes('road')) {
+              return {
+                color: feature.properties.color || '#10b981',
+                weight: feature.properties.weight || 2,
+                opacity: 0.8
+              };
+            }
+            return { color: '#64748b', weight: 1.5 };
+          }
+        }).addTo(map);
+      })
+      .catch(err => {
+        console.warn('Live GeoJSON endpoint not active, fallback to internal rendering');
+      });
+
+    // Add Interactive Landmark Pins
+    const landmarkMarkers = {};
+    for (const id in LANDMARKS) {
+      const lm = LANDMARKS[id];
+      const marker = L.circleMarker([lm.lat, lm.lon], {
+        radius: 7,
+        fillColor: lm.zone.includes('Faculty') ? '#f59e0b' : (lm.zone.includes('Disability') ? '#c084fc' : '#38bdf8'),
+        color: '#ffffff',
+        weight: 2,
+        opacity: 1,
+        fillOpacity: 0.9
+      }).addTo(map);
+
+      const popupContent = `
+        <div class="popup-title">${lm.name}</div>
+        <div class="popup-zone" style="color:${lm.zone.includes('Faculty') ? '#f59e0b' : '#38bdf8'}">${lm.zone}</div>
+        <div class="popup-desc">${lm.desc}</div>
+        <div style="margin-top:6px; font-family:'JetBrains Mono',monospace; font-size:11px; color:#94a3b8;">
+          GPS: ${lm.lat.toFixed(4)}°N, ${lm.lon.toFixed(4)}°E
+        </div>
+        <button class="popup-btn" onclick="setAsDestination('${id}')">Set as Destination ➔</button>
+      `;
+      marker.bindPopup(popupContent);
+      landmarkMarkers[id] = marker;
+    }
+
+    function setAsDestination(id) {
+      document.getElementById('select-destination').value = id;
+      findAndDrawRoute();
+      map.closePopup();
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. Dijkstra Shortest-Path Algorithm & Route Drawing
+    // -------------------------------------------------------------------------
+    let activeRoutePolyline = null;
+    let activeRouteDecorator = null;
+
+    function dijkstra(origin, destination) {
+      if (origin === destination) {
+        return { distance: 0, path: [origin], instructions: ["You are already at your destination."] };
+      }
+
+      const distances = {};
+      const previous = {};
+      const unvisited = new Set(Object.keys(LANDMARKS));
+
+      for (const node in LANDMARKS) {
+        distances[node] = Infinity;
+        previous[node] = null;
+      }
+      distances[origin] = 0;
+
+      while (unvisited.size > 0) {
+        let current = null;
+        let lowestDist = Infinity;
+        for (const node of unvisited) {
+          if (distances[node] < lowestDist) {
+            lowestDist = distances[node];
+            current = node;
+          }
+        }
+
+        if (current === null || distances[current] === Infinity) break;
+        if (current === destination) break;
+
+        unvisited.delete(current);
+
+        for (const neighbor of (adjacency[current] || [])) {
+          if (!unvisited.has(neighbor.node)) continue;
+          const alt = distances[current] + neighbor.weight;
+          if (alt < distances[neighbor.node]) {
+            distances[neighbor.node] = alt;
+            previous[neighbor.node] = current;
+          }
+        }
+      }
+
+      const path = [];
+      let u = destination;
+      while (u) {
+        path.unshift(u);
+        u = previous[u];
+      }
+
+      if (path.length <= 1 && origin !== destination) {
+        return { distance: -1, path: [], instructions: ["No walkable route found."] };
+      }
+
+      const instructions = [];
+      for (let i = 0; i < path.length - 1; i++) {
+        const fromNode = path[i];
+        const toNode = path[i + 1];
+        const edge = adjacency[fromNode].find(e => e.node === toNode);
+        const w = edge ? edge.weight : 0;
+        instructions.push(`Walk ${w}m from ${LANDMARKS[fromNode].name} to ${LANDMARKS[toNode].name}.`);
+      }
+
+      return {
+        distance: distances[destination],
+        path: path,
+        instructions: instructions
+      };
+    }
+
+    function findAndDrawRoute() {
+      const orig = document.getElementById('select-origin').value;
+      const dest = document.getElementById('select-destination').value;
+
+      const result = dijkstra(orig, dest);
+
+      // Remove existing route line
+      if (activeRoutePolyline) {
+        map.removeLayer(activeRoutePolyline);
+        activeRoutePolyline = null;
+      }
+
+      const routeCard = document.getElementById('route-card');
+      const distEl = document.getElementById('metric-dist');
+      const timeEl = document.getElementById('metric-time');
+      const stepsList = document.getElementById('steps-list');
+
+      if (result.distance < 0) {
+        alert("No walkable pathway connects these two landmarks.");
+        return;
+      }
+
+      routeCard.style.display = 'flex';
+      distEl.innerText = `${result.distance} m`;
+      const walkMin = (result.distance / 80.0).toFixed(1);
+      timeEl.innerText = `${walkMin} min`;
+
+      stepsList.innerHTML = '';
+      result.instructions.forEach(inst => {
+        const li = document.createElement('li');
+        li.className = 'step-item';
+        li.innerText = inst;
+        stepsList.appendChild(li);
+      });
+
+      // Assemble coordinates
+      const coords = result.path.map(id => [LANDMARKS[id].lat, LANDMARKS[id].lon]);
+
+      // Draw Glowing Polyline
+      activeRoutePolyline = L.polyline(coords, {
+        color: '#10b981',
+        weight: 5,
+        opacity: 0.9,
+        lineCap: 'round',
+        lineJoin: 'round',
+        dashArray: '8, 8'
+      }).addTo(map);
+
+      // Fit camera bounds to route
+      if (coords.length > 1) {
+        map.fitBounds(activeRoutePolyline.getBounds(), { padding: [60, 60], maxZoom: 17 });
+      }
+    }
+
+    // Event Listeners
+    document.getElementById('btn-find-route').addEventListener('click', findAndDrawRoute);
+    document.getElementById('btn-swap-route').addEventListener('click', () => {
+      const orig = document.getElementById('select-origin');
+      const dest = document.getElementById('select-destination');
+      const tmp = orig.value;
+      orig.value = dest.value;
+      dest.value = tmp;
+      findAndDrawRoute();
+    });
+
+    // Initial default route preview
+    findAndDrawRoute();
+  </script>
+</body>
+</html>
+
