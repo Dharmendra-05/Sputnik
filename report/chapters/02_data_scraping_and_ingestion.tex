@@ -47,48 +47,23 @@ Figure~\ref{fig:crawler_flowchart} details the interaction between the FIFO fron
 \subsection{Key Ingestion Mechanisms Explained Simply}
 To understand the production crawler source code provided in Appendix~\ref{app:crawler} without getting lost in low-level syntax, the following five core mechanisms were designed:
 \begin{enumerate}
-    \item \textbf{Domain Blacklisting (\texttt{config.py})}: 
+    \item \textbf{\hyperlink{glo:domain_blacklisting}{Domain Blacklisting}} (\texttt{config.py}): 
     Universities often maintain older, abandoned web pages on separate subdomains (such as \texttt{old.iiitm.ac.in}) or link out to external websites. If left unmonitored, the crawler would either wander off across the open internet or get stuck trying to connect to dead machines. A domain blacklist acts like a filter at the front door: it explicitly blocks decommissioned domains before any network request is attempted.
     
-    \item \textbf{Socket Timeouts (\texttt{config.py})}: 
+    \item \textbf{\hyperlink{glo:socket_timeout}{Socket Timeouts}} (\texttt{config.py}): 
     When an institutional server is unresponsive, standard network libraries could wait for minutes or freeze indefinitely waiting for a response. By clamping the socket timeout strictly to 30 seconds, the crawler guarantees that a stalled server cannot freeze the entire scraping process; after 30 seconds, it logs the timeout and immediately moves to the next URL in the queue.
     
-    \item \textbf{Resumability Loader (\texttt{crawler.py})}: 
+    \item \textbf{\hyperlink{glo:resumability}{Resumability Loader}} (\texttt{crawler.py}): 
     Crawling thousands of web pages takes several hours due to polite ethical delays. If a power outage or network drop occurs midway, a basic scraper would have to restart from scratch, re-downloading hundreds of pages and putting unnecessary load on university servers. Our resumability loader checks a persistent JSON log (\texttt{data/raw/scrape\_log.json}) before dispatching any HTTP GET call. If a URL was already scraped in an earlier session, it is loaded from disk in milliseconds without repeating the network request.
     
-    \item \textbf{Fragment Stripping (\texttt{utils.py})}: 
+    \item \textbf{\hyperlink{glo:fragment_stripping}{Fragment Stripping}} (\texttt{utils.py}): 
     In HTML, anchor tags often contain in-page section identifiers with a hash symbol (such as \texttt{page.html\#contact} or \texttt{page.html\#overview}). Browsers use these fragments only to scroll the screen; the web server returns the exact same page regardless of what follows the \texttt{\#}. Without fragment stripping, a crawler would treat \texttt{page.html\#contact} and \texttt{page.html\#overview} as two different URLs, downloading identical content multiple times and corrupting the dataset with duplicates. Stripping everything after \texttt{\#} ensures each unique webpage is fetched exactly once.
     
-    \item \textbf{MD5 Slug File Generation (\texttt{utils.py})}: 
+    \item \textbf{\hyperlink{glo:md5_slugs}{MD5 Slug File Generation}} (\texttt{utils.py}): 
     Web URLs frequently contain slashes, colons, question marks, and query parameters (e.g. \texttt{https://www.iiitm.ac.in/course.php?id=12\&dept=cs}). These special characters are invalid in local operating system filenames. Furthermore, some URLs can be hundreds of characters long, exceeding filesystem path limits. Our MD5 slug generator takes the URL, cleans the text into a readable prefix (slug), and appends an 8-character MD5 cryptographic hash. This produces a safe, deterministic, and collision-free filename on disk that maps 1-to-1 with the original web address.
 \end{enumerate}
 
-Table~\ref{tab:crawler_glossary} summarizes these five essential mechanisms, their plain-English meaning, and the exact failure mode each prevents.
-
-\begin{table}[htbp]
-\centering
-\small
-\renewcommand{\arraystretch}{1.35}
-\caption{Web Crawling Terminology and Core Mechanisms Glossary}
-\label{tab:crawler_glossary}
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.5cm} >{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}X}
-\toprule
-\textbf{Mechanism / Term} & \textbf{Plain-English Meaning} & \textbf{Failure Prevented / Purpose} \\
-\midrule
-\textbf{Domain Blacklist} & An exclusion list of forbidden host addresses (e.g., \texttt{old.iiitm.ac.in}). & Prevents crawler from hanging on dead legacy campus servers or escaping onto external sites. \\
-\hdashline
-\textbf{Socket Timeout (30s)} & Maximum duration the crawler waits for server response data. & Prevents unresponsive servers from freezing the crawler process indefinitely. \\
-\hdashline
-\textbf{Resumability Loader} & State tracking system utilizing persistent log files on disk. & Allows interrupted scraping sessions to resume immediately without duplicate network downloads. \\
-\hdashline
-\textbf{Fragment Stripping} & Removing local in-page anchor tags (\texttt{\#section}) from URLs. & Eliminates duplicate page downloads caused by multiple anchor links pointing to the same page. \\
-\hdashline
-\textbf{MD5 Slug Generator} & Hashing URLs into clean, fixed-length filesystem names. & Prevents illegal filename characters (slashes, queries) and path length truncation errors on Linux. \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-The complete production source code for this web ingestion engine is provided in Appendix~\ref{app:crawler}.
+These core crawling mechanisms—alongside rate-limiting jitter and URL queue operations—are formally indexed in the consolidated \hyperref[chap:glossary]{\textbf{Glossary of Technical Terms}} (page~\pageref{chap:glossary}). Complete production source code for this web ingestion engine is provided in Appendix~\ref{app:crawler}.
 
 \section{Real-World Challenges: Dead Sites and Legacy Subdomains}
 During the early phases of crawling, our simple BFS implementation encountered critical real-world failure modes that revealed the messy nature of university web infrastructure:

@@ -101,37 +101,18 @@ To preserve two-dimensional semantic relationships for downstream NLP and machin
 \end{itemize}
 This dual representation generated \textbf{3,458 structured tabular passages}, allowing linear classifiers and tree ensembles to learn associations between column schemas and quantitative values.
 
-\section{Preprocessing Mechanisms and Terminology Glossary}
-To provide an unambiguous reference for the technical mechanisms executed across the preprocessing codebase, Table~\ref{tab:preprocessing_glossary} defines each core term, its algorithmic purpose, and the practical failure it prevents.
-
-\begin{table}[!htbp]
-\centering
-\small
-\renewcommand{\arraystretch}{1.35}
-\caption{Data Preprocessing Terminology and Core Engineering Mechanisms Glossary.}
-\label{tab:preprocessing_glossary}
-\begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}p{5.0cm} >{\raggedright\arraybackslash}X}
-\toprule
-Mechanism / Term & Plain-English Meaning & Failure Prevented / Engineering Rationale \\
-\midrule
-Null-Byte Purge & Eliminates binary $\backslash\text{x00}$ and $\backslash\text{u0000}$ characters from extracted PDF streams. & Prevents database insertion crashes, C-string truncation bugs in Python regex, and CSV delimiter corruption. \\
-\hdashline
-DOM Boilerplate Purge & Removes header, footer, navigation, and modal tags via BeautifulSoup CSS selectors. & Prevents high-frequency site-wide UI tokens from overpowering discriminative domain terminology in TF-IDF matrices. \\
-\hdashline
-Multi-Section Segregation & Slices composite pages (e.g., institute directories) into discrete topic units using headings and tab containers. & Prevents topic blurring and multi-label confusion in supervised classifiers by isolating distinct subjects into separate files. \\
-\hdashline
-Scanned Document OCR Guard & Evaluates page character density ($<50$ chars/page) and triggers Tesseract OCR on rendered 150 DPI bitmaps. & Recovers critical campus directives and circulars published as scanned image PDFs that yield zero text via digital parsers. \\
-\hdashline
-Row-Tuple Table Verbalization & Converts 2D tabular cells into structured descriptive natural language sentences. & Enables statistical text extractors and vectorizers to capture tabular schema associations without flattening tables into gibberish. \\
-\hdashline
-SHA-256 Content Deduplication & Computes cryptographic hash digests over normalized text to eliminate exact duplicate records. & Eliminates data leakage between train/test splits and stops duplicate notices from artificially inflating class frequencies. \\
-\hdashline
-Sliding-Window Chunking & Partitions lengthy text documents ($>180$ words) into 140-word passages with a 25-word stride overlap. & Binds sequence lengths for machine learning algorithms while preventing loss of contextual meaning across chunk boundary splits. \\
-\hdashline
-Weighted Category Inference & Assigns campus class labels using weighted token matches across URLs (8x), Titles (5x), and Body text (1x). & Provides deterministic, multi-signal supervised ground-truth annotations across 5 campus domains without manual labeling labor. \\
-\bottomrule
-\end{tabularx}
-\end{table}
+\section{Core Preprocessing Mechanisms and Rationale}
+To transform heterogeneous web dumps and binary documents into a normalized corpus, the preprocessing pipeline executes several coordinated subsystems:
+\begin{itemize}
+    \item \textbf{\hyperlink{glo:null_byte_purge}{Null-Byte Stripping}}: Excises binary \texttt{\textbackslash x00} and escaped \texttt{\textbackslash u0000} sequences from extracted PDF streams, preventing database ingestion crashes and C-string truncation errors in Python regex engines.
+    \item \textbf{\hyperlink{glo:dom_boilerplate_purge}{DOM Boilerplate Purge}}: Isolates and excises non-semantic interface tags (menus, headers, footers, search modals) via BeautifulSoup CSS selectors, preventing ubiquitous UI tokens from overpowering discriminative terms in feature matrices.
+    \item \textbf{\hyperlink{glo:multi_section_segregation}{Multi-Section Segregation}}: Decomposes composite campus documents into granular topic slices based on heading tags (\texttt{<h2>}, \texttt{<h3>}) and tab containers, preventing cross-topic semantic bleeding.
+    \item \textbf{\hyperlink{glo:ocr_guard}{Scanned Document OCR Guard}}: Detects non-searchable raster PDF pages yielding fewer than 50 characters, triggering 150 DPI rendering via Poppler and OCR text recovery via Tesseract.
+    \item \textbf{\hyperlink{glo:table_verbalization}{Row-Tuple Table Verbalization}}: Translates 2D tabular matrices into natural language entity-attribute sentences, preserving column schema associations for statistical vectorizers.
+    \item \textbf{\hyperlink{glo:sha256_dedup}{Cryptographic SHA-256 Deduplication}}: Computes hash digests over normalized text to eliminate 1,125 duplicate chunks, preventing train/test data leakage.
+    \item \textbf{\hyperlink{glo:sliding_window}{Sliding-Window Passage Chunking}}: Partitions documents exceeding 180 words into 140-word passages with a 25-word stride overlap, bounding sequence lengths while preserving sentence boundary context.
+\end{itemize}
+Comprehensive dictionary entries detailing the theoretical background and failure modes for all pipeline mechanisms are compiled alphabetically in the consolidated \hyperref[chap:glossary]{\textbf{Glossary of Technical Terms}} (page~\pageref{chap:glossary}).
 
 \section{Formal Preprocessing and Passage Segmentation Model}
 Following raw text and table extraction, the corpus undergoes unified sanitization, deduplication, and passage chunking implemented in \texttt{scripts/build\_interim\_datasets.py}.

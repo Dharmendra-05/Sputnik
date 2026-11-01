@@ -1,0 +1,73 @@
+\phantomsection
+\addcontentsline{toc}{chapter}{Glossary of Technical Terms}
+\chapter*{Glossary of Technical Terms}
+\label{chap:glossary}
+\markboth{Glossary of Technical Terms}{Glossary of Technical Terms}
+
+This glossary provides an alphabetical dictionary reference of technical terms, algorithmic mechanisms, and pipeline constructs implemented throughout the Sputnik codebase. Each entry synthesizes the plain-English meaning with its operational rationale and the practical failure mode it prevents.
+
+\providecommand{\glossaryletter}[1]{\vspace{0.25em}\noindent{\bfseries\large #1}\par\vspace{0.1em}}
+
+\glossaryletter{B}
+\noindent\hypertarget{glo:bfs_frontier}{\textbf{BFS Crawler Frontier}}:\\
+A stateful First-In, First-Out (FIFO) queue that sequences unvisited campus URLs during graph traversal. It ensures shallow, high-priority institute pages are harvested before deep pagination trails and terminates exploration when maximum depth is reached, preventing infinite crawl recursion.
+
+\glossaryletter{C}
+\noindent\hypertarget{glo:sha256_dedup}{\textbf{Cryptographic SHA-256 Deduplication}}:\\
+An automated integrity filter that computes a 256-bit cryptographic hash over whitespace-normalized text to detect and discard duplicate documents. It stops mirrored campus announcements from artificially skewing class frequencies and prevents data leakage between training and evaluation splits.
+
+\glossaryletter{D}
+\noindent\hypertarget{glo:dom_boilerplate_purge}{\textbf{DOM Boilerplate Purge}}:\\
+The structural removal of non-semantic HTML subtrees (navigation bars, footers, breadcrumbs, search modals, and accessibility controls) using BeautifulSoup CSS selectors. It prevents ubiquitous campus tokens from overwhelming discriminative terminology in statistical feature matrices.
+
+\vspace{0.2em}
+\noindent\hypertarget{glo:domain_blacklisting}{\textbf{Domain Blacklisting}}:\\
+An explicit security fence that intercepts and drops requests to known decommissioned or external subdomains (such as \texttt{old.iiitm.ac.in}). It prevents network socket hangs, TCP connection dropouts, and accidental crawling of third-party websites.
+
+\glossaryletter{F}
+\noindent\hypertarget{glo:fragment_stripping}{\textbf{Fragment Stripping}}:\\
+The sanitization of URLs to remove trailing URI fragments (in-page anchor hashes like \texttt{\#section}) and tracking parameters before enqueuing. It ensures identical physical webpages linked under different anchor tags are processed only once.
+
+\glossaryletter{M}
+\noindent\hypertarget{glo:md5_slugs}{\textbf{MD5 Slug Generation}}:\\
+A deterministic hashing routine that converts raw URLs into fixed-length 8-character MD5 checksums appended to sanitized semantic slugs. It prevents illegal Linux filesystem characters (slashes, query marks) and eliminates path-length truncation errors.
+
+\vspace{0.2em}
+\noindent\hypertarget{glo:multi_section_segregation}{\textbf{Multi-Section Segregation}}:\\
+A structural parser that splits composite campus documents (such as institutional directories and administrative charters) into granular, topic-coherent sub-pages based on heading tags (\texttt{<h2>}, \texttt{<h3>}) and tab containers. It prevents multi-topic semantic bleeding and eliminates gradient confusion during supervised classification.
+
+\glossaryletter{N}
+\noindent\hypertarget{glo:null_byte_purge}{\textbf{Null-Byte Stripping}}:\\
+The systematic excision of binary null bytes (\texttt{\textbackslash x00}), escaped Unicode nulls (\texttt{\textbackslash u0000}), and ASCII control characters from extracted text streams. It prevents database ingestion crashes, CSV delimiter corruption, and C-string truncation bugs in Python regular expression engines.
+
+\glossaryletter{R}
+\noindent\hypertarget{glo:rate_limiting}{\textbf{Rate-Limiting Jitter}}:\\
+The injection of stochastic random pauses ($2.0\text{--}3.0$ seconds) between successive HTTP requests to campus servers. It prevents denial-of-service degradation, complies with polite web harvesting etiquette, and circumvents client IP rate-limiting (HTTP 429).
+
+\vspace{0.2em}
+\noindent\hypertarget{glo:resumability}{\textbf{Resumability Loader}}:\\
+A persistent state-tracking mechanism that serializes visited URLs and MD5 content hashes to an on-disk audit log (\texttt{scrape\_log.json}). It enables interrupted crawling jobs to recover instantly without re-downloading previously acquired pages.
+
+\vspace{0.2em}
+\noindent\hypertarget{glo:table_verbalization}{\textbf{Row-Tuple Table Verbalization}}:\\
+The syntactic transformation of 2D tabular cells into descriptive, entity-attribute natural language sentences (e.g., \textit{``Entry 1: Course Code: CS301; Subject Name: Operating Systems; Credits: 4.''}). It enables statistical text extractors and vectorizers to capture tabular schema associations without flattening tables into uninformative strings.
+
+\glossaryletter{S}
+\noindent\hypertarget{glo:ocr_guard}{\textbf{Scanned Document OCR Guard}}:\\
+An automated page density monitor that flags PDF pages yielding fewer than 50 digital text characters as non-searchable raster images, routing them to Poppler 150 DPI rendering and Tesseract OCR. It recovers vital institutional directives and circulars published as scanned physical paper notices.
+
+\vspace{0.2em}
+\noindent\hypertarget{glo:sliding_window}{\textbf{Sliding-Window Passage Chunking}}:\\
+The deterministic partitioning of long documents ($>180$ words) into uniform 140-word passages with a 25-word stride overlap. It bounds sequence lengths for machine learning algorithms while preserving semantic continuity across boundary splits.
+
+\vspace{0.2em}
+\noindent\hypertarget{glo:socket_timeout}{\textbf{Socket Timeout Clamp}}:\\
+A strict 30-second networking threshold enforced on all HTTP client socket read and connect operations, backed by exponential backoff retries. It prevents crawler worker threads from freezing indefinitely on unresponsive or dropped connections.
+
+\glossaryletter{T}
+\noindent\hypertarget{glo:tfidf}{\textbf{Term Frequency-Inverse Document Frequency (TF-IDF)}}:\\
+A numerical statistic quantifying the relative importance of a word within a specific document relative to the entire corpus. In Sputnik, TF-IDF weighs domain-specific terminology (e.g., \textit{syllabus}, \textit{curriculum}, \textit{allotment}) while attenuating ubiquitous general words across campus documents.
+
+\glossaryletter{W}
+\noindent\hypertarget{glo:weighted_category}{\textbf{Weighted Multi-Signal Categorization}}:\\
+A heuristic scoring engine that assigns ground-truth domain labels across five campus classes using weighted keyword signals from URLs ($8\times$), titles ($5\times$), and body text ($1\times$), providing deterministic annotations across 20,463 records without manual labeling labor.
