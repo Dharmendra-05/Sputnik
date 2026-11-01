@@ -263,22 +263,20 @@ flowchart TD
 ---
 
 ### 5. Campus Topological Graph & Dijkstra Pathfinding
-The campus navigation module models the 160-acre institutional geography and resolves shortest walkable routes:
+The campus navigation module models the 160-acre institutional geography and resolves shortest walkable routes across three demarcated zones:
 
 ![Campus Navigation Topology](results/flowcharts/09_campus_navigation_dijkstra_topology.png)
 
 ```mermaid
 flowchart LR
-    A["Main Gate<br/>(Origin)"] -->|180m| B["Health Center"]
-    B -->|240m| C["Girls Hostel (GH)"]
-    C -->|280m| D["Sports Complex<br/>(Destination)"]
+    A["Main Gate<br/>(Origin)"] -->|290m| B["Girls Hostel (GH-1)"]
+    B -->|350m| C["Sports Complex & Pool<br/>(Destination)"]
     
     style A fill:#e1f5fe,stroke:#0288d1,stroke-width:2px
     style B fill:#e8f5e9,stroke:#388e3c,stroke-width:2px
-    style C fill:#e8f5e9,stroke:#388e3c,stroke-width:2px
-    style D fill:#c8e6c9,stroke:#2e7d32,stroke-width:3px
+    style C fill:#c8e6c9,stroke:#2e7d32,stroke-width:3px
 ```
-*Live Solution: Institute Main Gate to Sports Complex: 700 meters, 8.8 minutes walking duration at $80\text{ m/min}$.*
+*Live Solution: Institute Main Gate to Sports Complex & Swimming Pool: 640 meters, 8.0 minutes walking duration at $80\text{ m/min}$. Interactive web map served live at `/map` with Esri high-res satellite photography and vector road overlays.*
 
 ---
 
