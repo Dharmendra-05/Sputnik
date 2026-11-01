@@ -13,6 +13,7 @@ import re
 from pathlib import Path
 from typing import Any
 
+from src.sputnik.chatbot.grounded_verifier import SputnikGroundedVerifier
 from src.sputnik.chatbot.intent_classifier import SputnikIntentClassifier
 from src.sputnik.chatbot.retriever import SputnikKnowledgeRetriever
 
@@ -96,27 +97,20 @@ class SputnikChatbot:
             clean_q, category=predicted_category, top_k=3
         )
 
-        # Step 3: Response Construction
-        if not retrieved_docs or retrieved_docs[0]["similarity_score"] < 0.04:
-            # Check hotspot keyword fallback
-            matched_hotspot = None
-            for key, desc in CAMPUS_HOTSPOTS.items():
-                if key in clean_q.lower():
-                    matched_hotspot = desc
-                    break
+        # Step 3: Grounded Verification & Selective Abstention
+        top_match = retrieved_docs[0] if retrieved_docs else None
+        audit = SputnikGroundedVerifier.verify_passage_grounding(
+            clean_q, category=predicted_category, top_passage=top_match
+        )
 
-            if matched_hotspot:
-                answer = f"{matched_hotspot}\n\n(Routed to domain: {predicted_category})"
-                sources = ["https://www.iiitm.ac.in/campus"]
-            else:
-                answer = (
-                    f"I classified your query under **{predicted_category}** (confidence: {confidence*100:.1f}%), "
-                    "but could not locate an exact text match in the scraped college pages. "
-                    "Please check the official college portal at https://www.iiitm.ac.in."
-                )
-                sources = ["https://www.iiitm.ac.in"]
+        if audit["should_abstain"]:
+            answer = audit["abstention_message"]
+            sources = (
+                list(dict.fromkeys([d["url"] for d in retrieved_docs]))
+                if retrieved_docs
+                else ["https://www.iiitm.ac.in"]
+            )
         else:
-            top_match = retrieved_docs[0]
             answer = (
                 f"**Domain:** {predicted_category} (Confidence: {confidence*100:.1f}%)\n\n"
                 f"{top_match['text']}"

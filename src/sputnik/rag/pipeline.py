@@ -10,6 +10,8 @@ import logging
 from pathlib import Path
 from typing import Any
 
+from src.sputnik.chatbot.grounded_verifier import SputnikGroundedVerifier
+from src.sputnik.chatbot.intent_classifier import SputnikIntentClassifier
 from src.sputnik.rag.document_store import CampusDocumentStore
 
 logger = logging.getLogger("sputnik.rag.pipeline")
@@ -18,12 +20,21 @@ logger = logging.getLogger("sputnik.rag.pipeline")
 class CampusRAGPipeline:
     """End-to-end Classical RAG orchestration for ABV-IIITM campus intelligence."""
 
-    def __init__(self, corpus_path: Path | str = "data/interim/cleaned_corpus.json"):
+    def __init__(
+        self,
+        corpus_path: Path | str = "data/interim/cleaned_corpus.json",
+        dataset_path: Path | str = "data/processed/sputnik_ml_dataset.csv",
+    ):
         self.doc_store = CampusDocumentStore(corpus_path)
+        self.classifier = SputnikIntentClassifier(dataset_path)
 
     def initialize(self) -> CampusRAGPipeline:
-        """Initializes and builds document vectors."""
+        """Initializes and builds document vectors and classifier weights."""
         self.doc_store.load_and_index()
+        try:
+            self.classifier.fit()
+        except Exception as e:
+            logger.warning(f"Intent classifier warm-up skipped: {e}")
         return self
 
     def answer_query(
@@ -34,6 +45,7 @@ class CampusRAGPipeline:
     ) -> dict[str, Any]:
         """
         Executes query retrieval and formats grounded response with official citations.
+        Enforces domain-routing and selective abstention verification.
         """
         clean_query = query.strip()
         if not clean_query:
@@ -45,22 +57,45 @@ class CampusRAGPipeline:
                 "confidence": 0.0,
             }
 
+        # Step 1: Automatic Intent Classification if category is not explicitly passed
+        routing_info = None
+        if not category:
+            try:
+                if not self.classifier.is_trained:
+                    self.classifier.fit()
+                routing_info = self.classifier.predict(clean_query)
+                category = routing_info["category"]
+            except Exception as e:
+                logger.debug(f"Classifier routing skipped: {e}")
+
+        # Step 2: Domain-Filtered Retrieval
         passages = self.doc_store.search(clean_query, top_k=top_k, category_filter=category)
 
-        if not passages or passages[0]["similarity_score"] < 0.05:
+        # Step 3: Grounded Verification & Selective Abstention
+        top_doc = passages[0] if passages else None
+        target_category = category or (top_doc["category"] if top_doc else "General")
+
+        audit = SputnikGroundedVerifier.verify_passage_grounding(
+            clean_query, category=target_category, top_passage=top_doc
+        )
+
+        citations = (
+            list(dict.fromkeys([p["url"] for p in passages if p.get("url")]))
+            if passages
+            else ["https://www.iiitm.ac.in"]
+        )
+
+        if audit["should_abstain"]:
             return {
                 "query": clean_query,
-                "answer": (
-                    "No exact match was found in the indexed ABV-IIITM documents for this specific phrasing. "
-                    "Please refer to the official university portal at https://www.iiitm.ac.in."
-                ),
-                "passages": [],
-                "citations": ["https://www.iiitm.ac.in"],
-                "confidence": 0.1,
+                "answer": audit["abstention_message"],
+                "top_category": target_category,
+                "confidence": top_doc["similarity_score"] if top_doc else 0.0,
+                "passages": passages,
+                "citations": citations,
+                "abstention": True,
+                "audit_reason": audit["reason"],
             }
-
-        top_doc = passages[0]
-        citations = list(dict.fromkeys([p["url"] for p in passages if p.get("url")]))
 
         answer = (
             f"**Information from ABV-IIITM Documentation ({top_doc['category']}):**\n\n"
@@ -74,4 +109,5 @@ class CampusRAGPipeline:
             "confidence": top_doc["similarity_score"],
             "passages": passages,
             "citations": citations,
+            "abstention": False,
         }
