@@ -146,7 +146,20 @@ def run_stage_train(dry_run: bool = False, force: bool = False) -> str:
         raise FileNotFoundError(f"Missing ML dataset: {dataset_path}. Run 'features' stage first.")
 
     summary = train_and_evaluate_all_models(dataset_path, results_dir)
-    return f"Trained 10 models. Best: {summary.get('top_model')} ({summary.get('top_accuracy', 0)*100:.2f}%)"
+
+    # Synchronize evaluation assets to report/assets for monograph compilation
+    report_assets = PROJECT_ROOT / "report" / "assets"
+    if report_assets.exists():
+        import shutil
+        for sub in ["classification", "clustering"]:
+            for img in (results_dir / sub).glob("*.png"):
+                shutil.copy2(img, report_assets / img.name)
+        cm_assets = report_assets / "confusion_matrices"
+        cm_assets.mkdir(parents=True, exist_ok=True)
+        for img in (results_dir / "confusion_matrices").glob("cm_*.png"):
+            shutil.copy2(img, cm_assets / img.name)
+
+    return f"Trained 10 models. Best: {summary.get('top_model')} ({summary.get('top_accuracy', 0)*100:.2f}%) (assets synced to report/assets/)"
 
 
 def run_stage_flowcharts(dry_run: bool = False, force: bool = False) -> str:
