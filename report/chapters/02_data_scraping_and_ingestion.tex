@@ -1,11 +1,11 @@
-\chapter{Data Acquisition \& Crawler Failure Diagnostics}
+\chapter{Web Crawling and Handling Real-World Failures}
 
-\section{First-Principles Motivation: Why Build from the Ground Up?}
+\section{Why Build from Scratch: First-Principles Motivation}
 Modern data harvesting frequently relies on commercial cloud APIs (such as Firecrawl) or headless browser automation frameworks (such as Playwright and Puppeteer). While such turnkey solutions offer rapid extraction of JavaScript-rendered DOMs, they treat network transport, HTTP header negotiation, and queue state as opaque black boxes. 
 
 In this academic study, we deliberately rejected third-party scraping APIs in favor of authoring a custom, asynchronous-capable crawler from the ground up using Python's \texttt{urllib}, \texttt{requests}, and \texttt{BeautifulSoup4}. The primary engineering rationale was educational and scientific authenticity: we wanted an engine that we studied, designed, and could control entirely from first principles to deeply understand the underlying protocols, HTTP session lifecycles, and frontier queue management. Building the pipeline from scratch enabled us to diagnose real-world protocol failures, inspect socket connection drops, and construct empirical taxonomies that commercial black-box tools silently mask.
 
-\section{Mathematical Graph Crawling Formulation \& Seed Root}
+\section{How the Crawler Works: Graph Model and Seed Selection}
 The World Wide Web space of ABV-IIITM Gwalior is mathematically modeled as an oriented directed graph $\mathcal{G} = (\mathcal{V}, \mathcal{E})$, where vertices $u \in \mathcal{V}$ represent canonical, fully qualified Uniform Resource Identifiers (URIs) and directed edges $(u_i, u_j) \in \mathcal{E}$ represent embedded hyperlinks $\langle\texttt{a href="}u_j\texttt{"}\rangle$ within document $u_i$ \cite{page1999pagerank,manning2008information}.
 
 \begin{tcolorbox}[definitionbox, title=\textbf{Definition 2.1: Seed Root URL and Frontier Queue Initialization}]
@@ -26,13 +26,13 @@ To adhere strictly to web ethics and prevent Denial of Service (DoS) load on the
 \end{equation}
 Furthermore, the crawler checks and respects \texttt{robots.txt} exclusion disallows and identifies itself with a transparent academic \texttt{User-Agent} header containing contact coordinates.
 
-\section{Crawler Architectural Design \& State Machine}
+\section{Crawler Architecture and Step-by-Step State Machine}
 The crawler operates a deterministic state machine structured into four sequential subsystems:
 \begin{enumerate}
-    \item \textbf{Frontier Lifecycle \& Resumability}: URLs are popped from $\mathcal{Q}$. Before dispatching network requests, the persistent log \texttt{data/raw/scrape\_log.json} is consulted; if a URL was successfully retrieved in an earlier session, the network call is bypassed, enabling interruption-safe resumability.
+    \item \textbf{Frontier Lifecycle and Resumability}: URLs are popped from $\mathcal{Q}$. Before dispatching network requests, the persistent log \texttt{data/raw/scrape\_log.json} is consulted; if a URL was successfully retrieved in an earlier session, the network call is bypassed, enabling interruption-safe resumability.
     \item \textbf{Polite Request Engine}: Requests are executed using a persistent \texttt{requests.Session} configured with connection pooling, socket timeouts clamped to 30 seconds, and exponential backoff over a maximum of 3 retries.
     \item \textbf{Content-Type Triage}: The HTTP response header \texttt{Content-Type} is inspected. Standard HTML documents are routed to the text extractor, while PDF documents ($\le 50$~MB) are streamed directly to \texttt{data/raw/scraped\_pdfs/}. Non-text static assets (e.g. \texttt{.zip}, CAD binaries, image galleries) are discarded.
-    \item \textbf{Hyperlink Normalization \& Deduplication}: Extracted $\langle\texttt{a href}\rangle$ paths are resolved against the current base URL, stripped of anchor fragments (\texttt{\#section}) and tracking queries, and checked against the domain fence before enqueueing.
+    \item \textbf{Hyperlink Normalization and Deduplication}: Extracted $\langle\texttt{a href}\rangle$ paths are resolved against the current base URL, stripped of anchor fragments (\texttt{\#section}) and tracking queries, and checked against the domain fence before enqueueing.
 \end{enumerate}
 
 Figure~\ref{fig:crawler_flowchart} details the interaction between the FIFO frontier queue, rate limiting scheduler, HTTP fetching engine, and error triage taxonomy.
@@ -44,6 +44,50 @@ Figure~\ref{fig:crawler_flowchart} details the interaction between the FIFO fron
     \label{fig:crawler_flowchart}
 \end{figure}
 
+\subsection{Key Ingestion Mechanisms Explained Simply}
+To understand the production crawler source code provided in Appendix~\ref{app:crawler} without getting lost in low-level syntax, the following five core mechanisms were designed:
+\begin{enumerate}
+    \item \textbf{Domain Blacklisting (\texttt{config.py})}: 
+    Universities often maintain older, abandoned web pages on separate subdomains (such as \texttt{old.iiitm.ac.in}) or link out to external websites. If left unmonitored, the crawler would either wander off across the open internet or get stuck trying to connect to dead machines. A domain blacklist acts like a filter at the front door: it explicitly blocks decommissioned domains before any network request is attempted.
+    
+    \item \textbf{Socket Timeouts (\texttt{config.py})}: 
+    When an institutional server is unresponsive, standard network libraries could wait for minutes or freeze indefinitely waiting for a response. By clamping the socket timeout strictly to 30 seconds, the crawler guarantees that a stalled server cannot freeze the entire scraping process; after 30 seconds, it logs the timeout and immediately moves to the next URL in the queue.
+    
+    \item \textbf{Resumability Loader (\texttt{crawler.py})}: 
+    Crawling thousands of web pages takes several hours due to polite ethical delays. If a power outage or network drop occurs midway, a basic scraper would have to restart from scratch, re-downloading hundreds of pages and putting unnecessary load on university servers. Our resumability loader checks a persistent JSON log (\texttt{data/raw/scrape\_log.json}) before dispatching any HTTP GET call. If a URL was already scraped in an earlier session, it is loaded from disk in milliseconds without repeating the network request.
+    
+    \item \textbf{Fragment Stripping (\texttt{utils.py})}: 
+    In HTML, anchor tags often contain in-page section identifiers with a hash symbol (such as \texttt{page.html\#contact} or \texttt{page.html\#overview}). Browsers use these fragments only to scroll the screen; the web server returns the exact same page regardless of what follows the \texttt{\#}. Without fragment stripping, a crawler would treat \texttt{page.html\#contact} and \texttt{page.html\#overview} as two different URLs, downloading identical content multiple times and corrupting the dataset with duplicates. Stripping everything after \texttt{\#} ensures each unique webpage is fetched exactly once.
+    
+    \item \textbf{MD5 Slug File Generation (\texttt{utils.py})}: 
+    Web URLs frequently contain slashes, colons, question marks, and query parameters (e.g. \texttt{https://www.iiitm.ac.in/course.php?id=12\&dept=cs}). These special characters are invalid in local operating system filenames. Furthermore, some URLs can be hundreds of characters long, exceeding filesystem path limits. Our MD5 slug generator takes the URL, cleans the text into a readable prefix (slug), and appends an 8-character MD5 cryptographic hash. This produces a safe, deterministic, and collision-free filename on disk that maps 1-to-1 with the original web address.
+\end{enumerate}
+
+Table~\ref{tab:crawler_glossary} summarizes these five essential mechanisms, their plain-English meaning, and the exact failure mode each prevents.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.35}
+\caption{Web Crawling Terminology and Core Mechanisms Glossary}
+\label{tab:crawler_glossary}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.5cm} >{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Mechanism / Term} & \textbf{Plain-English Meaning} & \textbf{Failure Prevented / Purpose} \\
+\midrule
+\textbf{Domain Blacklist} & An exclusion list of forbidden host addresses (e.g., \texttt{old.iiitm.ac.in}). & Prevents crawler from hanging on dead legacy campus servers or escaping onto external sites. \\
+\hdashline
+\textbf{Socket Timeout (30s)} & Maximum duration the crawler waits for server response data. & Prevents unresponsive servers from freezing the crawler process indefinitely. \\
+\hdashline
+\textbf{Resumability Loader} & State tracking system utilizing persistent log files on disk. & Allows interrupted scraping sessions to resume immediately without duplicate network downloads. \\
+\hdashline
+\textbf{Fragment Stripping} & Removing local in-page anchor tags (\texttt{\#section}) from URLs. & Eliminates duplicate page downloads caused by multiple anchor links pointing to the same page. \\
+\hdashline
+\textbf{MD5 Slug Generator} & Hashing URLs into clean, fixed-length filesystem names. & Prevents illegal filename characters (slashes, queries) and path length truncation errors on Linux. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
 The complete production source code for this ingestion engine is provided in Appendix~\ref{app:crawler}:
 \begin{itemize}
     \item \textbf{Listing~A.1 (\texttt{config.py})}: Scraper configuration constants, timeouts, and domain blacklist.
@@ -51,7 +95,7 @@ The complete production source code for this ingestion engine is provided in App
     \item \textbf{Listing~A.3 (\texttt{utils.py})}: URL normalization, fragment stripping, and MD5 slug generators.
 \end{itemize}
 
-\section{Real-World Engineering Challenges: Dead Sites \& Legacy Subdomains}
+\section{Real-World Challenges: Dead Sites and Legacy Subdomains}
 During the early phases of crawling, our simple BFS implementation encountered critical real-world failure modes that revealed the messy nature of university web infrastructure:
 \begin{enumerate}
     \item \textbf{The Dead Subdomain Crisis (\texttt{old.iiitm.ac.in})}:
@@ -71,7 +115,7 @@ During the early phases of crawling, our simple BFS implementation encountered c
     Because our crawler operates statelessly without a heavy browser runtime, client-side asynchronous DOM injections were not triggered, producing zero substantive text tokens. Rather than misclassifying these as valid documents, we introduced a strict post-fetch token threshold ($\ge 50$ alphanumeric characters); documents failing this check were recorded as empty body failures.
 \end{enumerate}
 
-\section{Crawl Execution Summary \& Data Distribution}
+\section{Scraping Results and Data Distribution}
 The production crawler logged all interactions into \texttt{data/raw/scrape\_log.json}. A total of \textbf{2,324 unique URLs} were scheduled on the crawl frontier across depth $d \in [0, 4]$. Out of these:
 \begin{itemize}
     \item \textbf{1,393 URLs (59.94\%)} were successfully fetched with HTTP status code 200, yielding raw HTML and plain text files.
@@ -80,9 +124,20 @@ The production crawler logged all interactions into \texttt{data/raw/scrape\_log
     \item \textbf{344 institutional PDF circulars} were downloaded into \texttt{data/raw/scraped\_pdfs/}.
 \end{itemize}
 
-\section{Diagnostic Breakdown of Unscraped Pages \& Failure Taxonomy}
-Table~\ref{tab:scraping_failures} provides the diagnostic taxonomy of why 931 pages failed to ingest, categorized into three physical root causes.
+\section{Why Pages Failed and Error Breakdown}
+Table~\ref{tab:scraping_failures} provides the diagnostic breakdown of why 931 pages failed to ingest, categorized into three physical root causes.
 
 \input{tables/failure_analysis.tex}
 
-A critical empirical insight discovered from this raw crawl is \textbf{topical class imbalance}. The university portal predominantly publishes administrative tender notices, official circulars, and committee orders ($78.0\%$ of available pages), while student campus life, hostel dining mess timings, and sports notices comprise only $3.7\%$ of web pages. This extreme skew provided the direct motivation for the multi-section passage segregation and interim dataset balancing pipelines presented in Chapter~3.
+A critical empirical finding discovered from this raw crawl is \textbf{topical class imbalance}. The university portal predominantly publishes administrative tender notices, official circulars, and committee orders ($78.0\%$ of available pages), while student campus life, hostel dining mess timings, and sports notices comprise only $3.7\%$ of web pages. This extreme skew provided the direct motivation for the multi-section passage segregation and interim dataset balancing pipelines presented in Chapter~3.
+
+\section{Milestone Artifacts and Output Summary}
+The web harvesting stage successfully laid the raw empirical foundation for the entire Sputnik project. The primary artifacts generated and preserved on disk are:
+\begin{itemize}
+    \item \textbf{Raw HTML Corpus (\texttt{data/raw/scraped\_web\_pages/})}: 675 substantive, full-text institutional web documents saved as clean UTF-8 text and raw HTML files.
+    \item \textbf{Administrative PDF Archive (\texttt{data/raw/scraped\_pdfs/})}: 344 downloaded PDF circulars containing semester grade rules, fee structures, faculty lists, and academic calendars.
+    \item \textbf{Persistent Crawl Log (\texttt{data/raw/scrape\_log.json})}: Complete JSON audit trail recording all 2,324 requested URLs, HTTP response headers, download timestamps, and failure diagnoses.
+\end{itemize}
+
+\paragraph{Handoff to Next Pipeline Stage}
+While these raw documents contain vital campus knowledge, they are filled with HTML navigation bars, boilerplate footers, empty tags, and unparsed PDF tables. In Chapter~3, we detail our text preprocessing, noise reduction, and interim dataset synthesis pipeline that converts these raw files into clean, deduplicated passages.
