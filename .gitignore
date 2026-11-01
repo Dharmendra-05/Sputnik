@@ -28,6 +28,7 @@ data/interim/
 data/processed/
 data/archive/
 data/resources/
+!data/resources/iiitm_campus_clean.geojson
 data/scraped_pdfs
 
 # Models - these are too large for GitHub
