@@ -79,23 +79,23 @@ class CampusRAGPipeline:
             clean_query, category=target_category, top_passage=top_doc
         )
 
-        citations = (
-            list(dict.fromkeys([p["url"] for p in passages if p.get("url")]))
-            if passages
-            else ["https://www.iiitm.ac.in"]
-        )
-
         if audit["should_abstain"]:
             return {
                 "query": clean_query,
                 "answer": audit["abstention_message"],
                 "top_category": target_category,
                 "confidence": top_doc["similarity_score"] if top_doc else 0.0,
-                "passages": passages,
-                "citations": citations,
+                "passages": [] if audit["reason"] in {"insufficient_content_coverage", "insufficient_similarity"} else passages,
+                "citations": audit.get("citations", []),
                 "abstention": True,
                 "audit_reason": audit["reason"],
             }
+
+        citations = audit.get("citations") or (
+            list(dict.fromkeys([p["url"] for p in passages if p.get("url")]))
+            if passages
+            else ["https://www.iiitm.ac.in"]
+        )
 
         answer = (
             f"**Information from ABV-IIITM Documentation ({top_doc['category']}):**\n\n"
