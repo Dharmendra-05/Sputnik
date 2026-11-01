@@ -57,3 +57,4 @@ cd ../Sputnik-The-Companion
 npm run dev
 ```
 The status pill in the header will turn green: `FastAPI Connected`.
+
