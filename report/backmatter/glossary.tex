@@ -64,10 +64,22 @@ The deterministic partitioning of long documents ($>180$ words) into uniform 140
 \noindent\hypertarget{glo:socket_timeout}{\textbf{Socket Timeout Clamp}}:\\
 A strict 30-second networking threshold enforced on all HTTP client socket read and connect operations, backed by exponential backoff retries. It prevents crawler worker threads from freezing indefinitely on unresponsive or dropped connections.
 
+\vspace{0.2em}
+\noindent\hypertarget{glo:sublinear_tf}{\textbf{Sublinear Term Frequency (Sublinear TF)}}:\\
+A logarithmic term-frequency attenuation mapping ($\text{TF}_{\text{sub}} = 1 + \ln(\text{tf})$ for $\text{tf} > 0$, and 0 otherwise) applied during TF-IDF vectorization. It prevents repetitive boilerplate in extensive administrative circulars and legal statutes from dominating over sparse, highly discriminative technical terminology.
+
 \glossaryletter{T}
 \noindent\hypertarget{glo:tfidf}{\textbf{Term Frequency-Inverse Document Frequency (TF-IDF)}}:\\
 A numerical statistic quantifying the relative importance of a word within a specific document relative to the entire corpus. In Sputnik, TF-IDF weighs domain-specific terminology (e.g., \textit{syllabus}, \textit{curriculum}, \textit{allotment}) while attenuating ubiquitous general words across campus documents.
 
+\vspace{0.2em}
+\noindent\hypertarget{glo:ttr}{\textbf{Type-Token Ratio (TTR)}}:\\
+A quantitative metric of lexical diversity defined as the ratio of unique vocabulary stems to total tokens ($|V_T| / \max(N_w, 1)$). In Sputnik, TTR distinguishes syntactically rich faculty research profiles and curriculum specifications ($\text{TTR} \ge 0.75$) from repetitive tabular listings and boilerplate disclaimers ($\text{TTR} \le 0.40$).
+
 \glossaryletter{W}
 \noindent\hypertarget{glo:weighted_category}{\textbf{Weighted Multi-Signal Categorization}}:\\
 A heuristic scoring engine that assigns ground-truth domain labels across five campus classes using weighted keyword signals from URLs ($8\times$), titles ($5\times$), and body text ($1\times$), providing deterministic annotations across 20,463 records without manual labeling labor.
+
+\glossaryletter{Z}
+\noindent\hypertarget{glo:zscore}{\textbf{$Z$-Score Feature Standardization}}:\\
+An affine metric transformation $\vec{z} = (\vec{x} - \vec{\mu}) \oslash (\vec{\sigma} + \epsilon \vec{1})$ that centers each feature distribution to zero empirical mean ($\mu=0$) and scales it to unit variance ($\sigma=1$). It prevents high-magnitude features (such as character count $\sim 1,276$) from dominating Euclidean distance calculations in $K$-Means clustering, KNN, and margin calculations in Support Vector Machines.
