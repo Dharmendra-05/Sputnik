@@ -27,7 +27,7 @@ data/raw/
 data/interim/
 data/processed/
 data/archive/
-data/models/
+data/resources/
 data/scraped_pdfs
 
 # Models - these are too large for GitHub
@@ -46,9 +46,6 @@ desktop.ini
 *.suo
 *.user
 
-# Results
-results/experiments/
-results/evaluation/
 
 # Logs
 *.log
@@ -73,6 +70,5 @@ tst/
 *.lot
 *.out
 
-# Agents and docs
-/docs
+# Agents
 /.agents

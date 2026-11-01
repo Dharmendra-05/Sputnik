@@ -18,14 +18,19 @@ Developed as a semester project for **ES514 Machine Learning Techniques**.
 ## 🎯 System Objectives & Problem Formulation
 
 1. **Campus Domain Intent Classification:** Automatically route natural language queries and campus documents into 5 discrete functional classes:
-   - `0: Academics` (curriculum, examinations, grading schemes, academic calendar, department courses)
-   - `1: Admissions` (JEE Main, GATE CCMT, CAT/CMAT, seat matrices, reservation criteria)
-   - `2: Administration` (Board of Governors, Director's office, registrar circulars, RTI, tenders)
-   - `3: Campus Life` (hostels, dining mess, sports complex, cultural festivals, health center)
-   - `4: Research` (doctoral thesis guidelines, funded grants, sponsored R&D, patent filings)
+   - `0: Academics & Curriculum` (curriculum, examinations, syllabus, course outlines, degrees, faculty)
+   - `1: Administration & Governance` (Board of Governors, Director's office, senate, RTI, statutory committees, audit reports)
+   - `2: Admissions & Careers` (JEE Main, GATE, seat matrix, eligibility, recruitment, tenders, placements, fees)
+   - `3: Campus Facilities & Hostels` (hostels, dining mess, Aravali/Nilgiri/Shivalik/Gangotri, sports complex, medical center)
+   - `4: Events & Notices` (conferences, workshops, seminars, symposiums, academic calendar, circulars, Aurora, Infotsav)
 2. **Unsupervised Semantic Topology & K-Map:** Partition unstructured college documentation into coherent thematic clusters using K-Means ($K=5$) and project high-dimensional feature spaces onto an interpretable 2D Principal Component Analysis (PCA) K-Map.
 3. **Deterministic Campus Navigation:** Model the 160-acre physical layout as an undirected weighted graph (14 vertices, 20 edges) and compute optimal turn-by-turn walking routes via Dijkstra's algorithm.
 4. **Grounded Campus Knowledge Chatbot:** Answer student queries via classical Vector Space TF-IDF cosine similarity search constrained within predicted clusters, citing verified `iiitm.ac.in` URLs to eliminate unverified claims.
+
+> 📚 **Detailed Architecture & Specifications:** See [`ARCHITECTURE.md`](ARCHITECTURE.md)  
+> 📋 **Project History & Atomic Commits:** See [`CHANGELOG.md`](CHANGELOG.md)  
+> 📑 **Technical Documentation & Audits:** See [`docs/`](docs/)
+
 
 ---
 
@@ -207,7 +212,7 @@ flowchart TD
     end
 
     subgraph RuntimeInference["4. Grounded Chatbot, Navigation & REST API"]
-        F1 --> G1["src/sputnik/chatbot/query_classifier.py<br/>(Predicts 5 Domains + Confidence)"]
+        F1 --> G1["src/sputnik/chatbot/intent_classifier.py<br/>(Predicts 5 Domains + Confidence)"]
         C2 --> G2["src/sputnik/rag/document_store.py<br/>(TF-IDF Vector Space Index)"]
         G1 & G2 --> H1["src/sputnik/chatbot/engine.py<br/>(Cluster-Boosted RAG Engine)"]
         I1["src/sputnik/navigation/campus_graph.py<br/>(160-Acre Campus Topography)"] --> I2["src/sputnik/navigation/router.py<br/>(Dijkstra Shortest Path Engine)"]
@@ -223,10 +228,12 @@ flowchart TD
 | [`config.py`](src/sputnik/scraper/config.py) | Scraper parameters, rate limits, `BLOCKED_DOMAINS`, and `IGNORED_EXTENSIONS` | Configuration settings | Crawl constraints |
 | [`rename_pdfs_and_clean_text.py`](scripts/rename_pdfs_and_clean_text.py) | Normalizes cryptic timestamp/hash PDF names to semantic slugs and strips text noise | `data/raw/scraped_pdfs/` | `pdf_rename_manifest.json` |
 | [`extract_pdf_texts_and_tables.py`](scripts/extract_pdf_texts_and_tables.py) | Multi-threaded extraction of clean plain text and tabular CSVs from PDFs | Renamed PDFs | `pdf_texts/*.txt`, `pdf_tables/*.csv` |
-| [`cleaner.py`](src/sputnik/preprocessing/cleaner.py) | DOM boilerplate removal, empty-state stripping, hash deduplication, sliding-window chunking | Scraped HTML & extracted text | `cleaned_corpus.json` (1,780 passages) |
-| [`feature_extractor.py`](src/sputnik/preprocessing/feature_extractor.py) | Mathematical 76-feature vectorization (structural stats, keyword densities, TF-IDF n-grams) | `cleaned_corpus.json` | `sputnik_ml_dataset.csv` |
+| [`segregate_html_sections.py`](scripts/segregate_html_sections.py) | Decomposes composite multi-topic HTML pages into focused section text files | `data/raw/scraped_web_pages/` | `data/raw/sectioned_web_pages/` |
+| [`build_interim_datasets.py`](scripts/build_interim_datasets.py) | Synthesizes web sections, PDF text, and dual verbalized tables into master interim corpus | Raw sectioned text & CSVs | `data/interim/cleaned_corpus.json` (20,463 records) |
+| [`cleaner.py`](src/sputnik/preprocessing/cleaner.py) | DOM boilerplate removal, empty-state stripping, hash deduplication, sliding-window chunking | Scraped HTML & extracted text | Clean text snippets |
+| [`feature_extractor.py`](src/sputnik/preprocessing/feature_extractor.py) | Mathematical 76-feature vectorization (structural stats, precompiled keyword densities, TF-IDF n-grams) | `cleaned_corpus.json` | `data/processed/sputnik_ml_dataset.csv` |
 | [`train_models.py`](src/sputnik/ml/train_models.py) | Trains 10 supervised models, runs 5-fold CV, generates 2D PCA K-Map and confusion heatmaps | `sputnik_ml_dataset.csv` | `models/*.joblib`, `results/*.png` |
-| [`query_classifier.py`](src/sputnik/chatbot/query_classifier.py) | Extracts query features and predicts domain class with calibrated confidence | User query string | Domain label & confidence score |
+| [`intent_classifier.py`](src/sputnik/chatbot/intent_classifier.py) | Extracts query features and predicts domain class with calibrated confidence | User query string | Domain label & confidence score |
 | [`document_store.py`](src/sputnik/rag/document_store.py) | Manages TF-IDF vector space matrix and cosine similarity search | `cleaned_corpus.json` | Ranked relevant passages with URLs |
 | [`campus_graph.py`](src/sputnik/navigation/campus_graph.py) | Encodes 14 landmark vertices and 20 weighted pedestrian pathways | Physical campus map | Undirected weighted graph $G=(V, E, W)$ |
 | [`router.py`](src/sputnik/navigation/router.py) | Dijkstra shortest path solver and turn-by-turn guidance formatter | Origin & Destination | Optimal path distance & walking minutes |

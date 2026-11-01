@@ -32,7 +32,7 @@ PDF_DIR = WORKSPACE_DIR / "data/raw/scraped_pdfs"
 TEXT_OUT_DIR = WORKSPACE_DIR / "data/raw/pdf_texts"
 TABLE_OUT_DIR = WORKSPACE_DIR / "data/raw/pdf_tables"
 MANIFEST_PATH = WORKSPACE_DIR / "data/raw/pdf_extraction_manifest.json"
-TESSDATA_DIR = WORKSPACE_DIR / "data/models/tessdata"
+TESSDATA_DIR = WORKSPACE_DIR / "data/resources/tessdata"
 
 # Ensure output directories exist
 TEXT_OUT_DIR.mkdir(parents=True, exist_ok=True)
