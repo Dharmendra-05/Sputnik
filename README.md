@@ -408,10 +408,12 @@ Verified Sources:
 sputnik/
 ├── api.py                          # FastAPI RESTful microservice backend
 ├── start_api.sh                    # Automated backend launcher script with environment detection
-├── data/                           # Data directory (managed locally and gitignored for repo efficiency)
-│   ├── raw/                        # Scraped HTML raw payloads, PDFs, and extraction manifests
-│   ├── interim/                    # Normalized interim document passages
-│   └── processed/                  # Formatted tabular feature matrices
+├── data/                           # Data directory (curated interim, processed & resources versioned)
+│   ├── raw/                        # Scraped HTML raw payloads, PDFs, and extraction manifests (structure tracked via .gitkeep)
+│   ├── interim/                    # Normalized interim document passages, extracted tables, and corpus
+│   ├── processed/                  # Formatted tabular feature matrices (20,463 rows × 76 cols)
+│   ├── resources/                  # Geodetic OpenStreetMap vector data and Tesseract OCR model
+│   └── archive/                    # Historical crawl backup directory (structure tracked via .gitkeep)
 ├── notebooks/
 │   └── sputnik_machine_learning_pipeline.ipynb # Executed interactive 24-cell pipeline
 ├── report/
