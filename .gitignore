@@ -63,6 +63,7 @@ tst/
 
 
 # LaTeX build artifacts
+report/main.pdf
 *.aux
 *.bbl
 *.blg
