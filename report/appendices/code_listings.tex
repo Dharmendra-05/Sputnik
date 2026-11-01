@@ -3,7 +3,7 @@
 
 The web data harvesting subsystem implements an ethically compliant, resumable Breadth-First Search (BFS) crawler equipped with TCP timeout protection, dead subdomain gating, and multi-threaded PDF streaming.
 
-\section{Listing A.1: Scraper Configuration \& Domain Blacklisting (\texttt{config.py})}
+\section{Listing A.1: Scraper Configuration and Domain Blacklisting (\texttt{config.py})}
 \begin{lstlisting}[language=Python, caption={Scraper Configuration and Domain Blacklist (src/sputnik/scraper/config.py)}]
 """Scraper configuration constants and domain isolation fences."""
 from pathlib import Path
@@ -11,7 +11,7 @@ from pathlib import Path
 # Target Domain Authorization
 ROOT_URL = "https://www.iiitm.ac.in"
 ALLOWED_DOMAINS = ["www.iiitm.ac.in", "iiitm.ac.in"]
-BLOCKED_DOMAINS = ["old.iiitm.ac.in"]  # Decommissioned legacy server
+BLOCKED_DOMAINS = ["old.iiitm.ac.in"]  # Decommissioned legacy host
 
 # Non-HTML binary extensions and media formats bypassed in text queue
 IGNORED_EXTENSIONS = {
@@ -53,9 +53,9 @@ MAX_PAGES = 2500
 MAX_PDF_SIZE_MB = 50
 \end{lstlisting}
 
-\section{Listing A.2: Resumable BFS Crawler Core \& HTTP Ingestion (\texttt{crawler.py})}
+\section{Listing A.2: Resumable BFS Crawler Core and HTTP Ingestion (\texttt{crawler.py})}
 \begin{lstlisting}[language=Python, caption={Resumable BFS Crawler Loop and Error Triage (src/sputnik/scraper/crawler.py)}]
-"""Sputnik Web Scraper — Resumable BFS Academic Crawler."""
+"""Sputnik Web Scraper -- Resumable BFS Academic Crawler."""
 import json, time, random, logging, requests
 from collections import deque
 from datetime import datetime, timezone
@@ -131,7 +131,8 @@ def crawl_bfs(start_url=ROOT_URL, max_pages=MAX_PAGES):
                 continue
             if is_pdf_url(normalized) and is_allowed_domain(normalized, ALLOWED_DOMAINS):
                 pdf_urls.add(normalized)
-            elif is_crawlable_html_url(normalized, ALLOWED_DOMAINS) and normalized not in visited:
+            elif (is_crawlable_html_url(normalized, ALLOWED_DOMAINS)
+                  and normalized not in visited):
                 visited.add(normalized)
                 queue.append(normalized)
                 
@@ -140,7 +141,7 @@ def crawl_bfs(start_url=ROOT_URL, max_pages=MAX_PAGES):
         time.sleep(delay)
 \end{lstlisting}
 
-\section{Listing A.3: URL Normalization \& Domain Gating Utilities (\texttt{utils.py})}
+\section{Listing A.3: URL Normalization and Domain Gating Utilities (\texttt{utils.py})}
 \begin{lstlisting}[language=Python, caption={URL Normalization and Domain Whitelist/Blacklist Utilities (src/sputnik/scraper/utils.py)}]
 """URL normalization and domain validation utilities."""
 import re, hashlib
@@ -177,14 +178,157 @@ def normalize_url(url: str, base_url: str = "") -> str:
 def url_to_filename(url: str) -> str:
     """Generate deterministic, collision-free filename using URL hash."""
     url_hash = hashlib.md5(url.encode("utf-8")).hexdigest()[:8]
-    slug = re.sub(r"[^\w\-]", "_", url.replace("https://", "").replace("http://", ""))[:80]
+    slug = re.sub(
+        r"[^\w\-]", "_",
+        url.replace("https://", "").replace("http://", "")
+    )[:80]
     return f"{slug}_{url_hash}"
 \end{lstlisting}
 
-\chapter{Text Preprocessing and Feature Extraction (Chapters 3--4)}
+\chapter{Data Preprocessing and Cleaning Engine (Chapter 3)}
+\label{app:preprocessing}
+
+The data preprocessing subsystem handles DOM noise excision, multi-section page decomposition, multimodal PDF extraction with Tesseract OCR fallback, table verbalization, and cryptographic SHA-256 deduplication.
+
+\section{Listing B.1: DOM Boilerplate Purge and Section Segregation (\texttt{segregate\_html\_sections.py})}
+\begin{lstlisting}[language=Python, caption={DOM Boilerplate Removal and Topic Section Decomposition (scripts/segregate\_html\_sections.py)}]
+"""DOM Boilerplate Purge & Multi-Section Web Page Segregation."""
+import re
+from pathlib import Path
+from bs4 import BeautifulSoup
+
+NOISE_SELECTORS = [
+    ".top-header", ".main-header", ".offcanvas",
+    ".bread_crumbs", ".breadcrumbs", ".breadcrumb", "ol.breadcrumb",
+    ".page__bannerInner", ".page__bannerContent", ".page-banner",
+    ".search-modal", "#searchModal", ".gallery-modal", ".modal",
+    "#scroll-top", ".scroll-top", ".accessibility-controls",
+    ".iitm-footer", ".footer", ".swiper-button-next",
+    ".nav-tabs", ".nav-pills", "[role=\"tablist\"]", ".pagination"
+]
+
+NOISE_LINE_PATTERNS = [
+    r"^IIITM\s+Gwalior\s*$", r"^Home\s*$", r"^Search\s*$",
+    r"^\(c\)\s*\d{4}.*$", r"^Copyright.*$", r"^All\s+Rights\s+Reserved.*$",
+    r"^Skip\s+to\s+main\s+content\s*$", r"^Read\s+More\s*$",
+    r"^Click\s+Here.*$", r"^Download.*$", r"^Apply\s+Now\s*$"
+]
+
+def clean_html_document(html_content: str) -> str:
+    """Excise non-semantic interface subtrees and return clean text."""
+    soup = BeautifulSoup(html_content, "html.parser")
+    for selector in NOISE_SELECTORS:
+        for element in soup.select(selector):
+            element.decompose()
+            
+    raw_text = soup.get_text(separator="\n")
+    cleaned_lines = []
+    for line in raw_text.splitlines():
+        line_clean = re.sub(r"\s+", " ", line).strip()
+        if not line_clean or len(line_clean) < 3:
+            continue
+        if any(re.match(p, line_clean, re.I) for p in NOISE_LINE_PATTERNS):
+            continue
+        cleaned_lines.append(line_clean)
+    return "\n".join(cleaned_lines)
+\end{lstlisting}
+
+\section{Listing B.2: Multimodal PDF Text and Tabular Extraction with OCR Fallback (\texttt{extract\_pdf\_texts\_and\_tables.py})}
+\begin{lstlisting}[language=Python, caption={Multimodal PDF Text, Scanned Page OCR, and Table Extraction (scripts/extract\_pdf\_texts\_and\_tables.py)}]
+"""Multimodal PDF Text & Tabular Extraction with OCR Fallback."""
+import subprocess, tempfile, os, re
+from pathlib import Path
+import pdfplumber
+
+TESSDATA_DIR = Path("data/resources/tessdata")
+
+def extract_pdf_page_text(pdf_path: Path, page_num: int) -> str:
+    """Extracts text with automated OCR fallback for scanned sheets."""
+    with pdfplumber.open(pdf_path) as pdf:
+        if page_num <= len(pdf.pages):
+            page = pdf.pages[page_num - 1]
+            text = page.extract_text() or ""
+            if len(text.strip()) >= 50:
+                return text.strip()
+                
+    # Fallback: OCR non-searchable raster pages at 150 DPI
+    with tempfile.TemporaryDirectory() as tmpdir:
+        prefix = Path(tmpdir) / f"page_{page_num}"
+        cmd_render = [
+            "pdftoppm", "-png", "-r", "150",
+            "-f", str(page_num), "-l", str(page_num),
+            str(pdf_path), str(prefix)
+        ]
+        try:
+            subprocess.run(cmd_render, check=True, capture_output=True)
+            pngs = list(Path(tmpdir).glob("*.png"))
+            if not pngs:
+                return ""
+            env = os.environ.copy()
+            if TESSDATA_DIR.exists():
+                env["TESSDATA_PREFIX"] = str(TESSDATA_DIR)
+            cmd_ocr = ["tesseract", str(pngs[0]), "stdout", "-l", "eng"]
+            proc = subprocess.run(cmd_ocr, capture_output=True, text=True,
+                                  env=env, check=False)
+            return proc.stdout.strip()
+        except Exception:
+            return ""
+\end{lstlisting}
+
+\clearpage
+\section{Listing B.3: Corpus Aggregation, SHA-256 Deduplication, and Table Verbalization (\texttt{build\_interim\_datasets.py})}
+\begin{lstlisting}[language=Python, caption={Corpus Synthesis, SHA-256 Deduplication, and Table Verbalization (scripts/build\_interim\_datasets.py)}]
+"""Corpus Synthesis, SHA-256 Deduplication & Dual Table Verbalization."""
+import hashlib, json, re, unicodedata, csv
+from pathlib import Path
+
+def sanitize_text(text: str) -> str:
+    """Removes null bytes, control codes, and applies NFKC normalization."""
+    text = text.replace("\x00", "").replace("\\u0000", "")
+    text = re.sub(r"[\x01-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f]", "", text)
+    text = re.sub(r"[\ufffd\ufffe\uffff]", "", text)
+    return unicodedata.normalize("NFKC", text).strip()
+
+def verbalize_csv_table(csv_path: Path, max_rows: int = 8) -> str:
+    """Converts 2D tabular cells into natural-language sentences."""
+    with open(csv_path, "r", encoding="utf-8", errors="ignore") as f:
+        rows = [r for r in csv.reader(f) if any(c.strip() for c in r)]
+    if len(rows) < 2:
+        return ""
+    headers = [h.strip() or f"Col_{i+1}" for i, h in enumerate(rows[0])]
+    verbalized = []
+    for idx, row in enumerate(rows[1:max_rows + 1], start=1):
+        pairs = [f"{h}: {val.strip()}" for h, val in zip(headers, row)
+                 if val.strip() and val.strip() != "-"]
+        if pairs:
+            verbalized.append(f"Entry {idx}: " + "; ".join(pairs) + ".")
+    return " ".join(verbalized)
+
+def deduplicate_and_chunk(text: str, seen_hashes: set,
+                          chunk_size: int = 140, overlap: int = 25):
+    """Prunes duplicate chunks via SHA-256 and slides window over text."""
+    norm = re.sub(r"\s+", " ", text).strip().lower()
+    digest = hashlib.sha256(norm.encode("utf-8")).hexdigest()
+    if digest in seen_hashes:
+        return []
+    seen_hashes.add(digest)
+    
+    words = text.split()
+    if len(words) <= 180:
+        return [text] if len(words) >= 20 else []
+        
+    chunks, step = [], chunk_size - overlap
+    for i in range(0, len(words), step):
+        w_chunk = words[i:i + chunk_size]
+        if len(w_chunk) >= 20:
+            chunks.append(" ".join(w_chunk))
+    return chunks
+\end{lstlisting}
+
+\chapter{Mathematical Feature Extraction Engine (Chapter 4)}
 \label{app:features}
 
-\section{Listing B.1: Continuous Linguistic Metrics and Feature Extraction (\texttt{feature\_extractor.py})}
+\section{Listing C.1: Continuous Linguistic Metrics and Feature Extraction (\texttt{feature\_extractor.py})}
 \begin{lstlisting}[language=Python, caption={Continuous Linguistic Metrics and Domain Keyword Extraction (src/sputnik/preprocessing/feature\_extractor.py)}]
 import numpy as np
 import pandas as pd
@@ -208,7 +352,7 @@ def compute_linguistic_metrics(text: str) -> dict[str, float]:
         "type_token_ratio": unique_stems / w_count,
     }
 
-def compute_keyword_densities(text: str, domain_ontologies: dict) -> dict[str, float]:
+def compute_keyword_densities(text: str, domain_ontologies: dict) -> dict:
     """Computes domain keyword frequencies for the 5 campus classes."""
     lowered = text.lower()
     w_count = max(len(lowered.split()), 1)
@@ -222,10 +366,12 @@ def compute_keyword_densities(text: str, domain_ontologies: dict) -> dict[str, f
 \chapter{Supervised Model Training and Evaluation Suite (Chapters 6--7)}
 \label{app:models}
 
-\section{Listing C.1: Supervised Model Benchmarking and 5-Fold Cross-Validation (\texttt{train\_models.py})}
+\section{Listing D.1: Supervised Model Benchmarking and 5-Fold Cross-Validation (\texttt{train\_models.py})}
 \begin{lstlisting}[language=Python, caption={Supervised Model Benchmarking and 5-Fold Stratified Cross-Validation (src/sputnik/ml/train\_models.py)}]
 from sklearn.linear_model import LogisticRegression
-from sklearn.ensemble import GradientBoostingClassifier, RandomForestClassifier, VotingClassifier
+from sklearn.ensemble import (
+    GradientBoostingClassifier, RandomForestClassifier, VotingClassifier
+)
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.svm import LinearSVC, SVC
 from sklearn.calibration import CalibratedClassifierCV
@@ -236,9 +382,15 @@ import pandas as pd
 def train_campus_classifiers(X_train, y_train, X_test, y_test):
     """Trains and benchmarks 10 supervised classification algorithms."""
     models = {
-        "Gradient Boosting": GradientBoostingClassifier(n_estimators=100, max_depth=5, learning_rate=0.1),
+        "Gradient Boosting": GradientBoostingClassifier(
+            n_estimators=100, max_depth=5, learning_rate=0.1
+        ),
         "Soft Voting": VotingClassifier(
-            estimators=[('lr', LogisticRegression()), ('rf', RandomForestClassifier()), ('knn', KNeighborsClassifier(5))],
+            estimators=[
+                ('lr', LogisticRegression(max_iter=1000)),
+                ('rf', RandomForestClassifier(n_estimators=100)),
+                ('knn', KNeighborsClassifier(5))
+            ],
             voting='soft'
         ),
         "Logistic Regression": LogisticRegression(max_iter=1000, C=1.0),
@@ -265,7 +417,7 @@ def train_campus_classifiers(X_train, y_train, X_test, y_test):
 \chapter{Campus Topological Dijkstra Router (Chapter 9)}
 \label{app:navigation}
 
-\section{Listing D.1: Campus Topological Graph \& Dijkstra Shortest Path Navigation (\texttt{router.py})}
+\section{Listing E.1: Campus Topological Graph and Dijkstra Shortest Path Navigation (\texttt{router.py})}
 \begin{lstlisting}[language=Python, caption={Campus Topological Graph and Dijkstra Shortest Path Navigation (src/sputnik/navigation/router.py)}]
 import heapq
 
