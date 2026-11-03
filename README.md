@@ -489,9 +489,17 @@ pytest tests/ -v
 
 ### 4. Launch the FastAPI REST Service
 ```bash
-# Start backend at http://0.0.0.0:8000
+# Start backend locally at http://0.0.0.0:8000
 ./start_api.sh
 ```
+
+#### Cloud Deployment (Render / Railway / Docker)
+Sputnik includes turnkey cloud deployment specifications for zero-downtime microservices:
+- **Render.com (Free Tier)**: Preconfigured via [`render.yaml`](render.yaml) (`uvicorn api:app --host 0.0.0.0 --port $PORT`).
+- **Railway / Heroku**: Preconfigured via [`Procfile`](Procfile).
+- **Containerized**: Production multi-stage [`Dockerfile`](Dockerfile).
+- **Active Live Backend**: [`https://sputnik-r2wc.onrender.com`](https://sputnik-r2wc.onrender.com) (Health: `/api/health`, Swagger: `/docs`).
+- **Web Companion Interface**: Powers the React 19 web application hosted at [Sputnik — The Companion](https://github.com/Dharmendra-05/Sputnik-The-Companion). See [`DEPLOYMENT.md`](DEPLOYMENT.md) for full instructions.
 
 ### 5. Compile the Academic Report
 ```bash
