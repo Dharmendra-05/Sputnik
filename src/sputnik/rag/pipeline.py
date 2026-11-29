@@ -74,6 +74,8 @@ class CampusRAGPipeline:
         # Step 3: Grounded Verification & Selective Abstention
         top_doc = passages[0] if passages else None
         target_category = category or (top_doc["category"] if top_doc else "General")
+        if top_doc and top_doc.get("category") and top_doc.get("similarity_score", 0.0) >= 0.50:
+            target_category = top_doc["category"]
 
         audit = SputnikGroundedVerifier.verify_passage_grounding(
             clean_query, category=target_category, top_passage=top_doc

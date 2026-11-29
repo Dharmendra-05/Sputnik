@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 from pathlib import Path
 from typing import Any
 
@@ -30,10 +31,10 @@ class CampusDocumentStore:
         self.corpus_path = path
         self.documents: list[dict[str, Any]] = []
         self.vectorizer = TfidfVectorizer(
-            ngram_range=(1, 2),
-            max_features=5000,
-            sublinear_tf=True,
+            ngram_range=(1, 1),
             stop_words="english",
+            min_df=2,
+            sublinear_tf=True,
         )
         self.tfidf_matrix: np.ndarray | None = None
         self._is_indexed = False
@@ -67,29 +68,55 @@ class CampusDocumentStore:
             self.load_and_index()
 
         q_vec = self.vectorizer.transform([query])
-        sims = cosine_similarity(q_vec, self.tfidf_matrix)[0]
+        sims = cosine_similarity(q_vec, self.tfidf_matrix)[0].copy()
 
-        # Apply category filter if provided
+        # Exact token and entity boosting
+        q_tokens = [
+            t.lower() for t in re.findall(r"[a-zA-Z0-9]+", query)
+            if len(t) >= 3 and t.lower() not in {"who", "the", "and", "for", "about", "tell", "what", "where", "which"}
+        ]
+        if q_tokens:
+            for idx, doc in enumerate(self.documents):
+                txt_low = doc.get("clean_text", "").lower() + " " + doc.get("title", "").lower()
+                matched_cnt = sum(1 for tok in q_tokens if tok in txt_low)
+                if matched_cnt == len(q_tokens):
+                    sims[idx] += 0.40
+                elif matched_cnt >= 2:
+                    sims[idx] += 0.15
+
+                if doc.get("source_type") in {"faculty_directory", "faculty_biography", "laboratory_profile"} and matched_cnt >= 1:
+                    sims[idx] += 0.10
+
         ranked_indices = np.argsort(sims)[::-1]
-        results: list[dict[str, Any]] = []
+        category_results: list[dict[str, Any]] = []
+        global_results: list[dict[str, Any]] = []
 
         for idx in ranked_indices:
             score = float(sims[idx])
             doc = self.documents[idx]
             cat = doc.get("category", "General")
 
-            if category_filter and cat.lower() != category_filter.lower():
-                continue
-
-            results.append({
+            entry = {
                 "doc_id": doc.get("doc_id", f"doc_{idx}"),
                 "category": cat,
                 "text": doc.get("clean_text", ""),
                 "similarity_score": round(score, 4),
                 "url": doc.get("url", "https://www.iiitm.ac.in"),
-            })
+            }
 
-            if len(results) >= top_k:
-                break
+            if category_filter and cat.lower() == category_filter.lower():
+                category_results.append(entry)
+                if len(category_results) >= top_k:
+                    break
+            else:
+                if len(global_results) < top_k:
+                    global_results.append(entry)
 
-        return results
+        # Global fallback if global top match is significantly stronger than category result
+        if category_results and global_results:
+            if global_results[0]["similarity_score"] >= 0.50 and global_results[0]["similarity_score"] - category_results[0]["similarity_score"] >= 0.15:
+                return global_results[:top_k]
+
+        if category_results:
+            return category_results[:top_k]
+        return global_results[:top_k]

@@ -526,6 +526,127 @@ def build_extracted_tables_dataset(pdf_urls: dict[str, str]) -> list[dict[str, A
     return dataset
 
 
+def build_faculty_and_lab_dataset() -> list[dict[str, Any]]:
+    """
+    Extracts structured faculty profiles, biographies, and departmental lab
+    records from official scraped web pages. Ensures full coverage for all
+    professors, assistant professors, and research laboratories.
+    """
+    text_dir = RAW_DIR / "scraped_web_pages" / "text"
+    dataset: list[dict[str, Any]] = []
+
+    # 1. Faculty Profiles from staff.txt directory
+    staff_file = text_dir / "staff.txt"
+    if staff_file.exists():
+        txt = staff_file.read_text(encoding="utf-8", errors="ignore")
+        blocks = [b.strip() for b in re.split(r"\n(?=(?:Prof\.|Dr\.)\s+[A-Z])", txt) if b.strip()]
+        fac_entries = [b for b in blocks if b.startswith(("Prof.", "Dr."))]
+        for b in fac_entries:
+            lines = [l.strip() for l in b.splitlines() if l.strip()]
+            name = lines[0]
+            role = lines[1] if len(lines) > 1 else "Faculty"
+            dept = lines[2] if len(lines) > 2 else "Engineering Sciences"
+            interests = " ".join(lines[3:]) if len(lines) > 3 else ""
+            slug = re.sub(r"[^a-zA-Z0-9]+", "-", name.lower()).strip("-")
+            clean_text = f"{name}\nDesignation: {role}\nDepartment: {dept}\nResearch Areas / Specialization: {interests}"
+            dataset.append({
+                "doc_id": f"web_staff_directory_{slug}",
+                "source_type": "faculty_directory",
+                "source_file": "data/raw/scraped_web_pages/text/staff.txt",
+                "title": f"{name} - Faculty Profile ({dept})",
+                "url": "https://www.iiitm.ac.in/staff",
+                "category": "Academics & Curriculum",
+                "clean_text": clean_text,
+                "word_count": len(clean_text.split()),
+                "char_count": len(clean_text),
+                "sentence_count": len(lines),
+            })
+
+    # 2. Detailed Faculty Biographies
+    faculty_files = sorted(list(text_dir.glob("staff_Faculty_*.txt")) + list(text_dir.glob("staff_faculty_*.txt")))
+    unique_stems: dict[str, Path] = {}
+    for f in faculty_files:
+        s = f.stem.lower()
+        if s not in unique_stems:
+            unique_stems[s] = f
+
+    for s, f in unique_stems.items():
+        txt = f.read_text(encoding="utf-8", errors="ignore")
+        lines = [l.strip() for l in txt.splitlines() if l.strip()]
+        if not lines:
+            continue
+        name = lines[0]
+        bio_match = re.search(r"Biography\s*\n(.*?)(?=\n[A-Z][a-zA-Z\s]+(\||:|\n)|$)", txt, re.DOTALL)
+        if bio_match:
+            bio = bio_match.group(1).strip()
+            if len(bio.split()) >= 15:
+                slug = re.sub(r"[^a-zA-Z0-9]+", "-", name.lower()).strip("-")
+                clean_text = f"{name} - Biography\n{bio}"
+                dataset.append({
+                    "doc_id": f"web_{s}_biography",
+                    "source_type": "faculty_biography",
+                    "source_file": str(f.relative_to(ROOT_DIR)),
+                    "title": f"{name} - Biography and Academic Career",
+                    "url": f"https://www.iiitm.ac.in/staff/Faculty/{slug}",
+                    "category": "Academics & Curriculum",
+                    "clean_text": clean_text,
+                    "word_count": len(clean_text.split()),
+                    "char_count": len(clean_text),
+                    "sentence_count": max(1, len(re.split(r"[.!?]+", bio))),
+                })
+
+    # 3. Departmental Research Laboratories
+    lab_files = list(text_dir.glob("departments_*_labs.txt"))
+    for lf in lab_files:
+        txt = lf.read_text(encoding="utf-8", errors="ignore")
+        dept_slug = lf.stem.replace("departments_", "").replace("_labs", "")
+        dept_name = dept_slug.replace("-", " ").title()
+        dept_url = f"https://www.iiitm.ac.in/departments/{dept_slug}/labs"
+
+        # Department laboratories summary
+        dept_clean = sanitize_text(txt)
+        dataset.append({
+            "doc_id": f"web_dept_labs_summary_{dept_slug}",
+            "source_type": "laboratory_directory",
+            "source_file": str(lf.relative_to(ROOT_DIR)),
+            "title": f"Laboratories and Research Facilities - Department of {dept_name}",
+            "url": dept_url,
+            "category": "Academics & Curriculum",
+            "clean_text": f"Laboratories and Research Facilities in Department of {dept_name} ({dept_name} Labs):\n\n{dept_clean}",
+            "word_count": len(dept_clean.split()),
+            "char_count": len(dept_clean),
+            "sentence_count": count_sentences(dept_clean),
+        })
+
+        parts = re.split(r"\n(?=[A-Z][a-zA-Z0-9\s&,-]+(?:Lab|Physics)\b)", txt)
+        for p in parts:
+            lines = [l.strip() for l in p.splitlines() if l.strip()]
+            if not lines or len(lines) < 2:
+                continue
+            lab_title = lines[0]
+            if "Labs in" in lab_title:
+                continue
+            content = "\n".join(lines)
+            if len(content.split()) < 10:
+                continue
+            slug = re.sub(r"[^a-zA-Z0-9]+", "-", lab_title.lower()).strip("-")
+            dataset.append({
+                "doc_id": f"web_lab_{slug}",
+                "source_type": "laboratory_profile",
+                "source_file": str(lf.relative_to(ROOT_DIR)),
+                "title": f"{lab_title} - Department of {dept_name}",
+                "url": dept_url,
+                "category": "Academics & Curriculum",
+                "clean_text": content,
+                "word_count": len(content.split()),
+                "char_count": len(content),
+                "sentence_count": len(lines),
+            })
+
+    logger.info(f"Generated {len(dataset)} structured faculty directory, biography, and departmental lab records.")
+    return dataset
+
+
 def save_dataset_json_and_csv(data: list[dict[str, Any]], stem_name: str) -> None:
     """Saves a dataset list to both .json and .csv formats."""
     json_path = INTERIM_DIR / f"{stem_name}.json"
@@ -554,11 +675,14 @@ def build_all_interim_datasets() -> dict[str, Any]:
     table_data = build_extracted_tables_dataset(pdf_urls)
     save_dataset_json_and_csv(table_data, "extracted_tables")
 
-    # 4. Master Unified Corpus (cleaned_corpus.json and .csv)
+    # 4. Curated Faculty Directory, Biographies, and Departmental Labs
+    faculty_and_lab_data = build_faculty_and_lab_dataset()
+
+    # 5. Master Unified Corpus (cleaned_corpus.json and .csv)
     master_corpus: list[dict[str, Any]] = []
     seen_ids: set[str] = set()
 
-    for item in web_data + pdf_data + table_data:
+    for item in faculty_and_lab_data + web_data + pdf_data + table_data:
         did = item["doc_id"]
         if did in seen_ids:
             continue
@@ -573,6 +697,7 @@ def build_all_interim_datasets() -> dict[str, Any]:
         "web_sections_count": len(web_data),
         "pdf_documents_count": len(pdf_data),
         "extracted_tables_count": len(table_data),
+        "faculty_and_labs_count": len(faculty_and_lab_data),
         "master_cleaned_corpus_count": len(master_corpus),
         "categories_distribution": cat_counts
     }

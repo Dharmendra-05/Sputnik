@@ -35,9 +35,9 @@ class SputnikKnowledgeRetriever:
         self.n_clusters = n_clusters
         self.documents: list[dict[str, Any]] = []
         self.vectorizer = TfidfVectorizer(
-            ngram_range=(1, 2),
+            ngram_range=(1, 1),
             stop_words="english",
-            max_features=2500,
+            min_df=2,
             sublinear_tf=True,
         )
         self.tfidf_matrix = None
@@ -83,6 +83,23 @@ class SputnikKnowledgeRetriever:
         query_vec = self.vectorizer.transform([query])
         sim_scores = cosine_similarity(query_vec, self.tfidf_matrix).flatten()
 
+        # Exact token and faculty name boosting
+        q_tokens = [
+            t.lower() for t in re.findall(r"[a-zA-Z0-9]+", query)
+            if len(t) >= 3 and t.lower() not in {"who", "the", "and", "for", "about", "tell", "what", "where", "which"}
+        ]
+        if q_tokens:
+            for idx, doc in enumerate(self.documents):
+                txt_low = doc.get("clean_text", "").lower() + " " + doc.get("title", "").lower()
+                matched_cnt = sum(1 for tok in q_tokens if tok in txt_low)
+                if matched_cnt == len(q_tokens):
+                    sim_scores[idx] += 0.40
+                elif matched_cnt >= 2:
+                    sim_scores[idx] += 0.15
+
+                if doc.get("source_type") in {"faculty_directory", "faculty_biography", "laboratory_profile", "laboratory_directory"} and matched_cnt >= 1:
+                    sim_scores[idx] += 0.10
+
         # If category is provided, prioritize matching domain
         ranked_indices = np.argsort(sim_scores)[::-1]
 
@@ -115,7 +132,12 @@ class SputnikKnowledgeRetriever:
                 if len(global_results) < top_k:
                     global_results.append(entry)
 
-        # Prefer strictly category-matched passages; fallback to global if none found
+        # Prefer strictly category-matched passages; fallback to global if none found,
+        # or if global top match has an overwhelmingly higher score due to exact keyword/entity match
+        if category_results and global_results:
+            if global_results[0]["similarity_score"] >= 0.50 and global_results[0]["similarity_score"] - category_results[0]["similarity_score"] >= 0.15:
+                return global_results[:top_k]
+
         if category_results:
             return category_results[:top_k]
         return global_results[:top_k]

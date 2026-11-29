@@ -2,12 +2,13 @@
   "web_sections_count": 1453,
   "pdf_documents_count": 15552,
   "extracted_tables_count": 3458,
-  "master_cleaned_corpus_count": 20463,
+  "faculty_and_labs_count": 163,
+  "master_cleaned_corpus_count": 20626,
   "categories_distribution": {
-    "Academics & Curriculum": 11145,
-    "Administration & Governance": 6491,
-    "Admissions & Careers": 1552,
-    "Events & Notices": 972,
-    "Campus Facilities & Hostels": 303
+    "Academics & Curriculum": 11308,
+    "Administration & Governance": 6677,
+    "Admissions & Careers": 1498,
+    "Events & Notices": 883,
+    "Campus Facilities & Hostels": 260
   }
 }

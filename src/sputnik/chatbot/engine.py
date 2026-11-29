@@ -99,8 +99,12 @@ class SputnikChatbot:
 
         # Step 3: Grounded Verification & Selective Abstention
         top_match = retrieved_docs[0] if retrieved_docs else None
+        effective_category = predicted_category
+        if top_match and top_match.get("category") and top_match.get("similarity_score", 0.0) >= 0.50:
+            effective_category = top_match["category"]
+
         audit = SputnikGroundedVerifier.verify_passage_grounding(
-            clean_q, category=predicted_category, top_passage=top_match
+            clean_q, category=effective_category, top_passage=top_match
         )
 
         if audit["should_abstain"]:
@@ -112,7 +116,7 @@ class SputnikChatbot:
             )
         else:
             answer = (
-                f"**Domain:** {predicted_category} (Confidence: {confidence*100:.1f}%)\n\n"
+                f"**Domain:** {effective_category} (Confidence: {confidence*100:.1f}%)\n\n"
                 f"{top_match['text']}"
             )
             sources = audit.get("citations") or list(dict.fromkeys([d["url"] for d in retrieved_docs]))
@@ -121,7 +125,7 @@ class SputnikChatbot:
         return {
             "query": clean_q,
             "answer": answer,
-            "category": predicted_category,
+            "category": effective_category,
             "confidence": confidence,
             "sources": sources,
             "routing_details": routing_info,
